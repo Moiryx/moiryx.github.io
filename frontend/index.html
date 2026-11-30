@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090a0f">
+  
+  <title>Moyrix Labs — Fast, Privacy-First Developer Utilities</title>
+  <meta name="description" content="Moyrix Labs is a modern collection of fast, browser-native, privacy-first utilities for developers. No tracking, zero accounts, and data stays local.">
+  <link rel="canonical" href="https://moiryx.github.io/">
+
+  <!-- Open Graph / Meta -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://moiryx.github.io/">
+  <meta property="og:title" content="Moyrix Labs — Fast, Privacy-First Developer Utilities">
+  <meta property="og:description" content="Clean, independent browser utilities for developers and designers. Pure client-side processing.">
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body>
+  <div class="page-container">
+    <!-- Header Navigation -->
+    <header class="site-header">
+      <div class="container">
+        <a href="index.html" class="brand" aria-label="Moyrix Labs Homepage">
+          <div class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+              <polyline points="2 17 12 22 22 17"></polyline>
+              <polyline points="2 12 12 17 22 12"></polyline>
+            </svg>
+          </div>
+          <div class="brand-text">
+            Moyrix<span>Labs</span>
+          </div>
+        </a>
+
+        <button class="mobile-nav-toggle" id="mobileNavToggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+
+        <nav>
+          <ul class="nav-menu" id="navMenu">
+            <li><a href="#tools" class="nav-link">Tools</a></li>
+            <li><a href="#principles" class="nav-link">Principles</a></li>
+            <li><a href="#about" class="nav-link">About</a></li>
+            <li>
+              <a href="https://github.com/Moiryx" target="_blank" rel="noopener noreferrer" class="nav-cta">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+                </svg>
+                GitHub
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Hero Section -->
+      <section class="section section-hero">
+        <div class="container" style="text-align: center;">
+          <div class="badge">
+            <span class="badge-dot"></span>
+            Independent Developer Utilities
+          </div>
+          <h1 class="hero-title">
+            Useful developer tools.<br>
+            <span class="highlight">Zero compromise on privacy.</span>
+          </h1>
+          <p class="hero-description">
+            A modular suite of lightweight, browser-native utilities built for developers and engineers. 
+            No logins, no tracking, and your data never leaves your device.
+          </p>
+          <div class="hero-actions">
+            <a href="#tools" class="btn btn-primary">
+              Explore Tools
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+            <a href="#principles" class="btn btn-secondary">Our Architecture</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tools Section -->
+      <section class="section" id="tools">
+        <div class="container">
+          <div class="section-head">
+            <span class="section-tag">Utility Directory</span>
+            <h2 class="section-title">Independent Tools Directory</h2>
+            <p class="section-subtitle">
+              Every utility is an isolated, bookmarkable application accessible directly via its own URL.
+            </p>
+          </div>
+
+          <!-- Toolbar (Search & Filter) -->
+          <div class="toolbar-container">
+            <div class="search-box-wrapper">
+              <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input type="text" id="toolSearch" class="search-input" placeholder="Search by name, category, or task..." autocomplete="off">
+              <span class="search-shortcut">/</span>
+            </div>
+
+            <div class="filter-tabs" role="tablist" aria-label="Tool Categories">
+              <button class="filter-tab active" data-category="all" role="tab">All Tools</button>
+              <button class="filter-tab" data-category="data" role="tab">Data &amp; Formats</button>
+              <button class="filter-tab" data-category="text" role="tab">Text &amp; Code</button>
+              <button class="filter-tab" data-category="graphics" role="tab">Images &amp; Graphics</button>
+              <button class="filter-tab" data-category="system" role="tab">System &amp; Network</button>
+              <button class="filter-tab" data-category="security" role="tab">Security &amp; Crypto</button>
+            </div>
+          </div>
+
+          <!-- Tools Cards Grid -->
+          <div class="tools-grid" id="toolsGrid">
+            <!-- 1. JSON Doctor -->
+            <a href="tools/json-doctor/index.html" class="tool-card" data-category="data" data-name="JSON Doctor" data-keywords="json formatter validator parser repair linter beautifier">
+              <div class="tool-header">
+                <div class="tool-icon-wrapper">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="16 18 22 12 16 6"></polyline>
+                    <polyline points="8 6 2 12 8 18"></polyline>
+                  </svg>
+                </div>
+                <span class="tool-badge soon">Coming soon</span>
+              </div>
+              <h3 class="tool-name">
+                JSON Doctor
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+              </h3>
+              <p class="tool-desc">Parse, repair malformed syntax, format, validate schema, and query JSON payloads instantly.</p>
+              <div class="tool-footer">
+                <span class="tool-category">Data</span>
+                <span class="tool-slug">/tools/json-doctor/</span>
+              </div>
+            </a>
+
+            <!-- 2. TokenLens -->
+            <a href="tools/tokenlens/index.html" class="tool-card" data-category="text" data-name="TokenLens" data-keywords="token counter tokenizer gpt claude tiktoken llm ai">
+              <div class="tool-header">
+                <div class="tool-icon-wrapper">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                    <line x1="3" y1="9" x2="21" y2="9"></line>
+                    <line x1="9" y1="21" x2="9" y2="9"></line>
+                  </svg>
+                </div>
+                <span class="tool-badge soon">Coming soon</span>
+              </div>
+              <h3 class="tool-name">
+                TokenLens
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+              </h3>
+              <p class="tool-desc">Real-time LLM token counter, token breakdown visualizer, and context cost estimator.</p>
+              <div class="tool-footer">
+                <span class="tool-category">Text</span>
+                <span class="tool-slug">/tools/tokenlens/</span>
+              </div>
+            </a>
+
+            <!-- 3. DiffLens -->
+            <a href="tools/difflens/index.html" class="tool-card" data-category="text" data-name="DiffLens" data-keywords="diff compare text code files side-by-side patch">
+              <div class="tool-header">
+                <div class="tool-icon-wrapper">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                  </svg>
+                </div>
+                <span class="tool-badge soon">Coming soon</span>
+              </div>
+              <h3 class="tool-name">
+                DiffLens
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+              </h3>
+              <p class="tool-desc">Side-by-side and unified text and code comparison with syntax-aware line &amp; character diffing.</p>
+              <div class="tool-footer">
+                <span class="tool-category">Text</span>
+                <span class="tool-slug">/tools/difflens/</span>
+              </div>
+            </a>
+
+            <!-- 4. QuickQR -->
+            <a href="tools/quickqr/index.html" class="tool-card" data-category="graphics" data-name="QuickQR" data-keywords="qr code generator scanner barcode wifi vcard svg">
+              <div class="tool-header">
+                <div class="tool-icon-wrapper">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="7" height="7"></rect>
+                    <rect x="14" y="3" width="7" height="7"></rect>
+                    <rect x="14" y="14" width="7" height="7"></rect>
+                    <rect x="3" y="14" width="7" height="7"></rect>
+                  </svg>
+                </div>
+                <span class="tool-badge soon">Coming soon</span>
+              </div>
+              <h3 class="tool-name">
+                QuickQR
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+              </h3>
+              <p class="tool-desc">Generate crisp vector QR codes and barcodes for Wi-Fi, URLs, and text with custom styling.</p>
+              <div class="tool-footer">
+                <span class="tool-category">Graphics</span>
+                <span class="tool-slug">/tools/quickqr/</span>
+              </div>
+            </a>
+
+            <!-- 5. Markdown Viewer -->
+            <a href="tools/markdown-viewer/index.html" class="tool-card" data-category="text" data-name="Markdown Viewer" data-keywords="markdown md preview render editor gfm html">
+              <div class="tool-header">
+                <div class="tool-icon-wrapper">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                    <polyline points="14 2 14 8 20 8"></polyline>
+                    <line x1="16" y1="13" x2="8" y2="13"></line>
+                    <line x1="16" y1="17" x2="8" y2="17"></line>
+                    <polyline points="10 9 9 9 8 9"></polyline>
+                  </svg>
+                </div>
+                <span class="tool-badge soon">Coming soon</span>
+              </div>
+              <h3 class="tool-name">
+                Markdown Viewer
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+              </h3>
+              <p class="tool-desc">Live GitHub-flavored markdown editor, instant renderer, table builder, and clean HTML exporter.</p>
+              <div class="tool-footer">
+                <span class="tool-category">Text</span>
+                <span class="tool-slug">/tools/markdown-viewer/</span>
+              </div>
+            </a>
+
+            <!-- 6. ImageKit -->
+            <a href="tools/imagekit/index.html" class="tool-card" data-category="graphics" data-name="ImageKit" data-keywords="image converter compress webp png jpeg resize crop">
+              <div class="tool-header">
+                <div class="tool-icon-wrapper">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                    <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                    <polyline points="21 15 16 10 5 21"></polyline>
+                  </svg>
+                </div>
+                <span class="tool-badge soon">Coming soon</span>
+              </div>
+              <h3 class="tool-name">
+                ImageKit
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+              </h3>
+              <p class="tool-desc">Client-side batch image optimization, format conversion (WebP/AVIF), resizing, and compression.</p>
+              <div class="tool-footer">
+                <span class="tool-category">Graphics</span>
+                <span class="tool-slug">/tools/imagekit/</span>
+              </div>
+            </a>
+
+            <!-- 7. PixelKit -->
+            <a href="tools/pixelkit/index.html" class="tool-card" data-category="graphics" data-name="PixelKit" data-keywords="color picker palette contrast ratio wcag eyedropper hex rgb">
+              <div class="tool-header">
+                <div class="tool-icon-wrapper">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+                  </svg>
+                </div>
+                <span class="tool-badge soon">Coming soon</span>
+              </div>
+              <h3 class="tool-name">
+                PixelKit
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+              </h3>
+              <p class="tool-desc">Color palette studio, WCAG accessibility contrast tester, and HEX/RGB/HSL conversion engine.</p>
+              <div class="tool-footer">
+                <span class="tool-category">Graphics</span>
+                <span class="tool-slug">/tools/pixelkit/</span>
+              </div>
+            </a>
+
+            <!-- 8. SVGLab -->
+            <a href="tools/svglab/index.html" class="tool-card" data-category="graphics" data-name="SVGLab" data-keywords="svg optimizer minify clean editor preview vector path">
+              <div class="tool-header">
+                <div class="tool-icon-wrapper">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon>
+                  </svg>
+                </div>
+                <span class="tool-badge soon">Coming soon</span>
+              </div>
+              <h3 class="tool-name">
+                SVGLab
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+              </h3>
+              <p class="tool-desc">Interactive SVG minifier, code cleaner, sprite generator, and real-time path inspection canvas.</p>
+              <div class="tool-footer">
+                <span class="tool-category">Graphics</span>
+                <span class="tool-slug">/tools/svglab/</span>
+              </div>
+            </a>
+
+            <!-- 9. Regex Studio -->
+            <a href="tools/regex-studio/index.html" class="tool-card" data-category="text" data-name="Regex Studio" data-keywords="regex regular expressions tester matcher visualizer flags cheatsheet">
+              <div class="tool-header">
+                <div class="tool-icon-wrapper">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="8" y1="12" x2="16" y2="12"></line>
+                    <line x1="12" y1="8" x2="12" y2="16"></line>
+                  </svg>
+                </div>
+                <span class="tool-badge soon">Coming soon</span>
+              </div>
+              <h3 class="tool-name">
+                Regex Studio
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+              </h3>
+              <p class="tool-desc">Test, debug, and visualize regular expressions with match breakdowns and common presets.</p>
+              <div class="tool-footer">
+                <span class="tool-category">Text</span>
+                <span class="tool-slug">/tools/regex-studio/</span>
+              </div>
+            </a>
+
+            <!-- 10. SubnetLab -->
+            <a href="tools/subnetlab/index.html" class="tool-card" data-category="system" data-name="SubnetLab" data-keywords="subnet cidr ip network calculator mask broadcast ipv4 ipv6">
+              <div class="tool-header">
+                <div class="tool-icon-wrapper">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect>
+                    <rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect>
+                    <line x1="6" y1="6" x2="6.01" y2="6"></line>
+                    <line x1="6" y1="18" x2="6.01" y2="18"></line>
+                  </svg>
+                </div>
+                <span class="tool-badge soon">Coming soon</span>
+              </div>
+              <h3 class="tool-name">
+                SubnetLab
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+              </h3>
+              <p class="tool-desc">Visual CIDR calculator, network mask breakdown, and usable IP range calculator for IPv4 &amp; IPv6.</p>
+              <div class="tool-footer">
+                <span class="tool-category">System</span>
+                <span class="tool-slug">/tools/subnetlab/</span>
+              </div>
+            </a>
+
+            <!-- 11. NumberLab -->
+            <a href="tools/numberlab/index.html" class="tool-card" data-category="system" data-name="NumberLab" data-keywords="base converter binary hex decimal octal bitwise float ieee754">
+              <div class="tool-header">
+                <div class="tool-icon-wrapper">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="4" y1="9" x2="20" y2="9"></line>
+                    <line x1="4" y1="15" x2="20" y2="15"></line>
+                    <line x1="10" y1="3" x2="8" y2="21"></line>
+                    <line x1="16" y1="3" x2="14" y2="21"></line>
+                  </svg>
+                </div>
+                <span class="tool-badge soon">Coming soon</span>
+              </div>
+              <h3 class="tool-name">
+                NumberLab
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+              </h3>
+              <p class="tool-desc">Simultaneous base converter (Hex, Dec, Bin, Oct), bitwise explorer, and IEEE-754 float inspector.</p>
+              <div class="tool-footer">
+                <span class="tool-category">System</span>
+                <span class="tool-slug">/tools/numberlab/</span>
+              </div>
+            </a>
+
+            <!-- 12. CronCraft -->
+            <a href="tools/croncraft/index.html" class="tool-card" data-category="system" data-name="CronCraft" data-keywords="cron job schedule parser generator expression timetable">
+              <div class="tool-header">
+                <div class="tool-icon-wrapper">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <polyline points="12 6 12 12 16 14"></polyline>
+                  </svg>
+                </div>
+                <span class="tool-badge soon">Coming soon</span>
+              </div>
+              <h3 class="tool-name">
+                CronCraft
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+              </h3>
+              <p class="tool-desc">Human-readable cron schedule explainer, visual expression builder, and next run-time calculator.</p>
+              <div class="tool-footer">
+                <span class="tool-category">System</span>
+                <span class="tool-slug">/tools/croncraft/</span>
+              </div>
+            </a>
+
+            <!-- 13. Deadline -->
+            <a href="tools/deadline/index.html" class="tool-card" data-category="system" data-name="Deadline" data-keywords="timestamp unix epoch epoch converter timezone utc rfc3339">
+              <div class="tool-header">
+                <div class="tool-icon-wrapper">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                    <line x1="16" y1="2" x2="16" y2="6"></line>
+                    <line x1="8" y1="2" x2="8" y2="6"></line>
+                    <line x1="3" y1="10" x2="21" y2="10"></line>
+                  </svg>
+                </div>
+                <span class="tool-badge soon">Coming soon</span>
+              </div>
+              <h3 class="tool-name">
+                Deadline
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+              </h3>
+              <p class="tool-desc">Unix timestamp conversion, millisecond precision clocks, ISO-8601 formatting, and timezone diffs.</p>
+              <div class="tool-footer">
+                <span class="tool-category">System</span>
+                <span class="tool-slug">/tools/deadline/</span>
+              </div>
+            </a>
+
+            <!-- 14. TextForge -->
+            <a href="tools/textforge/index.html" class="tool-card" data-category="text" data-name="TextForge" data-keywords="text transformer case converter sort deduplicate slugify base64 urlencode">
+              <div class="tool-header">
+                <div class="tool-icon-wrapper">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="4 7 4 4 20 4 20 7"></polyline>
+                    <line x1="9" y1="20" x2="15" y2="20"></line>
+                    <line x1="12" y1="4" x2="12" y2="20"></line>
+                  </svg>
+                </div>
+                <span class="tool-badge soon">Coming soon</span>
+              </div>
+              <h3 class="tool-name">
+                TextForge
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+              </h3>
+              <p class="tool-desc">Clean, sort, deduplicate lines, transform cases (camel, snake, kebab), and encode text instantly.</p>
+              <div class="tool-footer">
+                <span class="tool-category">Text</span>
+                <span class="tool-slug">/tools/textforge/</span>
+              </div>
+            </a>
+
+            <!-- 15. HashBox -->
+            <a href="tools/hashbox/index.html" class="tool-card" data-category="security" data-name="HashBox" data-keywords="hash md5 sha256 sha512 hmac checksum crypto integrity">
+              <div class="tool-header">
+                <div class="tool-icon-wrapper">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                  </svg>
+                </div>
+                <span class="tool-badge soon">Coming soon</span>
+              </div>
+              <h3 class="tool-name">
+                HashBox
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+              </h3>
+              <p class="tool-desc">Compute cryptographic hashes (SHA-256, SHA-512, MD5) and verify file checksums right in the browser.</p>
+              <div class="tool-footer">
+                <span class="tool-category">Security</span>
+                <span class="tool-slug">/tools/hashbox/</span>
+              </div>
+            </a>
+
+            <!-- Empty Search State -->
+            <div class="empty-state" id="noResultsState">
+              <h3>No matching utilities found</h3>
+              <p>Try searching for a different keyword or switch to "All Tools".</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Architecture & Principles Section -->
+      <section class="section" id="principles" style="background: var(--bg-secondary); border-top: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle);">
+        <div class="container">
+          <div class="section-head">
+            <span class="section-tag">Design Principles</span>
+            <h2 class="section-title">Built with uncompromising standards</h2>
+            <p class="section-subtitle">
+              We design tools the way developer utilities should be built: performant, respectful of privacy, and friction-free.
+            </p>
+          </div>
+
+          <div class="principles-grid">
+            <div class="principle-card">
+              <div class="principle-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                </svg>
+              </div>
+              <h3>100% Client-Side Privacy</h3>
+              <p>Your inputs, tokens, code snippets, and keys never touch a remote backend or third-party cloud. Everything executes locally in your browser sandbox.</p>
+            </div>
+
+            <div class="principle-card">
+              <div class="principle-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                </svg>
+              </div>
+              <h3>Instant &amp; Lightweight</h3>
+              <p>Zero bloated front-end frameworks, heavy runtimes, or sluggish loaders. Handcrafted HTML, CSS, and modern vanilla JavaScript deliver instant page load times.</p>
+            </div>
+
+            <div class="principle-card">
+              <div class="principle-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <line x1="2" y1="12" x2="22" y2="12"></line>
+                  <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                </svg>
+              </div>
+              <h3>Independent &amp; Bookmarkable</h3>
+              <p>Every tool possesses its own clean, canonical URL. Bookmark what you need, share direct links with team members, and access without unnecessary friction.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- About Section -->
+      <section class="section" id="about">
+        <div class="container">
+          <div class="section-head">
+            <span class="section-tag">About</span>
+            <h2 class="section-title">Why Moyrix Labs?</h2>
+            <p class="section-subtitle">
+              Developer tools have become noisy: subscription walls, mandatory signups, and suspicious data harvesting for simple text and data transformations.
+            </p>
+          </div>
+          <div style="max-width: 780px; margin: 0 auto; text-align: center; color: var(--text-secondary); font-size: 1.05rem; line-height: 1.75;">
+            <p style="margin-bottom: 20px;">
+              Moyrix Labs is designed as an open, accessible counterweight to this bloat. 
+              We engineer standalone, single-purpose web utilities focused entirely on developer speed and reliability.
+            </p>
+            <p>
+              Open source, hosted on GitHub Pages, and built without cookies or intrusive telemetry.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <a href="index.html" class="brand">
+              <div class="brand-mark">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                  <polyline points="2 17 12 22 22 17"></polyline>
+                  <polyline points="2 12 12 17 22 12"></polyline>
+                </svg>
+              </div>
+              <div class="brand-text">Moyrix<span>Labs</span></div>
+            </a>
+            <p>Fast, lightweight, privacy-first browser utilities for developers and creators.</p>
+          </div>
+
+          <div class="footer-col">
+            <h4>Quick Links</h4>
+            <ul class="footer-links">
+              <li><a href="#tools">All Tools</a></li>
+              <li><a href="#principles">Core Principles</a></li>
+              <li><a href="#about">About Platform</a></li>
+              <li><a href="sitemap.xml">Sitemap</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>Popular Tools</h4>
+            <ul class="footer-links">
+              <li><a href="tools/tokenlens/index.html">TokenLens</a></li>
+              <li><a href="tools/json-doctor/index.html">JSON Doctor</a></li>
+              <li><a href="tools/difflens/index.html">DiffLens</a></li>
+              <li><a href="tools/hashbox/index.html">HashBox</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>Ecosystem</h4>
+            <ul class="footer-links">
+              <li><a href="https://github.com/Moiryx" target="_blank" rel="noopener noreferrer">GitHub Org</a></li>
+              <li><a href="https://github.com/Moiryx/moiryx.github.io" target="_blank" rel="noopener noreferrer">Source Repository</a></li>
+              <li><a href="robots.txt">Robots.txt</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <div>&copy; 2026 Moyrix Labs. Built for developers.</div>
+          <div>Privacy First &bull; Zero Server Processing</div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Scripts -->
+  <script src="assets/js/shared.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
