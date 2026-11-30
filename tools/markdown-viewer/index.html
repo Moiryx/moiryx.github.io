@@ -6,14 +6,14 @@
   <meta name="theme-color" content="#090a0f">
   
   <title>Markdown Viewer — Live GFM Editor & Clean HTML Exporter | Moyrix Labs</title>
-  <meta name="description" content="Live GitHub-flavored markdown editor, instant renderer, table builder, and clean HTML exporter.">
+  <meta name="description" content="Fast, privacy-first browser-native Markdown editor and live preview tool. Full GitHub-Flavored Markdown support, syntax highlighting, and zero server transmission.">
   <link rel="canonical" href="https://moiryx.github.io/tools/markdown-viewer/">
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://moiryx.github.io/tools/markdown-viewer/">
   <meta property="og:title" content="Markdown Viewer — Live GFM Editor & Clean HTML Exporter | Moyrix Labs">
-  <meta property="og:description" content="Live GitHub-flavored markdown editor, instant renderer, table builder, and clean HTML exporter.">
+  <meta property="og:description" content="Fast, privacy-first browser-native Markdown editor and live preview tool. Full GitHub-Flavored Markdown support with syntax highlighting.">
 
   <!-- Favicon / Branding -->
   <link rel="icon" type="image/x-icon" href="/assets/images/favicon.ico">
@@ -26,6 +26,8 @@
   <link rel="stylesheet" href="/assets/css/layout.css">
   <link rel="stylesheet" href="/assets/css/components.css">
   <link rel="stylesheet" href="/assets/css/responsive.css">
+  <link rel="stylesheet" href="/assets/vendor/highlight-github-dark.min.css">
+  <link rel="stylesheet" href="/assets/css/markdown-viewer.css">
 </head>
 <body>
   <div class="page-container">
@@ -50,7 +52,7 @@
 
     <!-- Main Content -->
     <main class="main-content">
-      <div class="container" style="padding-top: 56px; padding-bottom: 72px;">
+      <div class="container" style="padding-top: 48px; padding-bottom: 72px;">
         <!-- Breadcrumb -->
         <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 20px; font-family: var(--font-mono);">
           <a href="/" style="color: var(--text-secondary);">Home</a> / 
@@ -59,42 +61,100 @@
         </div>
 
         <!-- Tool Header -->
-        <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: 32px; padding-bottom: 24px; border-bottom: 1px solid var(--border-subtle);">
+        <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: 24px; padding-bottom: 20px; border-bottom: 1px solid var(--border-subtle);">
           <div>
-            <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
-              <h1 style="font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 800; letter-spacing: -0.03em;">Markdown Viewer</h1>
-              <span class="tool-badge soon">Coming soon</span>
+            <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 10px;">
+              <h1 style="font-size: clamp(1.8rem, 4vw, 2.4rem); font-weight: 800; letter-spacing: -0.03em;">Markdown Viewer</h1>
+              <span class="tool-badge ready">Available</span>
             </div>
-            <p style="color: var(--text-secondary); max-width: 720px; font-size: 1.05rem; line-height: 1.6;">
-              Live GitHub-flavored markdown editor, instant renderer, table builder, and clean HTML exporter.
+            <p style="color: var(--text-secondary); max-width: 720px; font-size: 1.02rem; line-height: 1.6;">
+              Live GitHub-Flavored Markdown editor and renderer with syntax highlighting, sanitization, and instant export.
             </p>
           </div>
 
           <div style="display: flex; gap: 10px;">
-            <span class="tool-category">Text & Code</span>
+            <span class="tool-category">Text &amp; Code</span>
           </div>
         </div>
 
-        <!-- Tool Canvas / Interface Placeholder -->
-        <div style="background: var(--bg-surface); border: 1px solid var(--border-default); border-radius: var(--radius-xl); padding: 48px 24px; text-align: center; min-height: 380px; display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: 0 8px 32px rgba(0,0,0,0.25);">
-          <div style="width: 56px; height: 56px; border-radius: var(--radius-md); background: rgba(139, 128, 249, 0.1); border: 1px solid rgba(139, 128, 249, 0.25); display: flex; align-items: center; justify-content: center; color: var(--accent-light); margin-bottom: 20px;">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="10"></circle>
-              <line x1="12" y1="8" x2="12" y2="12"></line>
-              <line x1="12" y1="16" x2="12.01" y2="16"></line>
-            </svg>
+        <!-- Markdown Application Interface -->
+        <div class="md-app-container">
+          <!-- Toolbar -->
+          <div class="md-toolbar">
+            <div class="md-toolbar-group">
+              <button class="md-btn" id="btnBold" title="Bold (Ctrl+B)">
+                <strong>B</strong>
+              </button>
+              <button class="md-btn" id="btnItalic" title="Italic (Ctrl+I)">
+                <em>I</em>
+              </button>
+              <button class="md-btn" id="btnLink" title="Insert Link (Ctrl+K)">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
+                Link
+              </button>
+              <button class="md-btn" id="btnCode" title="Inline Code">
+                <code>&lt;/&gt;</code>
+              </button>
+            </div>
+
+            <div class="md-toolbar-group">
+              <div class="md-view-toggle" role="group" aria-label="Editor View Modes">
+                <button class="md-toggle-btn active" id="viewSplit">Split</button>
+                <button class="md-toggle-btn" id="viewEditor">Editor</button>
+                <button class="md-toggle-btn" id="viewPreview">Preview</button>
+              </div>
+
+              <button class="md-btn" id="btnLoadSample" title="Load sample document">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                Sample
+              </button>
+              <button class="md-btn" id="btnCopyMarkdown" title="Copy Markdown (Ctrl+Shift+C)">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                Copy
+              </button>
+              <button class="md-btn md-btn-primary" id="btnDownload" title="Download .md file">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                Download
+              </button>
+              <button class="md-btn md-btn-danger" id="btnClear" title="Clear document">
+                Clear
+              </button>
+            </div>
           </div>
-          <h2 style="font-size: 1.4rem; font-weight: 700; margin-bottom: 10px; color: var(--text-primary);">Markdown Viewer is Under Development</h2>
-          <p style="color: var(--text-secondary); max-width: 540px; margin-bottom: 28px; line-height: 1.6; font-size: 0.95rem;">
-            This tool skeleton is established and ready for implementation. In keeping with Moyrix Labs principles, it will run entirely inside your browser with zero remote telemetry.
-          </p>
-          <div style="display: flex; gap: 12px; flex-wrap: wrap; justify-content: center;">
-            <a href="/tools/" class="btn btn-secondary">
-              &larr; Back to Tool Directory
-            </a>
-            <a href="https://github.com/Moiryx/moiryx.github.io" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-              View on GitHub
-            </a>
+
+          <!-- Dual Workspace -->
+          <div class="md-workspace" id="mdWorkspace">
+            <!-- Left Pane: Editor -->
+            <div class="md-editor-pane">
+              <div class="md-pane-header">
+                <span>Markdown Input</span>
+                <span>Plaintext</span>
+              </div>
+              <textarea class="md-textarea" id="mdEditor" placeholder="Type or paste Markdown here..." spellcheck="false"></textarea>
+            </div>
+
+            <!-- Right Pane: Live Rendered Preview -->
+            <div class="md-preview-pane">
+              <div class="md-pane-header">
+                <span>Live Preview</span>
+                <span>GFM Output</span>
+              </div>
+              <div class="md-preview-body" id="mdPreview"></div>
+            </div>
+          </div>
+
+          <!-- Status Bar -->
+          <div class="md-statusbar">
+            <div class="md-stats-group">
+              <span id="charCount">0 chars</span>
+              <span>&bull;</span>
+              <span id="wordCount">0 words</span>
+              <span>&bull;</span>
+              <span id="lineCount">0 lines</span>
+            </div>
+            <div>
+              <span>100% Client-Side &bull; Zero Server Transmission</span>
+            </div>
           </div>
         </div>
 
@@ -102,36 +162,43 @@
         <div style="margin-top: 48px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px;">
           <div style="padding: 20px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);">
             <h4 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">Zero Data Collection</h4>
-            <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">All data processed by Markdown Viewer stays exclusively on your machine.</p>
+            <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">All parsing and syntax highlighting execute in browser memory. Documents are never stored or sent anywhere.</p>
           </div>
           <div style="padding: 20px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);">
-            <h4 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">Direct Canonical URL</h4>
-            <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">Accessible at <code>/tools/markdown-viewer/</code> without any multi-step redirects.</p>
+            <h4 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">XSS Sanitization</h4>
+            <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">Sanitized via DOMPurify to strip script tags, event handlers, and unsafe URL protocols before rendering.</p>
           </div>
           <div style="padding: 20px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);">
             <h4 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">Offline Capability</h4>
-            <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">Engineered to work standalone without persistent backend dependencies.</p>
+            <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">All rendering libraries are locally hosted in <code>/assets/vendor/</code> without external CDN runtime dependencies.</p>
           </div>
         </div>
       </div>
     </main>
+
+    <!-- Toast Notification -->
+    <div class="md-toast" id="mdToast">Notification</div>
 
     <!-- Footer -->
     <footer class="site-footer">
       <div class="container">
         <div class="footer-bottom" style="border: none; padding: 0;">
           <div>&copy; 2026 Moyrix Labs &bull; Markdown Viewer</div>
-          <div><a href="/" style="color: var(--accent-light);">All Developer Tools</a></div>
+          <div><a href="/tools/" style="color: var(--accent-light);">All Developer Tools</a></div>
         </div>
       </div>
     </footer>
   </div>
 
+  <!-- Shared Scripts -->
   <script src="/assets/js/shared.js"></script>
+
+  <!-- Local Vendored Dependencies -->
+  <script src="/assets/vendor/marked.min.js"></script>
+  <script src="/assets/vendor/purify.min.js"></script>
+  <script src="/assets/vendor/highlight.min.js"></script>
+
+  <!-- Application Script -->
+  <script src="/assets/js/markdown-viewer.js"></script>
 </body>
 </html>
-
-
-
-
-

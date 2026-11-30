@@ -16,7 +16,7 @@
     <priority>0.9</priority>
   </url>
 
-  <!-- Individual Tool Pages -->
+  <!-- Individual Tool Pages (20 Tools) -->
   <url>
     <loc>https://moiryx.github.io/tools/json-doctor/</loc>
     <lastmod>2026-11-30</lastmod>
@@ -103,6 +103,36 @@
   </url>
   <url>
     <loc>https://moiryx.github.io/tools/hashbox/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://moiryx.github.io/tools/csv-studio/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://moiryx.github.io/tools/jwt-inspector/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://moiryx.github.io/tools/url-lab/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://moiryx.github.io/tools/sql-formatter/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://moiryx.github.io/tools/colorlab/</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
