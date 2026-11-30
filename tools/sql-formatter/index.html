@@ -5,15 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#090a0f">
   
-  <title>SQL Formatter — Format, Beautify & Organize SQL Queries | Moiryx Labs</title>
-  <meta name="description" content="Format, beautify and organize SQL queries with configurable formatting options.">
+  <title>SQL Formatter & Beautifier | Format SQL Online | Moiryx Labs</title>
+  <meta name="description" content="Format, beautify, organize and minify SQL queries online. Supports PostgreSQL, MySQL, SQLite, and ANSI SQL with custom indentation, case options, and instant preview. 100% private.">
   <link rel="canonical" href="https://moiryx.github.io/tools/sql-formatter/">
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://moiryx.github.io/tools/sql-formatter/">
-  <meta property="og:title" content="SQL Formatter — Format, Beautify & Organize SQL Queries | Moiryx Labs">
-  <meta property="og:description" content="Format, beautify and organize SQL queries with configurable formatting options.">
+  <meta property="og:title" content="SQL Formatter & Beautifier | Format SQL Online | Moiryx Labs">
+  <meta property="og:description" content="Format, beautify, organize and minify SQL queries online. Supports PostgreSQL, MySQL, SQLite, and ANSI SQL with custom indentation, case options, and instant preview. 100% private.">
 
   <!-- Favicon / Branding -->
   <link rel="icon" type="image/x-icon" href="/assets/images/favicon.ico">
@@ -26,6 +26,7 @@
   <link rel="stylesheet" href="/assets/css/layout.css">
   <link rel="stylesheet" href="/assets/css/components.css">
   <link rel="stylesheet" href="/assets/css/responsive.css">
+  <link rel="stylesheet" href="/assets/css/sql-formatter.css">
 </head>
 <body>
   <div class="page-container">
@@ -51,66 +52,245 @@
     <!-- Main Content -->
     <main class="main-content">
       <div class="container" style="padding-top: 48px; padding-bottom: 72px;">
-        <!-- Breadcrumb -->
-        <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 20px; font-family: var(--font-mono);">
-          <a href="/" style="color: var(--text-secondary);">Home</a> / 
-          <a href="/tools/" style="color: var(--text-secondary);">Tools</a> / 
-          <span style="color: var(--accent-light);">SQL Formatter</span>
+        <!-- Breadcrumbs & Privacy Indicator -->
+        <div class="sql-header-nav">
+          <div class="sql-breadcrumb">
+            <a href="/">Home</a> / 
+            <a href="/tools/">Tools</a> / 
+            <span class="active">SQL Formatter</span>
+          </div>
+          <div class="sql-privacy-pill" title="All SQL parsing and formatting executes entirely in your local browser runtime.">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+            <span>Client-Side Processing &bull; SQL Queries Never Transmitted</span>
+          </div>
         </div>
 
-        <!-- Tool Header -->
-        <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: 32px; padding-bottom: 24px; border-bottom: 1px solid var(--border-subtle);">
+        <!-- Tool Hero Header -->
+        <div class="sql-tool-header">
           <div>
-            <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
-              <h1 style="font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 800; letter-spacing: -0.03em;">SQL Formatter</h1>
-              <span class="tool-badge soon">Coming soon</span>
+            <div class="sql-title-group">
+              <h1 class="sql-title">SQL Formatter</h1>
+              <span class="tool-badge ready">Available</span>
             </div>
-            <p style="color: var(--text-secondary); max-width: 720px; font-size: 1.05rem; line-height: 1.6;">
-              Format, beautify and organize SQL queries with configurable formatting options.
+            <p class="sql-subtitle">
+              Format, beautify, and minify SQL queries with syntax highlighting. Supports PostgreSQL, MySQL, SQLite, and ANSI SQL with custom indentation, keyword casing, comma styles, and CTE subquery layouts.
             </p>
           </div>
 
           <div style="display: flex; gap: 10px;">
-            <span class="tool-category">Text & Code</span>
+            <span class="tool-category">Text &amp; Code</span>
           </div>
         </div>
 
-        <!-- Tool Canvas / Interface Placeholder -->
-        <div style="background: var(--bg-surface); border: 1px solid var(--border-default); border-radius: var(--radius-xl); padding: 48px 24px; text-align: center; min-height: 380px; display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: 0 8px 32px rgba(0,0,0,0.25);">
-          <div style="width: 56px; height: 56px; border-radius: var(--radius-md); background: rgba(139, 128, 249, 0.1); border: 1px solid rgba(139, 128, 249, 0.25); display: flex; align-items: center; justify-content: center; color: var(--accent-light); margin-bottom: 20px;">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="10"></circle>
-              <line x1="12" y1="8" x2="12" y2="12"></line>
-              <line x1="12" y1="16" x2="12.01" y2="16"></line>
-            </svg>
+        <!-- Main Toolbar & Configuration Card -->
+        <div class="sql-toolbar-card">
+          <div class="sql-main-toolbar">
+            <div class="sql-toolbar-left">
+              <!-- Dialect Selection -->
+              <div style="display: flex; align-items: center; gap: 8px;">
+                <label for="sql-dialect-select" style="font-size: 0.82rem; font-weight: 600; color: var(--text-secondary);">Dialect:</label>
+                <select id="sql-dialect-select" class="sql-select" aria-label="Select SQL Dialect">
+                  <option value="standard" selected>Standard SQL / ANSI</option>
+                  <option value="postgres">PostgreSQL</option>
+                  <option value="mysql">MySQL / MariaDB</option>
+                  <option value="sqlite">SQLite</option>
+                </select>
+              </div>
+
+              <!-- Quick Query Samples -->
+              <div style="display: flex; align-items: center; gap: 8px;">
+                <label for="sql-sample-select" style="font-size: 0.82rem; font-weight: 600; color: var(--text-secondary);">Sample:</label>
+                <select id="sql-sample-select" class="sql-select" aria-label="Load query sample">
+                  <option value="" disabled selected>Load sample query...</option>
+                  <option value="complex-join">Complex Multi-Table JOIN</option>
+                  <option value="cte-window">CTE & Window Functions</option>
+                  <option value="nested-subqueries">Nested Subqueries with EXISTS</option>
+                  <option value="case-expression">CASE Expression & Status Logic</option>
+                  <option value="insert-update-delete">DML (INSERT, UPDATE, DELETE)</option>
+                  <option value="create-table">DDL (CREATE TABLE & Constraints)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="sql-toolbar-right">
+              <button id="sql-btn-format" class="sql-btn sql-btn-primary" title="Beautify and indent SQL">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 7 4 4 20 4 20 7"></polyline><line x1="9" y1="20" x2="15" y2="20"></line><line x1="12" y1="4" x2="12" y2="20"></line></svg>
+                Format SQL
+              </button>
+              <button id="sql-btn-minify" class="sql-btn" title="Minify query into a single compact line">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 14 10 14 10 20"></polyline><polyline points="20 10 14 10 14 4"></polyline><line x1="14" y1="10" x2="21" y2="3"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+                Minify
+              </button>
+              <button id="sql-btn-swap" class="sql-btn" title="Use formatted output as input">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 3 21 3 21 8"></polyline><line x1="4" y1="20" x2="21" y2="3"></line><polyline points="21 16 21 21 16 21"></polyline><line x1="15" y1="15" x2="21" y2="21"></line><line x1="4" y1="4" x2="9" y2="9"></line></svg>
+                Use Output
+              </button>
+              <button id="sql-btn-undo" class="sql-btn" title="Undo formatting" disabled>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>
+                Undo
+              </button>
+            </div>
           </div>
-          <h2 style="font-size: 1.4rem; font-weight: 700; margin-bottom: 10px; color: var(--text-primary);">SQL Formatter is Under Development</h2>
-          <p style="color: var(--text-secondary); max-width: 560px; margin-bottom: 28px; line-height: 1.65; font-size: 0.95rem;">
-            Beautify complex SQL dialect queries (PostgreSQL, MySQL, SQLite, ANSI) with custom indentation, uppercase keyword toggling, and instant copy. In keeping with Moiryx Labs principles, it will run entirely inside your browser with zero remote telemetry.
+
+          <!-- Configuration Controls Bar -->
+          <div class="sql-config-bar">
+            <!-- Indent -->
+            <div class="sql-config-item">
+              <span class="sql-config-label">Indent:</span>
+              <select id="sql-indent-select" class="sql-select sql-select-sm">
+                <option value="2">2 Spaces</option>
+                <option value="4" selected>4 Spaces</option>
+                <option value="tab">Tabs</option>
+              </select>
+            </div>
+
+            <!-- Keyword Casing -->
+            <div class="sql-config-item">
+              <span class="sql-config-label">Keywords:</span>
+              <select id="sql-case-select" class="sql-select sql-select-sm">
+                <option value="upper" selected>UPPERCASE</option>
+                <option value="lower">lowercase</option>
+                <option value="preserve">Preserve</option>
+              </select>
+            </div>
+
+            <!-- Commas -->
+            <div class="sql-config-item">
+              <span class="sql-config-label">Commas:</span>
+              <select id="sql-comma-select" class="sql-select sql-select-sm">
+                <option value="trailing" selected>Trailing (, item)</option>
+                <option value="leading">Leading (, item)</option>
+              </select>
+            </div>
+
+            <!-- Line breaks on AND / OR -->
+            <label class="sql-checkbox-label">
+              <input type="checkbox" id="sql-chk-break-logical" class="sql-checkbox" checked>
+              <span>Newline on AND / OR</span>
+            </label>
+
+            <!-- Line breaks on JOIN -->
+            <label class="sql-checkbox-label">
+              <input type="checkbox" id="sql-chk-break-join" class="sql-checkbox" checked>
+              <span>Newline on JOIN</span>
+            </label>
+
+            <!-- Clause blank lines -->
+            <label class="sql-checkbox-label">
+              <input type="checkbox" id="sql-chk-clause-blanks" class="sql-checkbox">
+              <span>Blank Line Between Clauses</span>
+            </label>
+
+            <button id="sql-btn-reset-config" class="sql-btn" style="padding: 3px 8px; font-size: 0.75rem; margin-left: auto;">Reset Settings</button>
+          </div>
+        </div>
+
+        <!-- Dual-Pane Workspace Grid (Input vs Output) -->
+        <div class="sql-workspace-grid">
+          <!-- Left Pane: SQL Input Editor -->
+          <div class="sql-panel">
+            <div class="sql-panel-header">
+              <div class="sql-panel-title">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+                <span>Input SQL Query</span>
+              </div>
+              <div class="sql-panel-actions">
+                <button id="sql-btn-sample" class="sql-btn" style="padding: 4px 8px; font-size: 0.78rem;" title="Load default sample query">Sample</button>
+                <button id="sql-btn-upload" class="sql-btn" style="padding: 4px 8px; font-size: 0.78rem;" title="Upload .sql or .txt file">Upload</button>
+                <input type="file" id="sql-file-input" accept=".sql,.txt" style="display: none;">
+                <button id="sql-btn-copy-input" class="sql-btn" style="padding: 4px 8px; font-size: 0.78rem;" title="Copy input SQL">Copy</button>
+                <button id="sql-btn-clear-input" class="sql-btn sql-btn-danger" style="padding: 4px 8px; font-size: 0.78rem;" title="Clear input">Clear</button>
+              </div>
+            </div>
+            <div class="sql-panel-body">
+              <textarea id="sql-input-editor" class="sql-textarea" placeholder="Paste or type raw SQL queries here to format, beautify, or minify..." spellcheck="false"></textarea>
+            </div>
+            <div class="sql-panel-footer">
+              <div class="sql-footer-stats">
+                <span id="sql-stat-in-chars">0 chars</span> &bull; 
+                <span id="sql-stat-in-lines">0 lines</span>
+              </div>
+              <span style="font-size: 0.75rem; color: var(--text-muted);">Paste single or multi-statement scripts</span>
+            </div>
+          </div>
+
+          <!-- Right Pane: Formatted & Syntax Highlighted Output -->
+          <div class="sql-panel">
+            <div class="sql-panel-header">
+              <div class="sql-panel-title">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>Formatted SQL</span>
+              </div>
+              <div class="sql-panel-actions">
+                <button id="sql-btn-copy-output" class="sql-btn sql-btn-primary" style="padding: 4px 10px; font-size: 0.78rem;" title="Copy formatted SQL">Copy</button>
+                <button id="sql-btn-dl-output" class="sql-btn" style="padding: 4px 10px; font-size: 0.78rem;" title="Download as .sql file">Download .sql</button>
+              </div>
+            </div>
+            <div class="sql-panel-body">
+              <div id="sql-output-view" class="sql-highlight-view">
+                <div class="sql-empty-state">
+                  <p class="sql-empty-hint">Formatted SQL query with syntax highlighting will appear here.</p>
+                </div>
+              </div>
+            </div>
+            <div class="sql-panel-footer">
+              <div class="sql-footer-stats">
+                <span id="sql-stat-out-chars">0 chars</span> &bull; 
+                <span id="sql-stat-out-lines">0 lines</span>
+              </div>
+              <span id="sql-output-status" class="sql-status-msg">Ready</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sample Query Library Section -->
+        <div class="sql-samples-card">
+          <h3 class="sql-section-title">Sample Query Library</h3>
+          <p class="sql-section-desc">
+            Explore and test formatted queries with real-world database architectures and syntax patterns. Click any scenario to populate the formatter.
           </p>
-          <div style="display: flex; gap: 12px; flex-wrap: wrap; justify-content: center;">
-            <a href="/tools/" class="btn btn-secondary">
-              &larr; Back to Tool Directory
-            </a>
-            <a href="https://github.com/Moiryx/moiryx.github.io" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-              View on GitHub
-            </a>
+
+          <div class="sql-samples-grid">
+            <button class="sql-sample-btn" data-sample-id="complex-join">
+              <span class="sql-sample-title">Complex Multi-Table JOIN</span>
+              <span class="sql-sample-desc">INNER and LEFT joins with aliases, aggregations and filters</span>
+            </button>
+            <button class="sql-sample-btn" data-sample-id="cte-window">
+              <span class="sql-sample-title">CTE & Window Functions</span>
+              <span class="sql-sample-desc">Common Table Expression (WITH) and RANK() over partitions</span>
+            </button>
+            <button class="sql-sample-btn" data-sample-id="nested-subqueries">
+              <span class="sql-sample-title">Nested Subqueries with EXISTS</span>
+              <span class="sql-sample-desc">Correlated subqueries, IN lists and EXISTS clauses</span>
+            </button>
+            <button class="sql-sample-btn" data-sample-id="case-expression">
+              <span class="sql-sample-title">CASE Expression & Status Logic</span>
+              <span class="sql-sample-desc">Multiple condition WHEN/THEN branches with fallback ELSE</span>
+            </button>
+            <button class="sql-sample-btn" data-sample-id="insert-update-delete">
+              <span class="sql-sample-title">DML (INSERT, UPDATE, DELETE)</span>
+              <span class="sql-sample-desc">Multiple sequential DML statements</span>
+            </button>
+            <button class="sql-sample-btn" data-sample-id="create-table">
+              <span class="sql-sample-title">DDL (CREATE TABLE & Constraints)</span>
+              <span class="sql-sample-desc">Table schema creation with primary/foreign keys</span>
+            </button>
           </div>
         </div>
 
-        <!-- Privacy & Specification Guarantee -->
-        <div style="margin-top: 48px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px;">
-          <div style="padding: 20px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);">
-            <h4 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">Zero Data Collection</h4>
-            <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">All data processed by SQL Formatter stays exclusively on your machine.</p>
+        <!-- Privacy & Specification Guarantee Cards -->
+        <div class="sql-guarantee-grid">
+          <div class="sql-guarantee-card">
+            <h4 class="sql-guar-title">Zero Remote Telemetry</h4>
+            <p class="sql-guar-desc">All SQL parsing, beautification, and minification runs 100% inside your local browser. Proprietary database queries and schemas never touch any server.</p>
           </div>
-          <div style="padding: 20px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);">
-            <h4 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">Direct Canonical URL</h4>
-            <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">Accessible at <code>/tools/sql-formatter/</code> without any multi-step redirects.</p>
+          <div class="sql-guarantee-card">
+            <h4 class="sql-guar-title">Multi-Dialect Compatibility</h4>
+            <p class="sql-guar-desc">Supports PostgreSQL, MySQL, SQLite, and ANSI SQL syntax, handling string literals, quotes, subqueries, and CTEs without corrupting content.</p>
           </div>
-          <div style="padding: 20px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);">
-            <h4 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">Offline Capability</h4>
-            <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">Engineered to work standalone without persistent backend dependencies.</p>
+          <div class="sql-guarantee-card">
+            <h4 class="sql-guar-title">Offline & Dependency-Free</h4>
+            <p class="sql-guar-desc">Engineered with vanilla JavaScript and zero remote CDNs. SQL Formatter operates completely offline in any modern web browser.</p>
           </div>
         </div>
       </div>
@@ -128,5 +308,6 @@
   </div>
 
   <script src="/assets/js/shared.js"></script>
+  <script src="/assets/js/sql-formatter.js"></script>
 </body>
 </html>

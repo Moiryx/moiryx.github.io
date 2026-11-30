@@ -1,0 +1,559 @@
+/* ==========================================================================
+   Moiryx Labs - SQL Formatter Styles (sql-formatter.css)
+   Deep Technical Dark Theme • Consistent with Moiryx Labs Design Tokens
+   ========================================================================== */
+
+/* Header Navigation & Privacy */
+.sql-header-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.sql-breadcrumb {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+}
+
+.sql-breadcrumb a {
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.sql-breadcrumb a:hover {
+  color: var(--accent-light);
+}
+
+.sql-breadcrumb .active {
+  color: var(--accent-light);
+}
+
+.sql-privacy-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  background: rgba(34, 197, 94, 0.1);
+  border: 1px solid rgba(34, 197, 94, 0.25);
+  border-radius: var(--radius-full);
+  color: #4ade80;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  line-height: 1;
+}
+
+.sql-privacy-pill svg {
+  flex-shrink: 0;
+  width: 13px;
+  height: 13px;
+  display: block;
+}
+
+/* Tool Hero Header */
+.sql-tool-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.sql-title-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+.sql-title {
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.sql-subtitle {
+  color: var(--text-secondary);
+  max-width: 760px;
+  font-size: 1.02rem;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* ==========================================================================
+   Toolbar & Dialect Selector Card
+   ========================================================================== */
+.sql-toolbar-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-xl);
+  padding: 16px 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.sql-main-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.sql-toolbar-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.sql-toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Select Dropdown */
+.sql-select {
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  font-size: 0.84rem;
+  font-weight: 600;
+  padding: 6px 12px;
+  outline: none;
+  cursor: pointer;
+  font-family: inherit;
+  transition: border-color 0.15s ease;
+}
+
+.sql-select:hover,
+.sql-select:focus {
+  border-color: var(--border-focus);
+}
+
+.sql-select-sm {
+  padding: 4px 8px;
+  font-size: 0.8rem;
+}
+
+/* Tool Buttons */
+.sql-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  color: var(--text-secondary);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  font-family: inherit;
+  user-select: none;
+}
+
+.sql-btn:hover {
+  background: var(--bg-surface-hover);
+  color: var(--text-primary);
+  border-color: var(--border-focus);
+}
+
+.sql-btn-primary {
+  background: var(--accent-dark);
+  border-color: var(--accent-primary);
+  color: #ffffff;
+}
+
+.sql-btn-primary:hover {
+  background: var(--accent-primary);
+  color: #ffffff;
+  box-shadow: 0 0 12px var(--accent-glow);
+}
+
+.sql-btn-danger:hover {
+  background: rgba(239, 68, 68, 0.15);
+  border-color: rgba(239, 68, 68, 0.4);
+  color: #f87171;
+}
+
+.sql-btn svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+/* Configuration Settings Bar */
+.sql-config-bar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-subtle);
+  font-size: 0.82rem;
+}
+
+.sql-config-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sql-config-label {
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.sql-checkbox-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  user-select: none;
+}
+
+.sql-checkbox {
+  accent-color: var(--accent-primary);
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   Dual-Pane Workspace (Input vs Output)
+   ========================================================================== */
+.sql-workspace-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+@media (max-width: 960px) {
+  .sql-workspace-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.sql-panel {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+  display: flex;
+  flex-direction: column;
+}
+
+.sql-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 18px;
+  background: var(--bg-secondary);
+  border-bottom: 1px solid var(--border-subtle);
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.sql-panel-title {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sql-panel-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.sql-panel-body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 440px;
+}
+
+.sql-textarea {
+  width: 100%;
+  flex: 1;
+  min-height: 440px;
+  padding: 16px;
+  background: var(--bg-primary);
+  color: #e2e8f0;
+  border: none;
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  line-height: 1.6;
+  resize: vertical;
+  outline: none;
+  white-space: pre;
+  overflow-wrap: normal;
+  overflow-x: auto;
+}
+
+.sql-textarea:focus {
+  background: #07080c;
+}
+
+/* Syntax Highlighted View Container */
+.sql-highlight-view {
+  width: 100%;
+  flex: 1;
+  min-height: 440px;
+  max-height: 600px;
+  padding: 16px;
+  background: var(--bg-primary);
+  color: #e2e8f0;
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  line-height: 1.6;
+  overflow: auto;
+  white-space: pre;
+  user-select: text;
+}
+
+/* Panel Footer */
+.sql-panel-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+  background: var(--bg-secondary);
+  border-top: 1px solid var(--border-subtle);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.sql-footer-stats {
+  font-family: var(--font-mono);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sql-status-msg {
+  font-family: var(--font-mono);
+  color: var(--accent-light);
+}
+
+/* Custom Scrollbars */
+.sql-textarea,
+.sql-highlight-view,
+.sql-samples-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.16) rgba(14, 16, 22, 0.6);
+}
+
+.sql-textarea::-webkit-scrollbar,
+.sql-highlight-view::-webkit-scrollbar,
+.sql-samples-scroll::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+.sql-textarea::-webkit-scrollbar-track,
+.sql-highlight-view::-webkit-scrollbar-track,
+.sql-samples-scroll::-webkit-scrollbar-track {
+  background: rgba(14, 16, 22, 0.7);
+  border-radius: var(--radius-sm);
+}
+
+.sql-textarea::-webkit-scrollbar-thumb,
+.sql-highlight-view::-webkit-scrollbar-thumb,
+.sql-samples-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  transition: background 0.15s ease;
+}
+
+.sql-textarea::-webkit-scrollbar-thumb:hover,
+.sql-highlight-view::-webkit-scrollbar-thumb:hover,
+.sql-samples-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(139, 128, 249, 0.4);
+  border-color: rgba(139, 128, 249, 0.5);
+}
+
+/* ==========================================================================
+   Syntax Highlighting Token Classes
+   ========================================================================== */
+.sql-hl-keyword {
+  color: #c4b5fd;
+  font-weight: 700;
+}
+
+.sql-hl-func {
+  color: #60a5fa;
+  font-weight: 600;
+}
+
+.sql-hl-string {
+  color: #34d399;
+}
+
+.sql-hl-number {
+  color: #fbbf24;
+}
+
+.sql-hl-comment {
+  color: #94a3b8;
+  font-style: italic;
+  opacity: 0.85;
+}
+
+.sql-hl-punct {
+  color: #e2e8f0;
+}
+
+.sql-hl-operator {
+  color: #f472b6;
+  font-weight: 600;
+}
+
+/* Empty State */
+.sql-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 260px;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  text-align: center;
+  padding: 24px;
+  gap: 8px;
+}
+
+.sql-empty-hint {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  margin: 0;
+}
+
+/* ==========================================================================
+   Sample Query Library Modal / Section
+   ========================================================================== */
+.sql-samples-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-xl);
+  padding: 24px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+  margin-bottom: 24px;
+}
+
+.sql-section-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0 0 6px 0;
+}
+
+.sql-section-desc {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  margin: 0 0 18px 0;
+  max-width: 760px;
+}
+
+.sql-samples-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 12px;
+}
+
+.sql-sample-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  padding: 12px 14px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  font-family: inherit;
+  gap: 4px;
+}
+
+.sql-sample-btn:hover {
+  background: var(--bg-surface-elevated);
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 10px rgba(139, 128, 249, 0.15);
+  transform: translateY(-1px);
+}
+
+.sql-sample-title {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.sql-sample-desc {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  line-height: 1.3;
+}
+
+/* ==========================================================================
+   Privacy & Specification Guarantee Cards
+   ========================================================================== */
+.sql-guarantee-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+  margin-top: 36px;
+  margin-bottom: 24px;
+}
+
+.sql-guarantee-card {
+  padding: 20px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  display: flex;
+  flex-direction: column;
+}
+
+.sql-guar-title {
+  font-size: 0.95rem;
+  margin: 0 0 6px 0;
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
+.sql-guar-desc {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+  margin: 0;
+}
