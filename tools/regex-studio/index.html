@@ -5,15 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#090a0f">
   
-  <title>Regex Studio — Regular Expression Tester & Match Breakdown | Moiryx Labs</title>
-  <meta name="description" content="Test, debug, and visualize regular expressions with match breakdowns and common presets.">
+  <title>Regex Tester & Debugger | Regex Studio | Moiryx Labs</title>
+  <meta name="description" content="Test, debug, and visualize JavaScript regular expressions with real-time match highlighting, capture groups, pattern explanations, replacement testing, and presets. 100% private.">
   <link rel="canonical" href="https://moiryx.github.io/tools/regex-studio/">
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://moiryx.github.io/tools/regex-studio/">
-  <meta property="og:title" content="Regex Studio — Regular Expression Tester & Match Breakdown | Moiryx Labs">
-  <meta property="og:description" content="Test, debug, and visualize regular expressions with match breakdowns and common presets.">
+  <meta property="og:title" content="Regex Tester & Debugger | Regex Studio | Moiryx Labs">
+  <meta property="og:description" content="Test, debug, and visualize JavaScript regular expressions with real-time match highlighting, capture groups, pattern explanations, replacement testing, and presets. 100% private.">
 
   <!-- Favicon / Branding -->
   <link rel="icon" type="image/x-icon" href="/assets/images/favicon.ico">
@@ -26,6 +26,7 @@
   <link rel="stylesheet" href="/assets/css/layout.css">
   <link rel="stylesheet" href="/assets/css/components.css">
   <link rel="stylesheet" href="/assets/css/responsive.css">
+  <link rel="stylesheet" href="/assets/css/regex-studio.css">
 </head>
 <body>
   <div class="page-container">
@@ -50,67 +51,346 @@
 
     <!-- Main Content -->
     <main class="main-content">
-      <div class="container" style="padding-top: 56px; padding-bottom: 72px;">
-        <!-- Breadcrumb -->
-        <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 20px; font-family: var(--font-mono);">
-          <a href="/" style="color: var(--text-secondary);">Home</a> / 
-          <a href="/tools/" style="color: var(--text-secondary);">Tools</a> / 
-          <span style="color: var(--accent-light);">Regex Studio</span>
+      <div class="container" style="padding-top: 48px; padding-bottom: 72px;">
+        <!-- Breadcrumbs & Privacy Indicator -->
+        <div class="rs-header-nav">
+          <div class="rs-breadcrumb">
+            <a href="/">Home</a> / 
+            <a href="/tools/">Tools</a> / 
+            <span class="active">Regex Studio</span>
+          </div>
+          <div class="rs-privacy-pill" title="All regular expression matching and evaluations run locally in your browser sandbox.">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+            <span>Client-Side Processing &bull; Patterns Never Transmitted</span>
+          </div>
         </div>
 
-        <!-- Tool Header -->
-        <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: 32px; padding-bottom: 24px; border-bottom: 1px solid var(--border-subtle);">
+        <!-- Tool Hero Header -->
+        <div class="rs-tool-header">
           <div>
-            <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
-              <h1 style="font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 800; letter-spacing: -0.03em;">Regex Studio</h1>
-              <span class="tool-badge soon">Coming soon</span>
+            <div class="rs-title-group">
+              <h1 class="rs-title">Regex Studio</h1>
+              <span class="tool-badge ready">Available</span>
             </div>
-            <p style="color: var(--text-secondary); max-width: 720px; font-size: 1.05rem; line-height: 1.6;">
-              Test, debug, and visualize regular expressions with match breakdowns and common presets.
+            <p class="rs-subtitle">
+              Professional browser-native regular expression workspace. Real-time match highlighting, numbered & named capture groups, visual pattern breakdown, replacement tester, and curated presets library.
             </p>
           </div>
 
           <div style="display: flex; gap: 10px;">
-            <span class="tool-category">Text & Code</span>
+            <span class="tool-category">Text &amp; Code</span>
           </div>
         </div>
 
-        <!-- Tool Canvas / Interface Placeholder -->
-        <div style="background: var(--bg-surface); border: 1px solid var(--border-default); border-radius: var(--radius-xl); padding: 48px 24px; text-align: center; min-height: 380px; display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: 0 8px 32px rgba(0,0,0,0.25);">
-          <div style="width: 56px; height: 56px; border-radius: var(--radius-md); background: rgba(139, 128, 249, 0.1); border: 1px solid rgba(139, 128, 249, 0.25); display: flex; align-items: center; justify-content: center; color: var(--accent-light); margin-bottom: 20px;">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="10"></circle>
-              <line x1="12" y1="8" x2="12" y2="12"></line>
-              <line x1="12" y1="16" x2="12.01" y2="16"></line>
-            </svg>
+        <!-- Master Regex Pattern Card -->
+        <div class="rs-pattern-card">
+          <div class="rs-pattern-header">
+            <div class="rs-section-label">
+              <span>Regular Expression Pattern</span>
+              <span id="rs-regex-status" class="rs-badge rs-badge-valid">Valid Pattern (JS ECMAScript)</span>
+            </div>
+
+            <!-- Preset Dropdown -->
+            <div class="rs-preset-picker-wrap">
+              <label for="rs-preset-select" class="rs-input-label" style="margin-bottom: 0;">Presets Library:</label>
+              <select id="rs-preset-select" class="rs-select" aria-label="Load predefined regular expression preset">
+                <option value="" disabled selected>Select a regex preset...</option>
+                <optgroup label="Common Patterns">
+                  <option value="email">Email Address</option>
+                  <option value="url">HTTP / HTTPS URL</option>
+                  <option value="ipv4">IPv4 Address</option>
+                  <option value="phone-in">Indian Phone (+91)</option>
+                  <option value="pincode-in">Indian PIN Code</option>
+                  <option value="uuid">UUID / GUID</option>
+                  <option value="date-iso">ISO Date (YYYY-MM-DD)</option>
+                  <option value="hex-color">Hex Color Code</option>
+                </optgroup>
+                <optgroup label="Developer Utilities">
+                  <option value="markdown-link">Markdown Link Extractor</option>
+                  <option value="html-tags">HTML Tag & Attributes</option>
+                  <option value="log-timestamp">Server Log Timestamp</option>
+                  <option value="duplicate-words">Repeated Words Detection</option>
+                </optgroup>
+              </select>
+            </div>
           </div>
-          <h2 style="font-size: 1.4rem; font-weight: 700; margin-bottom: 10px; color: var(--text-primary);">Regex Studio is Under Development</h2>
-          <p style="color: var(--text-secondary); max-width: 540px; margin-bottom: 28px; line-height: 1.6; font-size: 0.95rem;">
-            This tool skeleton is established and ready for implementation. In keeping with Moiryx Labs principles, it will run entirely inside your browser with zero remote telemetry.
-          </p>
-          <div style="display: flex; gap: 12px; flex-wrap: wrap; justify-content: center;">
-            <a href="/tools/" class="btn btn-secondary">
-              &larr; Back to Tool Directory
-            </a>
-            <a href="https://github.com/Moiryx/moiryx.github.io" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-              View on GitHub
-            </a>
+
+          <!-- Regex Input with Delimiters and Flag Pills -->
+          <div id="rs-regex-bar" class="rs-regex-bar">
+            <span class="rs-delimiter">/</span>
+            <input type="text" id="rs-pattern-input" class="rs-pattern-input" value="[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}" placeholder="Enter regular expression..." spellcheck="false" autocomplete="off" autocapitalize="off">
+            <span class="rs-delimiter">/</span>
+
+            <!-- Flags Toggle Buttons -->
+            <div class="rs-flags-group" title="Toggle JavaScript regex flags">
+              <button class="rs-flag-btn active" data-flag="g" title="Global: Find all matches rather than stopping after the first">g</button>
+              <button class="rs-flag-btn" data-flag="i" title="Ignore Case: Case-insensitive matching">i</button>
+              <button class="rs-flag-btn" data-flag="m" title="Multiline: ^ and $ match start and end of line">m</button>
+              <button class="rs-flag-btn" data-flag="s" title="DotAll: . matches newline characters as well">s</button>
+              <button class="rs-flag-btn" data-flag="u" title="Unicode: Treat pattern as a sequence of Unicode code points">u</button>
+              <button class="rs-flag-btn" data-flag="y" title="Sticky: Match only from the index indicated by lastIndex">y</button>
+            </div>
+          </div>
+
+          <!-- Error message if invalid -->
+          <div id="rs-error-container" class="rs-pattern-footer" hidden>
+            <div id="rs-error-msg" class="rs-error-msg">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+              <span>Invalid Regular Expression</span>
+            </div>
+          </div>
+
+          <!-- Pattern Quick Actions -->
+          <div class="rs-pattern-footer">
+            <span style="font-size: 0.76rem; color: var(--text-muted); font-style: italic;">
+              Powered by native JavaScript RegExp engine (ECMAScript 2026).
+            </span>
+            <div class="rs-pattern-actions">
+              <button id="rs-btn-copy-regex" class="rs-btn-sm" title="Copy raw pattern string">Copy Pattern</button>
+              <button id="rs-btn-copy-literals" class="rs-btn-sm rs-btn-accent" title="Copy as /pattern/flags literal">Copy /pattern/flags</button>
+            </div>
           </div>
         </div>
 
-        <!-- Privacy & Specification Guarantee -->
-        <div style="margin-top: 48px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px;">
-          <div style="padding: 20px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);">
-            <h4 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">Zero Data Collection</h4>
-            <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">All data processed by Regex Studio stays exclusively on your machine.</p>
+        <!-- Match Summary & Navigation Bar -->
+        <div class="rs-summary-card">
+          <div class="rs-summary-stats">
+            <div class="rs-stat-item">
+              <span>Total Matches:</span>
+              <span id="rs-stat-matches" class="rs-stat-val rs-stat-accent">0</span>
+            </div>
+            <div class="rs-stat-item">
+              <span>Capture Groups:</span>
+              <span id="rs-stat-groups" class="rs-stat-val">0</span>
+            </div>
+            <div class="rs-stat-item">
+              <span>Execution Time:</span>
+              <span id="rs-stat-time" class="rs-stat-val">0.0ms</span>
+            </div>
           </div>
-          <div style="padding: 20px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);">
-            <h4 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">Direct Canonical URL</h4>
-            <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">Accessible at <code>/tools/regex-studio/</code> without any multi-step redirects.</p>
+
+          <!-- Step-by-Step Match Navigator -->
+          <div class="rs-match-navigator">
+            <span class="rs-nav-label">Match:</span>
+            <span id="rs-nav-idx" class="rs-nav-label" style="font-weight: 700; color: var(--text-primary);">0 / 0</span>
+            <button id="rs-nav-prev" class="rs-nav-btn" title="Previous Match (Shift+Tab)" disabled>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            </button>
+            <button id="rs-nav-next" class="rs-nav-btn" title="Next Match (Tab)" disabled>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </button>
           </div>
-          <div style="padding: 20px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);">
-            <h4 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">Offline Capability</h4>
-            <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">Engineered to work standalone without persistent backend dependencies.</p>
+        </div>
+
+        <!-- Dual-Pane Workspace Grid -->
+        <div class="rs-workspace-grid">
+          <!-- Left: Test Text Editor -->
+          <div class="rs-panel">
+            <div class="rs-panel-header">
+              <div class="rs-panel-title">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                <span>Test String</span>
+              </div>
+              <div class="rs-panel-actions">
+                <button id="rs-btn-sample" class="rs-btn-sm" title="Load sample test string">Sample</button>
+                <button id="rs-btn-upload" class="rs-btn-sm" title="Upload local text file">Upload</button>
+                <input type="file" id="rs-file-input" accept=".txt,.log,.json,.csv,.md,.js,.py,.html" style="display: none;">
+                <button id="rs-btn-copy-text" class="rs-btn-sm" title="Copy test text">Copy</button>
+                <button id="rs-btn-clear" class="rs-btn-sm rs-btn-danger" title="Clear test text">Clear</button>
+              </div>
+            </div>
+            <div class="rs-panel-body">
+              <textarea id="rs-test-editor" class="rs-textarea" placeholder="Paste or type test text here to test against your regular expression..." spellcheck="false"></textarea>
+            </div>
+            <div class="rs-panel-footer">
+              <div class="rs-footer-stats">
+                <span id="rs-txt-chars">0 chars</span> &bull; 
+                <span id="rs-txt-words">0 words</span> &bull; 
+                <span id="rs-txt-lines">0 lines</span>
+              </div>
+              <span style="font-size: 0.75rem; color: var(--text-muted);">Real-time live matching</span>
+            </div>
+          </div>
+
+          <!-- Right: Visual Match Highlighting Stream -->
+          <div class="rs-panel">
+            <div class="rs-panel-header">
+              <div class="rs-panel-title">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                <span>Live Match Highlighting</span>
+              </div>
+              <div class="rs-panel-actions">
+                <span style="font-size: 0.75rem; color: var(--text-muted); font-family: var(--font-mono);">Click match to focus</span>
+              </div>
+            </div>
+            <div class="rs-panel-body">
+              <div id="rs-highlight-stream" class="rs-highlight-stream">
+                <div class="rs-empty-state">
+                  <p class="rs-empty-hint">Type or paste test string on the left to inspect matched segments.</p>
+                </div>
+              </div>
+            </div>
+            <div class="rs-panel-footer">
+              <span style="font-size: 0.76rem; color: var(--text-muted);">
+                Alternating pastel colors distinguish contiguous match boundaries.
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tabbed Navigation for Deep Inspection & Utilities -->
+        <div class="rs-tabs-bar">
+          <div class="rs-tabs-group" role="tablist">
+            <button class="rs-tab-btn active" data-tab="details" role="tab" aria-selected="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
+              Match Details & Groups
+            </button>
+            <button class="rs-tab-btn" data-tab="explain" role="tab" aria-selected="false">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+              Pattern Explanation
+            </button>
+            <button class="rs-tab-btn" data-tab="replace" role="tab" aria-selected="false">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><polyline points="7 23 3 19 7 15"></polyline><path d="M21 13v2a4 4 0 0 1-4 4H3"></path></svg>
+              Replace Tester
+            </button>
+            <button class="rs-tab-btn" data-tab="split" role="tab" aria-selected="false">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="2" x2="12" y2="22"></line><polyline points="17 5 12 2 7 5"></polyline><polyline points="17 19 12 22 7 19"></polyline></svg>
+              Split & Extract Utilities
+            </button>
+          </div>
+        </div>
+
+        <!-- TAB 1: Match Details & Capture Groups List -->
+        <div id="rs-pane-details" class="rs-tab-pane active" role="tabpanel">
+          <div class="rs-details-card">
+            <h3 style="font-size: 1.1rem; font-weight: 700; margin-top: 0; margin-bottom: 6px; color: var(--text-primary);">
+              Capture Groups & Match Inspector
+            </h3>
+            <p style="font-size: 0.88rem; color: var(--text-secondary); margin-top: 0; margin-bottom: 18px;">
+              Examine each match along with its start/end character offsets, captured numbered groups, and named capturing group dictionaries.
+            </p>
+            <div id="rs-details-list" class="rs-details-scroll">
+              <div class="rs-empty-state">
+                <p class="rs-empty-hint">No matches found in the current test string.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: Pattern Explanation Breakdown -->
+        <div id="rs-pane-explain" class="rs-tab-pane" role="tabpanel">
+          <div class="rs-explain-card">
+            <h3 style="font-size: 1.1rem; font-weight: 700; margin-top: 0; margin-bottom: 6px; color: var(--text-primary);">
+              Regex Syntax Token Breakdown
+            </h3>
+            <p style="font-size: 0.88rem; color: var(--text-secondary); margin-top: 0; margin-bottom: 18px;">
+              Educational component-by-component explanation of the tokens, character classes, anchors, lookarounds, and quantifiers in your active pattern.
+            </p>
+            <div id="rs-explain-list" class="rs-explain-scroll">
+              <!-- Rendered via JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: Replace Tester -->
+        <div id="rs-pane-replace" class="rs-tab-pane" role="tabpanel">
+          <div class="rs-replace-card">
+            <h3 style="font-size: 1.1rem; font-weight: 700; margin-top: 0; margin-bottom: 6px; color: var(--text-primary);">
+              Regex Replacement Tester
+            </h3>
+            <p style="font-size: 0.88rem; color: var(--text-secondary); margin-top: 0; margin-bottom: 20px;">
+              Test replacement expressions using standard ECMAScript substitution patterns without modifying your original input text.
+            </p>
+
+            <div class="rs-replace-grid">
+              <!-- Left: Replacement Configuration -->
+              <div class="rs-replace-input-col">
+                <div class="rs-field-group">
+                  <label for="rs-replace-input" class="rs-input-label">Replacement Pattern:</label>
+                  <input type="text" id="rs-replace-input" class="rs-input" value="[$&]" placeholder="e.g. [$1], &quot;$&amp;&quot;, or masked string" spellcheck="false">
+                </div>
+
+                <div class="rs-field-group">
+                  <label class="rs-input-label">Supported Replacement Syntax:</label>
+                  <div class="rs-syntax-pills">
+                    <span class="rs-syntax-pill"><code>$&amp;</code> Full match</span>
+                    <span class="rs-syntax-pill"><code>$1, $2</code> Group 1, 2...</span>
+                    <span class="rs-syntax-pill"><code>$&lt;name&gt;</code> Named group</span>
+                    <span class="rs-syntax-pill"><code>$`</code> Text before match</span>
+                    <span class="rs-syntax-pill"><code>$'</code> Text after match</span>
+                    <span class="rs-syntax-pill"><code>$$</code> Literal '$'</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right: Replacement Preview Result -->
+              <div class="rs-output-col">
+                <div class="rs-output-header">
+                  <label class="rs-input-label">Result Preview:</label>
+                  <div style="display: flex; gap: 6px;">
+                    <button id="rs-btn-copy-replace" class="rs-btn-sm" title="Copy replacement output">Copy Result</button>
+                    <button id="rs-btn-dl-replace" class="rs-btn-sm" title="Download text file">Download</button>
+                  </div>
+                </div>
+                <div id="rs-replace-output" class="rs-output-box"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 4: Split & Extract Utilities -->
+        <div id="rs-pane-split" class="rs-tab-pane" role="tabpanel">
+          <div class="rs-util-card">
+            <h3 style="font-size: 1.1rem; font-weight: 700; margin-top: 0; margin-bottom: 6px; color: var(--text-primary);">
+              Regex Quick Utilities
+            </h3>
+            <p style="font-size: 0.88rem; color: var(--text-secondary); margin-top: 0; margin-bottom: 20px;">
+              Split test strings with regex delimiters, extract all matched values into a plain text list, or export clean patterns.
+            </p>
+
+            <div class="rs-util-grid">
+              <!-- Split Tester -->
+              <div class="rs-util-box">
+                <div class="rs-util-title">
+                  <span>String Split Array (<code style="color: var(--accent-light);">text.split(regex)</code>)</span>
+                  <span id="rs-split-count" class="rs-badge rs-badge-neutral">0 items</span>
+                </div>
+                <p class="rs-util-desc">
+                  Splits the test string wherever the regular expression matches, displaying the resulting indexed array fragments.
+                </p>
+                <div id="rs-split-output" class="rs-split-results">
+                  <!-- Rendered via JS -->
+                </div>
+              </div>
+
+              <!-- Match Extraction -->
+              <div class="rs-util-box">
+                <div class="rs-util-title">
+                  <span>Match List Extraction</span>
+                  <button id="rs-btn-extract-matches" class="rs-btn-sm rs-btn-accent">Extract All</button>
+                </div>
+                <p class="rs-util-desc">
+                  Collects all matched substrings into a newline-separated list for easy copying or spreadsheet import.
+                </p>
+                <textarea id="rs-extract-output" class="rs-textarea" style="min-height: 140px; max-height: 180px; font-size: 0.82rem;" placeholder="Click 'Extract All' to collect matched values here..." readonly></textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Privacy & Specification Guarantee Cards -->
+        <div class="rs-guarantee-grid">
+          <div class="rs-guarantee-card">
+            <h4 class="rs-guar-title">Zero Remote Telemetry</h4>
+            <p class="rs-guar-desc">All regex compilations, test string evaluations, and replacement substitutions execute 100% inside your local browser. No data leaves your machine.</p>
+          </div>
+          <div class="rs-guarantee-card">
+            <h4 class="rs-guar-title">ECMAScript Standard Engine</h4>
+            <p class="rs-guar-desc">Uses native JavaScript RegExp execution with full support for modern ECMAScript features including named groups, Unicode, sticky, and dotAll flags.</p>
+          </div>
+          <div class="rs-guarantee-card">
+            <h4 class="rs-guar-title">Offline & Dependency-Free</h4>
+            <p class="rs-guar-desc">Engineered with vanilla JavaScript and zero remote CDNs. Regex Studio operates completely offline after initial load.</p>
           </div>
         </div>
       </div>
@@ -121,17 +401,13 @@
       <div class="container">
         <div class="footer-bottom" style="border: none; padding: 0;">
           <div>&copy; 2026 Moiryx Labs &bull; Regex Studio</div>
-          <div><a href="/" style="color: var(--accent-light);">All Developer Tools</a></div>
+          <div><a href="/tools/" style="color: var(--accent-light);">All Developer Tools</a></div>
         </div>
       </div>
     </footer>
   </div>
 
   <script src="/assets/js/shared.js"></script>
+  <script src="/assets/js/regex-studio.js"></script>
 </body>
 </html>
-
-
-
-
-
