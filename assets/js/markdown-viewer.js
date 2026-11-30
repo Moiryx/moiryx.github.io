@@ -1,5 +1,5 @@
 /**
- * Moyrix Labs - Markdown Viewer Application Script (markdown-viewer.js)
+ * Moiryx Labs - Markdown Viewer Application Script (markdown-viewer.js)
  * High-performance, client-side, zero-telemetry Markdown editor with live preview,
  * syntax highlighting, DOMPurify sanitization, and keyboard shortcuts.
  */
@@ -8,7 +8,7 @@
   'use strict';
 
   // Sample Markdown document demonstrating comprehensive GFM features
-  const SAMPLE_MARKDOWN = `# Welcome to Moyrix Labs Markdown Viewer
+  const SAMPLE_MARKDOWN = `# Welcome to Moiryx Labs Markdown Viewer
 
 A fast, lightweight, and **100% privacy-first** Markdown editor and live preview tool. Your content never leaves your browser sandbox.
 
@@ -28,7 +28,7 @@ A fast, lightweight, and **100% privacy-first** Markdown editor and live preview
 Here is an example in JavaScript:
 
 \`\`\`javascript
-// Moyrix Labs client-side utility helper
+// Moiryx Labs client-side utility helper
 function calculateReadingTime(words) {
   const wordsPerMinute = 200;
   const minutes = Math.ceil(words / wordsPerMinute);
@@ -42,7 +42,7 @@ And in Python:
 
 \`\`\`python
 def greet(name: str) -> str:
-    """Return a warm greeting from Moyrix Labs."""
+    """Return a warm greeting from Moiryx Labs."""
     return f"Hello, {name}! Everything is processed locally."
 
 print(greet("Developer"))

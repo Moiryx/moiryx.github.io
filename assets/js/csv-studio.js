@@ -1,5 +1,5 @@
 /**
- * Moyrix Labs - CSV Studio (csv-studio.js)
+ * Moiryx Labs - CSV Studio (csv-studio.js)
  * Standalone browser-native CSV workspace, parser, data grid, and exporter.
  * Zero external runtime dependencies. Zero remote transmission.
  */

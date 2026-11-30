@@ -5,15 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#090a0f">
   
-  <title>SVGLab — Vector SVG Minifier & Real-Time Path Inspector | Moyrix Labs</title>
-  <meta name="description" content="Interactive SVG minifier, code cleaner, sprite generator, and real-time path inspection canvas.">
+  <title>SVGLab — Vector SVG Minifier, Optimizer & Real-Time Inspector | Moiryx Labs</title>
+  <meta name="description" content="Interactive browser-native SVG editor, optimizer, minifier, sprite generator, and real-time path inspection canvas. 100% private and client-side.">
   <link rel="canonical" href="https://moiryx.github.io/tools/svglab/">
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://moiryx.github.io/tools/svglab/">
-  <meta property="og:title" content="SVGLab — Vector SVG Minifier & Real-Time Path Inspector | Moyrix Labs">
-  <meta property="og:description" content="Interactive SVG minifier, code cleaner, sprite generator, and real-time path inspection canvas.">
+  <meta property="og:title" content="SVGLab — Vector SVG Minifier, Optimizer & Real-Time Inspector | Moiryx Labs">
+  <meta property="og:description" content="Interactive browser-native SVG editor, optimizer, minifier, sprite generator, and real-time path inspection canvas. 100% client-side.">
 
   <!-- Favicon / Branding -->
   <link rel="icon" type="image/x-icon" href="/assets/images/favicon.ico">
@@ -26,18 +26,19 @@
   <link rel="stylesheet" href="/assets/css/layout.css">
   <link rel="stylesheet" href="/assets/css/components.css">
   <link rel="stylesheet" href="/assets/css/responsive.css">
+  <link rel="stylesheet" href="/assets/css/svglab.css">
 </head>
 <body>
   <div class="page-container">
     <!-- Header -->
     <header class="site-header">
       <div class="container">
-        <a href="/" class="brand" aria-label="Moyrix Labs Homepage">
+        <a href="/" class="brand" aria-label="Moiryx Labs Homepage">
           <div class="brand-mark" aria-hidden="true">
-            <img src="/assets/images/logo.png" alt="Moyrix Labs Logo" width="36" height="36" loading="eager">
+            <img src="/assets/images/logo.png" alt="Moiryx Labs Logo" width="36" height="36" loading="eager">
           </div>
           <div class="brand-text">
-            Moyrix<span>Labs</span>
+            Moiryx<span>Labs</span>
           </div>
         </a>
 
@@ -50,67 +51,549 @@
 
     <!-- Main Content -->
     <main class="main-content">
-      <div class="container" style="padding-top: 56px; padding-bottom: 72px;">
-        <!-- Breadcrumb -->
-        <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 20px; font-family: var(--font-mono);">
-          <a href="/" style="color: var(--text-secondary);">Home</a> / 
-          <a href="/tools/" style="color: var(--text-secondary);">Tools</a> / 
-          <span style="color: var(--accent-light);">SVGLab</span>
+      <div class="container" style="padding-top: 48px; padding-bottom: 72px;">
+        <!-- Breadcrumb & Privacy Badge -->
+        <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 20px;">
+          <div style="font-size: 0.85rem; color: var(--text-muted); font-family: var(--font-mono);">
+            <a href="/" style="color: var(--text-secondary);">Home</a> / 
+            <a href="/tools/" style="color: var(--text-secondary);">Tools</a> / 
+            <span style="color: var(--accent-light);">SVGLab</span>
+          </div>
+          <div class="privacy-badge">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+            Client-Side Processing &bull; SVG Files Never Transmitted
+          </div>
         </div>
 
         <!-- Tool Header -->
-        <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: 32px; padding-bottom: 24px; border-bottom: 1px solid var(--border-subtle);">
+        <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: 24px; padding-bottom: 20px; border-bottom: 1px solid var(--border-subtle);">
           <div>
-            <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
-              <h1 style="font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 800; letter-spacing: -0.03em;">SVGLab</h1>
-              <span class="tool-badge soon">Coming soon</span>
+            <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 10px;">
+              <h1 style="font-size: clamp(1.8rem, 4vw, 2.4rem); font-weight: 800; letter-spacing: -0.03em;">SVGLab</h1>
+              <span class="tool-badge ready">Available</span>
             </div>
-            <p style="color: var(--text-secondary); max-width: 720px; font-size: 1.05rem; line-height: 1.6;">
-              Interactive SVG minifier, code cleaner, sprite generator, and real-time path inspection canvas.
+            <p style="color: var(--text-secondary); max-width: 720px; font-size: 1.02rem; line-height: 1.6;">
+              Inspect and edit SVG source code, optimize vector assets, analyze paths and definitions, generate SVG symbol sprites, and test rendering on an interactive canvas.
             </p>
           </div>
 
           <div style="display: flex; gap: 10px;">
-            <span class="tool-category">Images & Graphics</span>
+            <span class="tool-category">Images &amp; Graphics</span>
           </div>
         </div>
 
-        <!-- Tool Canvas / Interface Placeholder -->
-        <div style="background: var(--bg-surface); border: 1px solid var(--border-default); border-radius: var(--radius-xl); padding: 48px 24px; text-align: center; min-height: 380px; display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: 0 8px 32px rgba(0,0,0,0.25);">
-          <div style="width: 56px; height: 56px; border-radius: var(--radius-md); background: rgba(139, 128, 249, 0.1); border: 1px solid rgba(139, 128, 249, 0.25); display: flex; align-items: center; justify-content: center; color: var(--accent-light); margin-bottom: 20px;">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="10"></circle>
-              <line x1="12" y1="8" x2="12" y2="12"></line>
-              <line x1="12" y1="16" x2="12.01" y2="16"></line>
-            </svg>
+        <!-- SVGLab Container -->
+        <div class="svglab-container">
+          <!-- Privacy Notice Banner -->
+          <div class="svglab-notice-banner">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+            <div>
+              <strong>Client-Side Processing:</strong> SVG files and source code are processed locally in your browser. Nothing is uploaded or transmitted to Moiryx Labs.
+            </div>
           </div>
-          <h2 style="font-size: 1.4rem; font-weight: 700; margin-bottom: 10px; color: var(--text-primary);">SVGLab is Under Development</h2>
-          <p style="color: var(--text-secondary); max-width: 540px; margin-bottom: 28px; line-height: 1.6; font-size: 0.95rem;">
-            This tool skeleton is established and ready for implementation. In keeping with Moyrix Labs principles, it will run entirely inside your browser with zero remote telemetry.
-          </p>
-          <div style="display: flex; gap: 12px; flex-wrap: wrap; justify-content: center;">
-            <a href="/tools/" class="btn btn-secondary">
-              &larr; Back to Tool Directory
-            </a>
-            <a href="https://github.com/Moiryx/moiryx.github.io" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-              View on GitHub
-            </a>
+
+          <!-- Security Alert Box (Displays if unsafe elements/scripts are neutralized) -->
+          <div class="svglab-security-alert" id="svglab-security-alert">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+            <div class="alert-content">
+              <div class="alert-title">Potentially Unsafe Content Neutralized</div>
+              <div class="alert-details" id="svglab-security-details">Embedded scripts, executable links, or active event handlers were detected and safely removed for preview security.</div>
+            </div>
+          </div>
+
+          <!-- Tabs Navigation -->
+          <div class="svglab-tabs">
+            <button class="svglab-tab-btn active" data-tab="editor">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+              Editor &amp; Preview
+            </button>
+            <button class="svglab-tab-btn" data-tab="optimizer">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+              SVG Optimizer
+            </button>
+            <button class="svglab-tab-btn" data-tab="inspector">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+              Structure Inspector
+            </button>
+            <button class="svglab-tab-btn" data-tab="path-inspector">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3l7.07 16.97 2.51-7.39 7.39-2.51L3 3z"></path><path d="M13 13l6 6"></path></svg>
+              Path Inspector
+            </button>
+            <button class="svglab-tab-btn" data-tab="sprites">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+              Sprite Generator
+            </button>
+          </div>
+
+          <!-- TAB 1: Editor & Preview Split Workspace -->
+          <div class="svglab-tab-pane active" id="svglab-tab-editor">
+            <div class="svglab-split-workspace">
+              <!-- Left: SVG Code Editor -->
+              <div class="svglab-card">
+                <div class="svglab-card-header">
+                  <div class="svglab-card-title">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                    SVG Source Code
+                  </div>
+                  <div class="svglab-card-actions">
+                    <label class="btn-tool" title="Upload SVG file" style="cursor: pointer;">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                      Upload
+                      <input type="file" id="svglab-file-upload" accept=".svg,image/svg+xml" style="display: none;">
+                    </label>
+                    <button class="btn-tool" id="btn-load-sample" title="Load sample SVG illustration">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                      Sample
+                    </button>
+                    <button class="btn-tool" id="btn-format-svg" title="Format &amp; pretty-print SVG code">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="21" y1="10" x2="3" y2="10"></line><line x1="21" y1="6" x2="3" y2="6"></line><line x1="21" y1="14" x2="3" y2="14"></line><line x1="21" y1="18" x2="3" y2="18"></line></svg>
+                      Format
+                    </button>
+                    <button class="btn-tool" id="btn-minify-svg" title="Minify SVG source code">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 14 10 14 10 20"></polyline><polyline points="20 10 14 10 14 4"></polyline></svg>
+                      Minify
+                    </button>
+                    <button class="btn-tool" id="btn-copy-svg" title="Copy SVG source to clipboard">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                      Copy
+                    </button>
+                    <button class="btn-tool" id="btn-download-svg" title="Download SVG file">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                      Download
+                    </button>
+                    <button class="btn-tool" id="btn-clear-svg" title="Clear editor content">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                      Clear
+                    </button>
+                  </div>
+                </div>
+
+                <div class="svglab-editor-body">
+                  <textarea id="svglab-editor-input" class="svglab-textarea" placeholder="Paste or type raw SVG XML code here..." spellcheck="false"></textarea>
+                  
+                  <div class="svglab-parse-error-box" id="svglab-parse-error">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+                    <span id="svglab-error-msg">Parsing error</span>
+                  </div>
+                </div>
+
+                <div class="svglab-editor-footer">
+                  <div style="display: flex; gap: 14px;">
+                    <span id="svglab-char-count">0 chars</span>
+                    <span>&bull;</span>
+                    <span id="svglab-byte-count">0 B</span>
+                  </div>
+                  <div>
+                    <button class="btn-tool" id="btn-add-current-to-sprite" title="Add this SVG into the sprite generator">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                      Add to Sprites
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right: Interactive Live Preview Canvas -->
+              <div class="svglab-card">
+                <div class="svglab-card-header">
+                  <div class="svglab-card-title">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+                    Interactive Preview Canvas
+                  </div>
+                  <div class="svglab-card-actions">
+                    <span style="font-size: 0.8rem; font-family: var(--font-mono); color: var(--text-muted);" id="svglab-preview-dim-info">0 &times; 0</span>
+                  </div>
+                </div>
+
+                <div class="svglab-preview-container">
+                  <div class="svglab-preview-viewport preview-bg-checker" id="svglab-preview-viewport">
+                    <div class="svglab-svg-stage" id="svglab-svg-stage">
+                      <!-- SVG rendered here safely -->
+                    </div>
+
+                    <div class="svglab-empty-state" id="svglab-empty-preview" style="display: none;">
+                      <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+                      <h4>No SVG Loaded</h4>
+                      <p>Paste SVG source into the editor or upload an SVG file to preview it here.</p>
+                    </div>
+
+                    <!-- Floating Canvas Controls -->
+                    <div class="svglab-preview-controls">
+                      <button class="preview-ctrl-btn" id="svglab-zoom-out" title="Zoom Out">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                      </button>
+                      <span class="preview-zoom-label" id="svglab-zoom-level">100%</span>
+                      <button class="preview-ctrl-btn" id="svglab-zoom-in" title="Zoom In">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                      </button>
+                      <div class="preview-ctrl-sep"></div>
+                      <button class="preview-ctrl-btn" id="svglab-zoom-fit" title="Fit to View">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path></svg>
+                      </button>
+                      <button class="preview-ctrl-btn" id="svglab-zoom-reset" title="Reset Zoom">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></svg>
+                      </button>
+                      <div class="preview-ctrl-sep"></div>
+                      <button class="preview-ctrl-btn" id="svglab-bg-toggle" title="Toggle Background (Dark / Checkerboard / Light)">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a10 10 0 0 1 0 20z" fill="currentColor"></path></svg>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 2: SVG Optimizer -->
+          <div class="svglab-tab-pane" id="svglab-tab-optimizer">
+            <div class="svglab-card">
+              <div class="svglab-card-header">
+                <div class="svglab-card-title">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                  Client-Side SVG Optimizer &amp; Cleanup Utility
+                </div>
+                <div class="svglab-card-actions">
+                  <button class="btn-tool primary" id="btn-run-opt">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                    Optimize SVG
+                  </button>
+                  <button class="btn-tool" id="btn-apply-opt-to-editor">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    Apply to Editor
+                  </button>
+                  <button class="btn-tool" id="btn-copy-opt">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                    Copy Optimized
+                  </button>
+                  <button class="btn-tool" id="btn-download-opt">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                    Download
+                  </button>
+                  <button class="btn-tool" id="btn-reset-opt">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                    Reset
+                  </button>
+                </div>
+              </div>
+
+              <!-- Metrics Summary Bar -->
+              <div class="svglab-stat-badge-row">
+                <div class="stat-metric-pill">
+                  <span class="caption">Original Size</span>
+                  <span class="value" id="opt-orig-size">0 B</span>
+                </div>
+                <div class="stat-metric-pill">
+                  <span class="caption">Optimized Size</span>
+                  <span class="value" id="opt-new-size">0 B</span>
+                </div>
+                <div class="stat-metric-pill highlight">
+                  <span class="caption">Bytes Saved</span>
+                  <span class="value" id="opt-saved-size">0 B</span>
+                </div>
+                <div class="stat-metric-pill highlight">
+                  <span class="caption">Reduction</span>
+                  <span class="value" id="opt-percent">0%</span>
+                </div>
+              </div>
+
+              <div class="svglab-opt-grid">
+                <!-- Optimizer Config Checklist -->
+                <div class="svglab-opt-options">
+                  <h4 style="font-size: 0.88rem; color: var(--accent-light); margin-bottom: 4px; font-weight: 700;">Optimization Rules</h4>
+                  
+                  <label class="opt-checkbox-group">
+                    <input type="checkbox" id="opt-chk-comments" checked>
+                    <div class="label-wrap">
+                      <span class="title">Remove comments</span>
+                      <span class="desc">Strip XML &amp; HTML comments throughout markup.</span>
+                    </div>
+                  </label>
+
+                  <label class="opt-checkbox-group">
+                    <input type="checkbox" id="opt-chk-metadata" checked>
+                    <div class="label-wrap">
+                      <span class="title">Remove editor metadata</span>
+                      <span class="desc">Strip &lt;metadata&gt;, &lt;desc&gt;, and Figma / Inkscape / Sketch namespaces.</span>
+                    </div>
+                  </label>
+
+                  <label class="opt-checkbox-group">
+                    <input type="checkbox" id="opt-chk-redundant-attrs" checked>
+                    <div class="label-wrap">
+                      <span class="title">Remove redundant attributes</span>
+                      <span class="desc">Strip empty IDs/classes, stroke defaults and redundant declarations.</span>
+                    </div>
+                  </label>
+
+                  <label class="opt-checkbox-group">
+                    <input type="checkbox" id="opt-chk-empty-containers" checked>
+                    <div class="label-wrap">
+                      <span class="title">Remove empty elements</span>
+                      <span class="desc">Safely remove empty groups (&lt;g&gt;) without IDs.</span>
+                    </div>
+                  </label>
+
+                  <label class="opt-checkbox-group">
+                    <input type="checkbox" id="opt-chk-minify-styles" checked>
+                    <div class="label-wrap">
+                      <span class="title">Minify embedded CSS</span>
+                      <span class="desc">Compress stylesheets contained within &lt;style&gt; blocks.</span>
+                    </div>
+                  </label>
+
+                  <label class="opt-checkbox-group">
+                    <input type="checkbox" id="opt-chk-whitespace" checked>
+                    <div class="label-wrap">
+                      <span class="title">Collapse whitespace</span>
+                      <span class="desc">Strip newlines and spaces between XML tags.</span>
+                    </div>
+                  </label>
+                </div>
+
+                <!-- Side-by-side Source Code Diffs -->
+                <div class="svglab-diff-container">
+                  <div class="diff-pane">
+                    <div class="diff-pane-title">
+                      <span>Original SVG Source</span>
+                    </div>
+                    <textarea id="opt-original-text" spellcheck="false" placeholder="Paste source to optimize..."></textarea>
+                  </div>
+                  <div class="diff-pane">
+                    <div class="diff-pane-title">
+                      <span>Optimized Output</span>
+                    </div>
+                    <textarea id="opt-result-text" spellcheck="false" readonly placeholder="Optimized SVG code will appear here..."></textarea>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 3: SVG Structure Inspector -->
+          <div class="svglab-tab-pane" id="svglab-tab-inspector">
+            <div class="svglab-card">
+              <div class="svglab-card-header">
+                <div class="svglab-card-title">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                  SVG Structure &amp; Element Breakdown
+                </div>
+              </div>
+
+              <div class="svglab-inspector-grid">
+                <!-- Section 1: Dimensions & Canvas -->
+                <div class="inspector-section">
+                  <div class="inspector-section-header">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect></svg>
+                    Dimensions &amp; ViewBox
+                  </div>
+                  <table class="inspector-kv-table">
+                    <tr><td class="key">Width</td><td class="val" id="insp-width">-</td></tr>
+                    <tr><td class="key">Height</td><td class="val" id="insp-height">-</td></tr>
+                    <tr><td class="key">viewBox</td><td class="val" id="insp-viewbox">-</td></tr>
+                    <tr><td class="key">Aspect Ratio</td><td class="val" id="insp-aspect">-</td></tr>
+                  </table>
+                </div>
+
+                <!-- Section 2: Structure Counts -->
+                <div class="inspector-section">
+                  <div class="inspector-section-header">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
+                    Key Elements
+                  </div>
+                  <table class="inspector-kv-table">
+                    <tr><td class="key">Total Nodes</td><td class="val" id="insp-total-elems">0</td></tr>
+                    <tr><td class="key">Paths (&lt;path&gt;)</td><td class="val" id="insp-paths-count">0</td></tr>
+                    <tr><td class="key">Groups (&lt;g&gt;)</td><td class="val" id="insp-groups-count">0</td></tr>
+                    <tr><td class="key">Defs (&lt;defs&gt;)</td><td class="val" id="insp-defs-count">0</td></tr>
+                  </table>
+                </div>
+
+                <!-- Section 3: Visual & FX Assets -->
+                <div class="inspector-section">
+                  <div class="inspector-section-header">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                    Gradients &amp; Filters
+                  </div>
+                  <table class="inspector-kv-table">
+                    <tr><td class="key">Gradients</td><td class="val" id="insp-gradients-count">0</td></tr>
+                    <tr><td class="key">Filters</td><td class="val" id="insp-filters-count">0</td></tr>
+                    <tr><td class="key">ClipPaths / Masks</td><td class="val" id="insp-clipmasks-count">0 / 0</td></tr>
+                  </table>
+                </div>
+              </div>
+
+              <!-- Tag Breakdown Section -->
+              <div style="padding: 16px; border-top: 1px solid var(--border-subtle);">
+                <h4 style="font-size: 0.88rem; color: var(--accent-light); margin-bottom: 12px; font-weight: 700;">Element Tag Breakdown</h4>
+                <div class="elem-breakdown-chips" id="insp-elem-chips">
+                  <!-- Tag count chips generated here -->
+                </div>
+              </div>
+
+              <!-- Colors Palette Section -->
+              <div style="padding: 16px; border-top: 1px solid var(--border-subtle);">
+                <h4 style="font-size: 0.88rem; color: var(--accent-light); margin-bottom: 12px; font-weight: 700;">Detected Color Palette</h4>
+                <div class="color-swatches-grid" id="insp-colors-list">
+                  <!-- Color swatches rendered here -->
+                </div>
+              </div>
+
+              <!-- IDs & References Section -->
+              <div style="padding: 16px; border-top: 1px solid var(--border-subtle);">
+                <h4 style="font-size: 0.88rem; color: var(--accent-light); margin-bottom: 12px; font-weight: 700;">Element IDs &amp; Anchors</h4>
+                <div class="elem-breakdown-chips" id="insp-ids-list">
+                  <!-- IDs listed here -->
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 4: Path Inspector -->
+          <div class="svglab-tab-pane" id="svglab-tab-path-inspector">
+            <div class="svglab-card">
+              <div class="svglab-card-header">
+                <div class="svglab-card-title">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3l7.07 16.97 2.51-7.39 7.39-2.51L3 3z"></path><path d="M13 13l6 6"></path></svg>
+                  Path Inspector &amp; Live Canvas Highlighter
+                </div>
+                <div class="svglab-card-actions">
+                  <span style="font-size: 0.82rem; color: var(--text-muted);">Total Paths: <strong id="path-total-count-badge" style="color:var(--accent-light);">0</strong></span>
+                </div>
+              </div>
+
+              <div class="svglab-path-layout">
+                <!-- Left: Paths List -->
+                <div class="path-list-sidebar">
+                  <div class="path-list-header">
+                    <span>Paths in SVG</span>
+                    <span style="font-size: 0.75rem; color: var(--text-muted); font-weight: normal;">Click to inspect &amp; highlight</span>
+                  </div>
+                  <div class="path-list-scroll" id="svglab-path-list">
+                    <!-- Path list items rendered here -->
+                  </div>
+                </div>
+
+                <!-- Right: Selected Path Details -->
+                <div class="path-detail-panel">
+                  <div id="path-empty-detail" class="svglab-empty-state" style="padding: 40px 20px;">
+                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 3l7.07 16.97 2.51-7.39 7.39-2.51L3 3z"></path></svg>
+                    <h4>Select a Path</h4>
+                    <p>Select any &lt;path&gt; from the list to view its geometry, attributes, and highlight it on the canvas.</p>
+                  </div>
+
+                  <div id="path-active-detail" style="display: none; flex-direction: column; gap: 16px;">
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px;">
+                      <div class="stat-metric-pill">
+                        <span class="caption">Path ID</span>
+                        <span class="value" id="path-detail-id" style="font-size: 0.95rem;">-</span>
+                      </div>
+                      <div class="stat-metric-pill">
+                        <span class="caption">Fill</span>
+                        <span class="value" id="path-detail-fill" style="font-size: 0.95rem;">-</span>
+                      </div>
+                      <div class="stat-metric-pill">
+                        <span class="caption">Stroke</span>
+                        <span class="value" id="path-detail-stroke" style="font-size: 0.95rem;">-</span>
+                      </div>
+                      <div class="stat-metric-pill">
+                        <span class="caption">Stroke Width</span>
+                        <span class="value" id="path-detail-stroke-width" style="font-size: 0.95rem;">-</span>
+                      </div>
+                    </div>
+
+                    <div class="path-d-box">
+                      <div style="display: flex; align-items: center; justify-content: space-between;">
+                        <span style="font-size: 0.85rem; font-weight: 700; color: var(--text-secondary);">Raw Path Data (<code>d</code> attribute)</span>
+                        <button class="btn-tool" id="btn-copy-path-d">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                          Copy "d" Data
+                        </button>
+                      </div>
+                      <textarea id="path-detail-d" class="path-d-textarea" readonly spellcheck="false"></textarea>
+                    </div>
+
+                    <div style="font-size: 0.8rem; color: var(--text-muted); line-height: 1.5; background: var(--bg-surface-elevated); padding: 10px 14px; border-radius: var(--radius-md); border: 1px solid var(--border-subtle);">
+                      <strong style="color:var(--accent-light);">Note:</strong> The selected path is outlined with a glowing accent on the live canvas in the Editor tab for quick spatial identification.
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 5: SVG Sprite Generator -->
+          <div class="svglab-tab-pane" id="svglab-tab-sprites">
+            <div class="svglab-card">
+              <div class="svglab-card-header">
+                <div class="svglab-card-title">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+                  SVG Sprite Generator (&lt;symbol&gt; Bundle)
+                </div>
+                <div class="svglab-card-actions">
+                  <span style="font-size: 0.82rem; color: var(--text-muted);">Symbols: <strong id="sprite-count-badge" style="color:var(--accent-light);">0</strong></span>
+                  <button class="btn-tool" id="btn-copy-sprite">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                    Copy Sprite
+                  </button>
+                  <button class="btn-tool" id="btn-download-sprite">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                    Download .svg
+                  </button>
+                  <button class="btn-tool" id="btn-clear-sprites">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                    Clear All
+                  </button>
+                </div>
+              </div>
+
+              <div class="svglab-sprite-container">
+                <!-- Dropzone for Multiple SVG files -->
+                <div class="sprite-dropzone" id="sprite-dropzone">
+                  <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                  <div class="sprite-dropzone-text">Drop multiple SVG files here or click to browse</div>
+                  <div class="sprite-dropzone-sub">Files are compiled into reusable &lt;symbol&gt; elements with preserved viewBox boundaries.</div>
+                  <input type="file" id="sprite-file-input" multiple accept=".svg,image/svg+xml" style="display: none;">
+                </div>
+
+                <div id="sprite-empty-msg" class="svglab-empty-state" style="padding: 24px;">
+                  <p>No SVG icons uploaded yet. Drag files into the box above or use "Add to Sprites" from the Editor tab.</p>
+                </div>
+
+                <!-- Grid of Uploaded SVGs for ID editing and preview -->
+                <div class="sprite-items-grid" id="sprite-items-grid">
+                  <!-- Sprite cards rendered here -->
+                </div>
+
+                <!-- Generated Sprite Output Box -->
+                <div class="sprite-output-box">
+                  <span style="font-size: 0.84rem; font-weight: 700; color: var(--text-secondary);">Generated Sprite XML Code</span>
+                  <textarea id="sprite-output" spellcheck="false" readonly placeholder="Sprite SVG output will appear here once icons are added..."></textarea>
+                  
+                  <div class="sprite-usage-hint">
+                    <strong>How to use in your web application:</strong><br>
+                    Embed the generated SVG at the top of your HTML (or reference externally), then render any symbol by its ID:
+                    <div style="margin-top: 6px;">
+                      <code>&lt;svg class="icon"&gt;&lt;use href="#icon-id"&gt;&lt;/use&gt;&lt;/svg&gt;</code>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
 
-        <!-- Privacy & Specification Guarantee -->
+        <!-- Privacy & Specification Guarantee Cards -->
         <div style="margin-top: 48px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px;">
           <div style="padding: 20px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);">
             <h4 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">Zero Data Collection</h4>
-            <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">All data processed by SVGLab stays exclusively on your machine.</p>
+            <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">All SVG parsing, sanitization, optimization, and sprite generation executes strictly in your browser.</p>
           </div>
           <div style="padding: 20px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);">
-            <h4 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">Direct Canonical URL</h4>
-            <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">Accessible at <code>/tools/svglab/</code> without any multi-step redirects.</p>
+            <h4 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">Safe DOM Sanitization</h4>
+            <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">Untrusted scripts, active event handlers, and malicious URI schemes are neutralized automatically before rendering.</p>
           </div>
           <div style="padding: 20px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);">
             <h4 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">Offline Capability</h4>
-            <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">Engineered to work standalone without persistent backend dependencies.</p>
+            <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">Engineered with vanilla standards to operate offline without external CDN dependencies or servers.</p>
           </div>
         </div>
       </div>
@@ -120,18 +603,21 @@
     <footer class="site-footer">
       <div class="container">
         <div class="footer-bottom" style="border: none; padding: 0;">
-          <div>&copy; 2026 Moyrix Labs &bull; SVGLab</div>
+          <div>&copy; 2026 Moiryx Labs &bull; SVGLab</div>
           <div><a href="/" style="color: var(--accent-light);">All Developer Tools</a></div>
         </div>
       </div>
     </footer>
   </div>
 
+  <!-- Toast Notification -->
+  <div class="svglab-toast" id="svglab-toast">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+    <span id="svglab-toast-msg">Action completed</span>
+  </div>
+
+  <!-- Scripts -->
   <script src="/assets/js/shared.js"></script>
+  <script src="/assets/js/svglab.js"></script>
 </body>
 </html>
-
-
-
-
-

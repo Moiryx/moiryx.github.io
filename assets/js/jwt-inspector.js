@@ -1,5 +1,5 @@
 /**
- * Moyrix Labs - JWT Inspector (jwt-inspector.js)
+ * Moiryx Labs - JWT Inspector (jwt-inspector.js)
  * Standalone browser-native JWT decoding, header/payload inspection,
  * claim verification, and token analysis.
  * Zero external dependencies. Zero network calls. Tokens never uploaded or persisted.
@@ -14,12 +14,12 @@
     const header = {
       alg: "HS256",
       typ: "JWT",
-      kid: "moyrix-dev-key-1"
+      kid: "moiryx-dev-key-1"
     };
     const payload = {
       sub: "user_developer_789",
-      iss: "https://auth.moyrixlabs.com",
-      aud: "https://api.moyrixlabs.com",
+      iss: "https://auth.moiryx.com",
+      aud: "https://api.moiryx.com",
       iat: now - 1800,        // Issued 30 minutes ago
       nbf: now - 1800,        // Not before 30 minutes ago
       exp: now + 7200,        // Expires in 2 hours

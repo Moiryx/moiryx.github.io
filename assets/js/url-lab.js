@@ -1,5 +1,5 @@
 /**
- * Moyrix Labs - URL Lab (url-lab.css / url-lab.js)
+ * Moiryx Labs - URL Lab (url-lab.css / url-lab.js)
  * High-performance browser-native URL Inspector, Query Parameter Studio,
  * URL Component Encoder/Decoder, and URL Normalizer.
  * Zero external dependencies. Zero network calls. No telemetry.
@@ -10,7 +10,7 @@
 
   // --- Sample URLs ---
   const SAMPLE_URLS = [
-    'https://developer:secret_token@api.moyrixlabs.com:8443/v1/search?query=web+components&filter=active&tag=css&tag=javascript&sort=desc&page=1#results-panel',
+    'https://developer:secret_token@api.moiryx.com:8443/v1/search?query=web+components&filter=active&tag=css&tag=javascript&sort=desc&page=1#results-panel',
     'https://cdn.example.com/assets/images/banner.png?v=2.4.0&auto=format&fit=crop&w=1200&h=630&q=85',
     'https://shop.example.org/checkout?item_id=sku-8921&qty=2&coupon=SUMMER_2026&redirect_uri=https%3A%2F%2Fapp.example.org%2Fcallback%3Fref%3Dpromo#payment',
     'http://localhost:3000/dashboard/analytics?view=realtime&metric=rps&metric=latency&duration=1h'
@@ -919,7 +919,7 @@
 
     if (els.btnSampleCodec) {
       els.btnSampleCodec.addEventListener('click', () => {
-        const sampleText = 'https://example.com/search?q=Moyrix Labs & High-Speed "Queries" &tag=test#anchor';
+        const sampleText = 'https://example.com/search?q=Moiryx Labs & High-Speed "Queries" &tag=test#anchor';
         if (els.codecInput) els.codecInput.value = sampleText;
         showToast('Loaded sample text for encoding.', 'info');
       });

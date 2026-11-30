@@ -1,5 +1,5 @@
 /**
- * Moyrix Labs - QuickQR (quickqr.js)
+ * Moiryx Labs - QuickQR (quickqr.js)
  * Standalone browser-native QR code generator with multiple payload modes,
  * color & error-correction customization, and SVG/PNG vector/raster export.
  * Zero external network dependencies. 100% client-side execution.
@@ -23,16 +23,16 @@
   // --- Sample Payloads for Quick Demonstration ---
   const SAMPLES = {
     url: { url: 'https://moiryx.github.io/tools/quickqr/' },
-    text: { text: 'Moyrix Labs: High-speed, privacy-first developer utilities built for modern web standards.' },
-    wifi: { ssid: 'MoyrixGuest_5G', pass: 's3cur3_p@ssw0rd', enc: 'WPA', hidden: false },
-    email: { recipient: 'hello@moyrixlabs.com', subject: 'Inquiry regarding Developer Utilities', body: 'Hi Moyrix Labs team,\n\nI tested QuickQR and found it very fast and convenient.' },
+    text: { text: 'Moiryx Labs: High-speed, privacy-first developer utilities built for modern web standards.' },
+    wifi: { ssid: 'MoiryxGuest_5G', pass: 's3cur3_p@ssw0rd', enc: 'WPA', hidden: false },
+    email: { recipient: 'hello@moiryx.com', subject: 'Inquiry regarding Developer Utilities', body: 'Hi Moiryx Labs team,\n\nI tested QuickQR and found it very fast and convenient.' },
     phone: { number: '+1 (555) 234-5678' },
     sms: { number: '+1 (555) 234-5678', message: 'Hello from QuickQR!' },
     vcard: {
       name: 'Alex Vance',
       phone: '+1 555-0199',
-      email: 'alex.vance@moyrixlabs.com',
-      org: 'Moyrix Labs Inc.',
+      email: 'alex.vance@moiryx.com',
+      org: 'Moiryx Labs Inc.',
       url: 'https://moiryx.github.io'
     }
   };

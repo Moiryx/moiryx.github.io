@@ -1,5 +1,5 @@
 /**
- * Moyrix Labs - Shared Utilities & Helpers (shared.js)
+ * Moiryx Labs - Shared Utilities & Helpers (shared.js)
  */
 
 (function () {

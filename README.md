@@ -1,4 +1,4 @@
-# Moyrix Labs (`moiryx.github.io`)
+# Moiryx Labs (`moiryx.github.io`)
 
 Fast, lightweight, privacy-first developer utilities. Zero trackers, no accounts, and 100% client-side computation.
 
@@ -25,7 +25,7 @@ All pages are served directly from the root with clean URLs:
 ### Repository Layout
 
 ```text
-MoyrixLabs/
+MoiryxLabs/
 ├── index.html                      # Homepage with search, filter, and tool directory
 ├── 404.html                        # Branded standalone 404 page
 ├── robots.txt                      # Search engine crawl directives & sitemap reference

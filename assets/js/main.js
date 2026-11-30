@@ -1,5 +1,5 @@
 /**
- * Moyrix Labs - Main Application Script (main.js)
+ * Moiryx Labs - Main Application Script (main.js)
  * Handles tool filtering, dynamic search, mobile navigation, and keyboard shortcuts
  * using MOYRIX_TOOLS as the single source of truth for tool metadata.
  */

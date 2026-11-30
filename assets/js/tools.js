@@ -1,5 +1,5 @@
 /**
- * Moyrix Labs - Centralized Tool Registry (tools.js)
+ * Moiryx Labs - Centralized Tool Registry (tools.js)
  * Single source of truth for planned, upcoming, and available developer tools.
  */
 
@@ -107,10 +107,10 @@
       category: 'graphics',
       categoryLabel: 'Images & Graphics',
       description: 'Interactive SVG minifier, code cleaner, sprite generator, and real-time path inspection canvas.',
-      keywords: ['svg', 'optimizer', 'minify', 'clean', 'editor', 'preview', 'vector', 'path'],
-      status: 'Coming soon',
-      statusClass: 'soon',
-      featured: false,
+      keywords: ['svg', 'optimizer', 'minify', 'clean', 'editor', 'preview', 'vector', 'path', 'sprite'],
+      status: 'Available',
+      statusClass: 'ready',
+      featured: true,
       iconSvg: '<polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon>'
     },
     {

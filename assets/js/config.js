@@ -1,5 +1,5 @@
 /**
- * Moyrix Labs - Centralized Site Configuration (config.js)
+ * Moiryx Labs - Centralized Site Configuration (config.js)
  * Global constants and site-wide configuration values.
  */
 
@@ -7,7 +7,7 @@
   'use strict';
 
   window.MOYRIX_CONFIG = Object.freeze({
-    name: 'Moyrix Labs',
+    name: 'Moiryx Labs',
     tagline: 'Fast, Privacy-First Developer Utilities',
     baseUrl: 'https://moiryx.github.io',
     homeUrl: '/',
