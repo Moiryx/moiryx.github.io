@@ -117,12 +117,15 @@
 
           <!-- Regex Input with Delimiters and Flag Pills -->
           <div id="rs-regex-bar" class="rs-regex-bar">
-            <span class="rs-delimiter">/</span>
-            <input type="text" id="rs-pattern-input" class="rs-pattern-input" value="[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}" placeholder="Enter regular expression..." spellcheck="false" autocomplete="off" autocapitalize="off">
-            <span class="rs-delimiter">/</span>
+            <div class="rs-pattern-row">
+              <span class="rs-delimiter">/</span>
+              <input type="text" id="rs-pattern-input" class="rs-pattern-input" value="[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}" placeholder="Enter regular expression..." spellcheck="false" autocomplete="off" autocapitalize="off">
+              <span class="rs-delimiter">/</span>
+            </div>
 
             <!-- Flags Toggle Buttons -->
             <div class="rs-flags-group" title="Toggle JavaScript regex flags">
+              <span class="rs-flags-label">Flags:</span>
               <button class="rs-flag-btn active" data-flag="g" title="Global: Find all matches rather than stopping after the first">g</button>
               <button class="rs-flag-btn" data-flag="i" title="Ignore Case: Case-insensitive matching">i</button>
               <button class="rs-flag-btn" data-flag="m" title="Multiline: ^ and $ match start and end of line">m</button>
