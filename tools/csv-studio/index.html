@@ -5,15 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#090a0f">
   
-  <title>CSV Studio — View, Search, Sort & Convert CSV Datasets | Moyrix Labs</title>
-  <meta name="description" content="View, search, sort, filter and convert CSV datasets directly in your browser.">
+  <title>CSV Studio — Browser-Native CSV & TSV Workspace | Moyrix Labs</title>
+  <meta name="description" content="View, search, sort, filter and convert CSV and TSV datasets directly in your browser. 100% private, zero uploads, zero tracking.">
   <link rel="canonical" href="https://moiryx.github.io/tools/csv-studio/">
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://moiryx.github.io/tools/csv-studio/">
-  <meta property="og:title" content="CSV Studio — View, Search, Sort & Convert CSV Datasets | Moyrix Labs">
-  <meta property="og:description" content="View, search, sort, filter and convert CSV datasets directly in your browser.">
+  <meta property="og:title" content="CSV Studio — Browser-Native CSV & TSV Workspace | Moyrix Labs">
+  <meta property="og:description" content="View, search, sort, filter and convert CSV and TSV datasets directly in your browser. 100% private, zero uploads.">
 
   <!-- Favicon / Branding -->
   <link rel="icon" type="image/x-icon" href="/assets/images/favicon.ico">
@@ -26,6 +26,7 @@
   <link rel="stylesheet" href="/assets/css/layout.css">
   <link rel="stylesheet" href="/assets/css/components.css">
   <link rel="stylesheet" href="/assets/css/responsive.css">
+  <link rel="stylesheet" href="/assets/css/csv-studio.css">
 </head>
 <body>
   <div class="page-container">
@@ -51,66 +52,275 @@
     <!-- Main Content -->
     <main class="main-content">
       <div class="container" style="padding-top: 48px; padding-bottom: 72px;">
-        <!-- Breadcrumb -->
-        <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 20px; font-family: var(--font-mono);">
-          <a href="/" style="color: var(--text-secondary);">Home</a> / 
-          <a href="/tools/" style="color: var(--text-secondary);">Tools</a> / 
-          <span style="color: var(--accent-light);">CSV Studio</span>
+        <!-- Breadcrumb & Privacy Badge -->
+        <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 20px;">
+          <div style="font-size: 0.85rem; color: var(--text-muted); font-family: var(--font-mono);">
+            <a href="/" style="color: var(--text-secondary);">Home</a> / 
+            <a href="/tools/" style="color: var(--text-secondary);">Tools</a> / 
+            <span style="color: var(--accent-light);">CSV Studio</span>
+          </div>
+          <div class="privacy-badge">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+            Local Execution &bull; Zero Server Uploads
+          </div>
         </div>
 
         <!-- Tool Header -->
-        <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: 32px; padding-bottom: 24px; border-bottom: 1px solid var(--border-subtle);">
+        <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: 24px; padding-bottom: 20px; border-bottom: 1px solid var(--border-subtle);">
           <div>
-            <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
-              <h1 style="font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 800; letter-spacing: -0.03em;">CSV Studio</h1>
-              <span class="tool-badge soon">Coming soon</span>
+            <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 10px;">
+              <h1 style="font-size: clamp(1.8rem, 4vw, 2.4rem); font-weight: 800; letter-spacing: -0.03em;">CSV Studio</h1>
+              <span class="tool-badge ready">Available</span>
             </div>
-            <p style="color: var(--text-secondary); max-width: 720px; font-size: 1.05rem; line-height: 1.6;">
-              View, search, sort, filter and convert CSV datasets directly in your browser.
+            <p style="color: var(--text-secondary); max-width: 720px; font-size: 1.02rem; line-height: 1.6;">
+              View, search, sort, filter and convert CSV and TSV datasets directly in your browser with sticky headers and comprehensive dataset statistics.
             </p>
           </div>
 
           <div style="display: flex; gap: 10px;">
-            <span class="tool-category">Data & Formats</span>
+            <span class="tool-category">Data &amp; Formats</span>
           </div>
         </div>
 
-        <!-- Tool Canvas / Interface Placeholder -->
-        <div style="background: var(--bg-surface); border: 1px solid var(--border-default); border-radius: var(--radius-xl); padding: 48px 24px; text-align: center; min-height: 380px; display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: 0 8px 32px rgba(0,0,0,0.25);">
-          <div style="width: 56px; height: 56px; border-radius: var(--radius-md); background: rgba(139, 128, 249, 0.1); border: 1px solid rgba(139, 128, 249, 0.25); display: flex; align-items: center; justify-content: center; color: var(--accent-light); margin-bottom: 20px;">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="10"></circle>
-              <line x1="12" y1="8" x2="12" y2="12"></line>
-              <line x1="12" y1="16" x2="12.01" y2="16"></line>
-            </svg>
+        <!-- CSV Studio Workspace Container -->
+        <div class="csv-app-container">
+          <!-- Toolbar -->
+          <div class="csv-toolbar">
+            <div class="csv-toolbar-group">
+              <button class="csv-btn csv-btn-primary" id="btnImportFile" title="Open local CSV or TSV file">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                Open File
+              </button>
+              <input type="file" id="csvFileInput" class="csv-file-input" accept=".csv,.tsv,.txt,.tab">
+
+              <button class="csv-btn" id="btnLoadSample" title="Load sample dataset">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                Sample Data
+              </button>
+
+              <button class="csv-btn" id="headerToggleBtn" title="Toggle whether first row contains column headers">
+                Header: Row 1
+              </button>
+
+              <div style="height: 18px; width: 1px; background: var(--border-subtle); margin: 0 4px;"></div>
+
+              <div class="csv-view-toggle" role="group" aria-label="Views">
+                <button class="csv-btn csv-btn-primary" id="btnViewGrid" title="Data Grid View">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="3" y1="15" x2="21" y2="15"></line><line x1="9" y1="3" x2="9" y2="21"></line><line x1="15" y1="3" x2="15" y2="21"></line></svg>
+                  Data Grid
+                </button>
+                <button class="csv-btn" id="btnViewStats" title="Dataset Statistics & Column Analysis">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                  Statistics
+                </button>
+              </div>
+            </div>
+
+            <div class="csv-toolbar-group">
+              <!-- Global Search -->
+              <div class="csv-search-box">
+                <svg class="csv-search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                <input type="text" id="csvSearchInput" class="csv-search-input" placeholder="Search dataset... (Ctrl+F)" aria-label="Search dataset">
+                <button type="button" id="csvSearchClear" class="csv-search-clear" title="Clear search">&times;</button>
+              </div>
+
+              <!-- Export Dropdown -->
+              <div class="csv-dropdown">
+                <button class="csv-btn" id="btnExportDropdown" title="Export dataset">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                  Export
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </button>
+                <div class="csv-dropdown-menu" id="exportMenu">
+                  <button class="csv-dropdown-item" onclick="window.MoyrixCSV.exportDataset('filtered', 'csv')">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    Export Visible (.csv)
+                  </button>
+                  <button class="csv-dropdown-item" onclick="window.MoyrixCSV.exportDataset('filtered', 'tsv')">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    Export Visible (.tsv)
+                  </button>
+                  <div class="csv-dropdown-divider"></div>
+                  <button class="csv-dropdown-item" onclick="window.MoyrixCSV.exportDataset('original', 'csv')">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect></svg>
+                    Export Original (.csv)
+                  </button>
+                  <button class="csv-dropdown-item" onclick="window.MoyrixCSV.exportDataset('original', 'tsv')">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect></svg>
+                    Export Original (.tsv)
+                  </button>
+                </div>
+              </div>
+
+              <button class="csv-btn csv-btn-danger" id="btnClearData" title="Clear dataset and reset workspace">
+                Clear
+              </button>
+            </div>
           </div>
-          <h2 style="font-size: 1.4rem; font-weight: 700; margin-bottom: 10px; color: var(--text-primary);">CSV Studio is Under Development</h2>
-          <p style="color: var(--text-secondary); max-width: 560px; margin-bottom: 28px; line-height: 1.65; font-size: 0.95rem;">
-            This tool will provide instant spreadsheet viewing, column filtering, search, and delimiter conversions without uploading tabular data to any remote server. In keeping with Moyrix Labs principles, it will run entirely inside your browser with zero remote telemetry.
-          </p>
-          <div style="display: flex; gap: 12px; flex-wrap: wrap; justify-content: center;">
-            <a href="/tools/" class="btn btn-secondary">
-              &larr; Back to Tool Directory
-            </a>
-            <a href="https://github.com/Moiryx/moiryx.github.io" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-              View on GitHub
-            </a>
+
+          <!-- Drag and Drop Import Zone (Shown when empty) -->
+          <div class="csv-drop-zone" id="csvDropZone">
+            <div class="csv-drop-icon">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="12" y1="18" x2="12" y2="12"></line>
+                <line x1="9" y1="15" x2="15" y2="15"></line>
+              </svg>
+            </div>
+            <div class="csv-drop-title">Drop CSV or TSV file here</div>
+            <p class="csv-drop-subtitle">
+              Supports CSV, TSV, tab-delimited, and semicolon-separated files with UTF-8 and BOM detection. All parsing occurs strictly inside your browser.
+            </p>
+            <div class="csv-drop-actions">
+              <button class="csv-btn csv-btn-primary" id="btnDropChooseFile" type="button">
+                Choose Local File
+              </button>
+              <button class="csv-btn" id="btnDropSample" type="button">
+                Try Sample Dataset
+              </button>
+            </div>
+          </div>
+
+          <!-- Views Container (Grid & Stats) -->
+          <div class="csv-views" id="csvViewsContainer" style="display: none;">
+            <!-- Info Bar -->
+            <div class="csv-info-bar" id="csvInfoBar">
+              <div class="csv-info-pills">
+                <div class="csv-info-pill">File: <strong id="infoFileName">-</strong></div>
+                <div class="csv-info-pill">Size: <strong id="infoFileSize">-</strong></div>
+                <div class="csv-info-pill">Rows: <strong id="infoTotalRows">-</strong></div>
+                <div class="csv-info-pill">Columns: <strong id="infoTotalCols">-</strong></div>
+                <div class="csv-info-pill">Delimiter: <code id="infoDelimiter">-</code></div>
+              </div>
+              <div id="csvFilteredCountDisplay" style="font-size: 0.82rem; color: var(--text-muted); font-family: var(--font-mono);"></div>
+            </div>
+
+            <!-- Active Filters Bar -->
+            <div class="csv-active-filters-bar" id="csvActiveFiltersBar">
+              <span style="color: var(--text-muted); font-size: 0.8rem; font-weight: 500;">Active Filters:</span>
+              <div id="csvFilterChips" style="display: flex; gap: 6px; flex-wrap: wrap;"></div>
+              <button class="csv-btn" id="btnResetFilters" style="padding: 2px 8px; font-size: 0.75rem; margin-left: auto;">
+                Reset All Filters
+              </button>
+            </div>
+
+            <!-- Pane 1: Data Grid -->
+            <div class="csv-view-pane active" id="paneGrid">
+              <div class="csv-grid-container" id="csvGridScroll">
+                <table class="csv-table">
+                  <thead id="csvTableHead"></thead>
+                  <tbody id="csvTableBody"></tbody>
+                </table>
+              </div>
+
+              <!-- Pagination Controls -->
+              <div class="csv-pagination-bar">
+                <div style="display: flex; align-items: center; gap: 8px;">
+                  <span>Rows per page:</span>
+                  <select class="csv-page-size-select" id="csvPageSizeSelect">
+                    <option value="25">25</option>
+                    <option value="50" selected>50</option>
+                    <option value="100">100</option>
+                    <option value="250">250</option>
+                  </select>
+                </div>
+
+                <div class="csv-pagination-controls">
+                  <button class="csv-page-btn" id="csvPagePrevBtn" title="Previous page" disabled>&larr;</button>
+                  <span class="csv-page-info" id="csvPageInfo">Page 1 of 1</span>
+                  <button class="csv-page-btn" id="csvPageNextBtn" title="Next page" disabled>&rarr;</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Pane 2: Statistics & Analysis -->
+            <div class="csv-view-pane" id="paneStats">
+              <div class="csv-stats-container">
+                <div class="csv-stats-summary-grid">
+                  <div class="csv-stat-card">
+                    <div class="csv-stat-card-title">Total Records</div>
+                    <div class="csv-stat-card-value" id="statTotalRows">0</div>
+                    <div class="csv-stat-card-desc">Excluding header row</div>
+                  </div>
+                  <div class="csv-stat-card">
+                    <div class="csv-stat-card-title">Columns</div>
+                    <div class="csv-stat-card-value" id="statTotalCols">0</div>
+                    <div class="csv-stat-card-desc">Structured fields</div>
+                  </div>
+                  <div class="csv-stat-card">
+                    <div class="csv-stat-card-title">Empty Cells</div>
+                    <div class="csv-stat-card-value" id="statEmptyCells">0</div>
+                    <div class="csv-stat-card-desc">Missing or null values</div>
+                  </div>
+                  <div class="csv-stat-card">
+                    <div class="csv-stat-card-title">Duplicate Rows</div>
+                    <div class="csv-stat-card-value" id="statDuplicateRows">0</div>
+                    <div class="csv-stat-card-desc">Identical records</div>
+                  </div>
+                </div>
+
+                <h3 style="font-size: 1.05rem; font-weight: 700; margin-bottom: 12px; color: var(--text-primary);">
+                  Column Breakdown &amp; Inferred Data Types
+                </h3>
+                <div class="csv-stats-table-wrapper" style="overflow-x: auto; border: 1px solid var(--border-subtle); border-radius: var(--radius-md);">
+                  <table class="csv-col-stats-table">
+                    <thead>
+                      <tr>
+                        <th style="width: 40px;">#</th>
+                        <th>Column Name</th>
+                        <th>Detected Type</th>
+                        <th>Populated</th>
+                        <th>Empty</th>
+                        <th>Unique Values</th>
+                      </tr>
+                    </thead>
+                    <tbody id="statColTableBody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Loading Overlay -->
+          <div class="csv-loading-overlay" id="csvLoadingOverlay" aria-live="polite" aria-atomic="true">
+            <div class="csv-spinner" aria-hidden="true"></div>
+            <div class="csv-loading-content">
+              <div class="csv-loading-title" id="csvLoadingTitle">Processing Dataset...</div>
+              <div class="csv-loading-subtitle" id="csvLoadingSubtitle">Please wait a moment</div>
+            </div>
           </div>
         </div>
+
+        <!-- Popover for Column Filters -->
+        <div class="csv-filter-popover" id="csvFilterPopover">
+          <div class="csv-filter-title">
+            <span id="csvFilterPopoverColName">Filter Column</span>
+            <button type="button" id="csvFilterPopoverClose" style="background: transparent; border: none; color: var(--text-muted); cursor: pointer; font-size: 1.1rem;">&times;</button>
+          </div>
+          <input type="text" id="csvFilterPopoverInput" class="csv-filter-input" placeholder="Contains text...">
+          <div class="csv-filter-actions">
+            <button type="button" class="csv-btn" id="csvFilterPopoverClear" style="padding: 4px 8px; font-size: 0.78rem;">Clear</button>
+            <button type="button" class="csv-btn csv-btn-primary" id="csvFilterPopoverApply" style="padding: 4px 10px; font-size: 0.78rem;">Apply</button>
+          </div>
+        </div>
+
+        <!-- Toast Notifications -->
+        <div class="csv-toast-container" id="csvToastContainer"></div>
 
         <!-- Privacy & Specification Guarantee -->
         <div style="margin-top: 48px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px;">
           <div style="padding: 20px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);">
             <h4 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">Zero Data Collection</h4>
-            <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">All data processed by CSV Studio stays exclusively on your machine.</p>
+            <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">All data processed by CSV Studio stays exclusively on your machine. No telemetry or server transmissions.</p>
           </div>
           <div style="padding: 20px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);">
-            <h4 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">Direct Canonical URL</h4>
-            <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">Accessible at <code>/tools/csv-studio/</code> without any multi-step redirects.</p>
+            <h4 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">RFC 4180 Parsing</h4>
+            <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">Handles escaped quotes, multi-line cells, custom delimiters, and UTF-8 BOM encoding seamlessly.</p>
           </div>
           <div style="padding: 20px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);">
-            <h4 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">Offline Capability</h4>
-            <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">Engineered to work standalone without persistent backend dependencies.</p>
+            <h4 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">Formula Injection Protection</h4>
+            <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">Exported files escape dangerous spreadsheet formula prefixes (<code>=</code>, <code>+</code>, <code>-</code>, <code>@</code>) safely.</p>
           </div>
         </div>
       </div>
@@ -119,14 +329,20 @@
     <!-- Footer -->
     <footer class="site-footer">
       <div class="container">
-        <div class="footer-bottom" style="border: none; padding: 0;">
-          <div>&copy; 2026 Moyrix Labs &bull; CSV Studio</div>
-          <div><a href="/tools/" style="color: var(--accent-light);">All Developer Tools</a></div>
+        <div class="footer-bottom" style="border-top: none; padding-top: 0;">
+          <p>&copy; 2026 Moyrix Labs. All rights reserved. Client-side developer utilities.</p>
+          <div class="footer-links">
+            <a href="/">Home</a>
+            <a href="/tools/">All Tools</a>
+            <a href="https://github.com/Moiryx/moiryx.github.io" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </div>
         </div>
       </div>
     </footer>
   </div>
 
-  <script src="/assets/js/shared.js"></script>
+  <!-- Shared Configuration & Application Script -->
+  <script src="/assets/js/config.js"></script>
+  <script src="/assets/js/csv-studio.js"></script>
 </body>
 </html>

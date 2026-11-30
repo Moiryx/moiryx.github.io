@@ -6,14 +6,14 @@
   <meta name="theme-color" content="#090a0f">
   
   <title>JWT Inspector — Decode & Inspect JSON Web Tokens Locally | Moyrix Labs</title>
-  <meta name="description" content="Decode JWT headers and payloads, inspect claims and expiration timestamps locally.">
+  <meta name="description" content="Decode JWT headers and payloads, inspect claims and expiration timestamps locally. 100% private, zero uploads, zero tracking.">
   <link rel="canonical" href="https://moiryx.github.io/tools/jwt-inspector/">
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://moiryx.github.io/tools/jwt-inspector/">
   <meta property="og:title" content="JWT Inspector — Decode & Inspect JSON Web Tokens Locally | Moyrix Labs">
-  <meta property="og:description" content="Decode JWT headers and payloads, inspect claims and expiration timestamps locally.">
+  <meta property="og:description" content="Decode JWT headers and payloads, inspect claims and expiration timestamps locally. 100% private, zero uploads.">
 
   <!-- Favicon / Branding -->
   <link rel="icon" type="image/x-icon" href="/assets/images/favicon.ico">
@@ -26,6 +26,7 @@
   <link rel="stylesheet" href="/assets/css/layout.css">
   <link rel="stylesheet" href="/assets/css/components.css">
   <link rel="stylesheet" href="/assets/css/responsive.css">
+  <link rel="stylesheet" href="/assets/css/jwt-inspector.css">
 </head>
 <body>
   <div class="page-container">
@@ -51,66 +52,210 @@
     <!-- Main Content -->
     <main class="main-content">
       <div class="container" style="padding-top: 48px; padding-bottom: 72px;">
-        <!-- Breadcrumb -->
-        <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 20px; font-family: var(--font-mono);">
-          <a href="/" style="color: var(--text-secondary);">Home</a> / 
-          <a href="/tools/" style="color: var(--text-secondary);">Tools</a> / 
-          <span style="color: var(--accent-light);">JWT Inspector</span>
+        <!-- Breadcrumb & Privacy Badge -->
+        <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 20px;">
+          <div style="font-size: 0.85rem; color: var(--text-muted); font-family: var(--font-mono);">
+            <a href="/" style="color: var(--text-secondary);">Home</a> / 
+            <a href="/tools/" style="color: var(--text-secondary);">Tools</a> / 
+            <span style="color: var(--accent-light);">JWT Inspector</span>
+          </div>
+          <div class="privacy-badge">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+            Local Execution &bull; Tokens Never Uploaded
+          </div>
         </div>
 
         <!-- Tool Header -->
-        <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: 32px; padding-bottom: 24px; border-bottom: 1px solid var(--border-subtle);">
+        <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: 24px; padding-bottom: 20px; border-bottom: 1px solid var(--border-subtle);">
           <div>
-            <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
-              <h1 style="font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 800; letter-spacing: -0.03em;">JWT Inspector</h1>
-              <span class="tool-badge soon">Coming soon</span>
+            <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 10px;">
+              <h1 style="font-size: clamp(1.8rem, 4vw, 2.4rem); font-weight: 800; letter-spacing: -0.03em;">JWT Inspector</h1>
+              <span class="tool-badge ready">Available</span>
             </div>
-            <p style="color: var(--text-secondary); max-width: 720px; font-size: 1.05rem; line-height: 1.6;">
-              Decode JWT headers and payloads, inspect claims and expiration timestamps locally.
+            <p style="color: var(--text-secondary); max-width: 720px; font-size: 1.02rem; line-height: 1.6;">
+              Decode JSON Web Token headers and payloads, inspect claims, and evaluate expiration timestamps locally in your browser.
             </p>
           </div>
 
           <div style="display: flex; gap: 10px;">
-            <span class="tool-category">Security & Crypto</span>
+            <span class="tool-category">Security &amp; Crypto</span>
           </div>
         </div>
 
-        <!-- Tool Canvas / Interface Placeholder -->
-        <div style="background: var(--bg-surface); border: 1px solid var(--border-default); border-radius: var(--radius-xl); padding: 48px 24px; text-align: center; min-height: 380px; display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: 0 8px 32px rgba(0,0,0,0.25);">
-          <div style="width: 56px; height: 56px; border-radius: var(--radius-md); background: rgba(139, 128, 249, 0.1); border: 1px solid rgba(139, 128, 249, 0.25); display: flex; align-items: center; justify-content: center; color: var(--accent-light); margin-bottom: 20px;">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="10"></circle>
-              <line x1="12" y1="8" x2="12" y2="12"></line>
-              <line x1="12" y1="16" x2="12.01" y2="16"></line>
-            </svg>
+        <!-- JWT Inspector Workspace Container -->
+        <div class="jwt-app-container">
+          <!-- Notice Banner -->
+          <div class="jwt-notice-banner">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+            <div>
+              <strong>Decoder &amp; Claim Inspector Notice:</strong> JWT Inspector decodes tokens locally but does not verify signatures. Decoded claims and headers are untrusted input until independently authenticated against your verification keys.
+            </div>
           </div>
-          <h2 style="font-size: 1.4rem; font-weight: 700; margin-bottom: 10px; color: var(--text-primary);">JWT Inspector is Under Development</h2>
-          <p style="color: var(--text-secondary); max-width: 560px; margin-bottom: 28px; line-height: 1.65; font-size: 0.95rem;">
-            This is a client-side decoder and claims inspector, not a signature verification tool. All cryptographic inspection executes locally in your browser memory. In keeping with Moyrix Labs principles, it will run entirely inside your browser with zero remote telemetry.
-          </p>
-          <div style="display: flex; gap: 12px; flex-wrap: wrap; justify-content: center;">
-            <a href="/tools/" class="btn btn-secondary">
-              &larr; Back to Tool Directory
-            </a>
-            <a href="https://github.com/Moiryx/moiryx.github.io" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-              View on GitHub
-            </a>
+
+          <!-- Toolbar -->
+          <div class="jwt-toolbar">
+            <div class="jwt-toolbar-group">
+              <button class="jwt-btn jwt-btn-primary" id="btnDecode" title="Decode and inspect token">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                Decode / Inspect
+              </button>
+              <button class="jwt-btn" id="btnPaste" title="Paste JWT from clipboard">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect></svg>
+                Paste Token
+              </button>
+              <button class="jwt-btn" id="btnSample" title="Load a synthetic demonstration JWT">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                Sample JWT
+              </button>
+            </div>
+
+            <div class="jwt-toolbar-group">
+              <button class="jwt-btn" id="btnCopyToken" title="Copy full encoded token to clipboard">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                Copy Token
+              </button>
+              <button class="jwt-btn jwt-btn-danger" id="btnClear" title="Clear token input">
+                Clear
+              </button>
+            </div>
+          </div>
+
+          <!-- Status Bar -->
+          <div class="jwt-status-bar" id="jwtStatusBar">
+            <div style="display: flex; align-items: center; gap: 10px;">
+              <span class="jwt-status-badge jwt-status-waiting" id="jwtStatusBadge">Waiting for Input</span>
+              <span style="color: var(--text-muted); font-size: 0.82rem;" id="jwtStatusDetails">Paste a token to inspect</span>
+            </div>
+          </div>
+
+          <!-- Workspace: Side-by-Side on Desktop, Stacked on Mobile -->
+          <div class="jwt-workspace">
+            <!-- Left Column: Input Editor & Colored Segments -->
+            <div class="jwt-input-column">
+              <div class="jwt-section-header">
+                <span>Encoded Token Input</span>
+                <span style="font-family: var(--font-mono); font-size: 0.75rem;">Compact JWT Format</span>
+              </div>
+
+              <div class="jwt-textarea-wrapper">
+                <textarea class="jwt-textarea" id="jwtInput" placeholder="Paste your JWT token here (e.g. eyJhbGci...)..." spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
+              </div>
+
+              <!-- Segment Error Banner (Shown when malformed) -->
+              <div class="jwt-error-banner" id="jwtErrorBanner">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+                <span id="jwtErrorMessage">Invalid JWT structure</span>
+              </div>
+
+              <!-- Color-coded Segment Breakdown -->
+              <div class="jwt-color-segments" id="jwtColorSegments" style="display: none;"></div>
+            </div>
+
+            <!-- Right Column: Decoded Panels -->
+            <div class="jwt-decoded-column">
+              <!-- Empty State Display -->
+              <div class="jwt-empty-state" id="jwtEmptyState">
+                <div class="jwt-empty-icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                </div>
+                <h3 style="font-size: 1.15rem; font-weight: 700; color: var(--text-primary); margin-bottom: 6px;">No Token Decoded</h3>
+                <p style="max-width: 380px; font-size: 0.88rem; line-height: 1.5; margin-bottom: 16px;">
+                  Paste a JSON Web Token on the left or load a demonstration token to inspect the header, payload claims, and signature structure.
+                </p>
+                <button class="jwt-btn" onclick="document.getElementById('btnSample').click()">
+                  Load Sample Token
+                </button>
+              </div>
+
+              <!-- Decoded Panels (Active upon decoding) -->
+              <div id="jwtDecodedPanels" style="display: none; flex-direction: column;">
+                <!-- Panel 1: Header -->
+                <div class="jwt-panel">
+                  <div class="jwt-panel-header">
+                    <span style="color: #f43f5e;">Decoded Header (JOSE)</span>
+                    <button class="jwt-btn" id="btnCopyHeader" style="padding: 3px 8px; font-size: 0.78rem;">
+                      Copy JSON
+                    </button>
+                  </div>
+                  <div class="jwt-panel-body">
+                    <pre class="jwt-json-block" id="jwtHeaderJson"></pre>
+                  </div>
+                </div>
+
+                <!-- Panel 2: Claims Inspector -->
+                <div class="jwt-panel">
+                  <div class="jwt-panel-header">
+                    <span style="color: #c084fc;">Claims Inspector</span>
+                    <span style="font-size: 0.75rem; color: var(--text-muted); text-transform: none;">Evaluated with local timezone</span>
+                  </div>
+                  <div class="jwt-panel-body">
+                    <div style="overflow-x: auto;">
+                      <table class="jwt-claims-table">
+                        <thead>
+                          <tr>
+                            <th>Claim</th>
+                            <th>Decoded Value / Status</th>
+                          </tr>
+                        </thead>
+                        <tbody id="jwtClaimsTableBody"></tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Panel 3: Decoded Payload -->
+                <div class="jwt-panel">
+                  <div class="jwt-panel-header">
+                    <span style="color: #c084fc;">Decoded Payload</span>
+                    <button class="jwt-btn" id="btnCopyPayload" style="padding: 3px 8px; font-size: 0.78rem;">
+                      Copy JSON
+                    </button>
+                  </div>
+                  <div class="jwt-panel-body">
+                    <pre class="jwt-json-block" id="jwtPayloadJson"></pre>
+                  </div>
+                </div>
+
+                <!-- Panel 4: Signature Segment -->
+                <div class="jwt-panel">
+                  <div class="jwt-panel-header">
+                    <span style="color: #38bdf8;">Signature Segment</span>
+                    <button class="jwt-btn" id="btnCopySignature" style="padding: 3px 8px; font-size: 0.78rem;">
+                      Copy Segment
+                    </button>
+                  </div>
+                  <div class="jwt-panel-body">
+                    <div class="jwt-signature-box" id="jwtSignatureBox"></div>
+                    <div class="jwt-sig-disclaimer">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+                      <div>
+                        <div id="jwtSignatureAlg" style="font-weight: 600; color: var(--text-primary); margin-bottom: 2px;"></div>
+                        Presence of a signature does not verify authenticity. Cryptographic verification requires an independent verification key.
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
 
-        <!-- Privacy & Specification Guarantee -->
+        <!-- Toast Notifications Container -->
+        <div class="jwt-toast-container" id="jwtToastContainer"></div>
+
+        <!-- Privacy & Specification Guarantees -->
         <div style="margin-top: 48px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px;">
           <div style="padding: 20px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);">
             <h4 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">Zero Data Collection</h4>
-            <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">All data processed by JWT Inspector stays exclusively on your machine.</p>
+            <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">Tokens and credentials are processed strictly in browser memory. No network requests, telemetry, or storage.</p>
           </div>
           <div style="padding: 20px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);">
-            <h4 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">Direct Canonical URL</h4>
-            <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">Accessible at <code>/tools/jwt-inspector/</code> without any multi-step redirects.</p>
+            <h4 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">Safe Base64URL Decoding</h4>
+            <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">Handles padding corrections and UTF-8 multi-byte characters accurately without corrupting non-ASCII claims.</p>
           </div>
           <div style="padding: 20px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);">
-            <h4 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">Offline Capability</h4>
-            <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">Engineered to work standalone without persistent backend dependencies.</p>
+            <h4 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">Decoder vs Verifier Clarity</h4>
+            <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">Clearly distinguishes token decoding from cryptographic signature verification, preventing false trust assumptions.</p>
           </div>
         </div>
       </div>
@@ -119,14 +264,20 @@
     <!-- Footer -->
     <footer class="site-footer">
       <div class="container">
-        <div class="footer-bottom" style="border: none; padding: 0;">
-          <div>&copy; 2026 Moyrix Labs &bull; JWT Inspector</div>
-          <div><a href="/tools/" style="color: var(--accent-light);">All Developer Tools</a></div>
+        <div class="footer-bottom" style="border-top: none; padding-top: 0;">
+          <p>&copy; 2026 Moyrix Labs. All rights reserved. Client-side developer utilities.</p>
+          <div class="footer-links">
+            <a href="/">Home</a>
+            <a href="/tools/">All Tools</a>
+            <a href="https://github.com/Moiryx/moiryx.github.io" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </div>
         </div>
       </div>
     </footer>
   </div>
 
-  <script src="/assets/js/shared.js"></script>
+  <!-- Shared Configuration & Application Scripts -->
+  <script src="/assets/js/config.js"></script>
+  <script src="/assets/js/jwt-inspector.js"></script>
 </body>
 </html>

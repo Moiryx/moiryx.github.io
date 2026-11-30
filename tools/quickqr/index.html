@@ -5,15 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#090a0f">
   
-  <title>QuickQR — Privacy-First Vector QR Code & Barcode Generator | Moyrix Labs</title>
-  <meta name="description" content="Generate crisp vector QR codes and barcodes for Wi-Fi, URLs, and text with custom styling entirely in your browser.">
+  <title>QuickQR — Privacy-First Vector QR Code Generator | Moyrix Labs</title>
+  <meta name="description" content="Generate crisp vector QR codes for Wi-Fi, URLs, vCards, Email, and SMS with custom styling and instant SVG/PNG export entirely in your browser.">
   <link rel="canonical" href="https://moiryx.github.io/tools/quickqr/">
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://moiryx.github.io/tools/quickqr/">
-  <meta property="og:title" content="QuickQR — Privacy-First Vector QR Code & Barcode Generator | Moyrix Labs">
-  <meta property="og:description" content="Generate crisp vector QR codes and barcodes for Wi-Fi, URLs, and text with custom styling entirely in your browser.">
+  <meta property="og:title" content="QuickQR — Privacy-First Vector QR Code Generator | Moyrix Labs">
+  <meta property="og:description" content="Generate crisp vector QR codes for Wi-Fi, URLs, vCards, Email, and SMS with custom styling entirely in your browser. 100% private.">
 
   <!-- Favicon / Branding -->
   <link rel="icon" type="image/x-icon" href="/assets/images/favicon.ico">
@@ -26,6 +26,7 @@
   <link rel="stylesheet" href="/assets/css/layout.css">
   <link rel="stylesheet" href="/assets/css/components.css">
   <link rel="stylesheet" href="/assets/css/responsive.css">
+  <link rel="stylesheet" href="/assets/css/quickqr.css">
 </head>
 <body>
   <div class="page-container">
@@ -50,67 +51,338 @@
 
     <!-- Main Content -->
     <main class="main-content">
-      <div class="container" style="padding-top: 56px; padding-bottom: 72px;">
-        <!-- Breadcrumb -->
-        <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 20px; font-family: var(--font-mono);">
-          <a href="/" style="color: var(--text-secondary);">Home</a> / 
-          <a href="/tools/" style="color: var(--text-secondary);">Tools</a> / 
-          <span style="color: var(--accent-light);">QuickQR</span>
+      <div class="container" style="padding-top: 48px; padding-bottom: 72px;">
+        <!-- Breadcrumb & Privacy Badge -->
+        <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 20px;">
+          <div style="font-size: 0.85rem; color: var(--text-muted); font-family: var(--font-mono);">
+            <a href="/" style="color: var(--text-secondary);">Home</a> / 
+            <a href="/tools/" style="color: var(--text-secondary);">Tools</a> / 
+            <span style="color: var(--accent-light);">QuickQR</span>
+          </div>
+          <div class="privacy-badge">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+            Local Execution &bull; QR Data Never Transmitted
+          </div>
         </div>
 
         <!-- Tool Header -->
-        <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: 32px; padding-bottom: 24px; border-bottom: 1px solid var(--border-subtle);">
+        <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: 24px; padding-bottom: 20px; border-bottom: 1px solid var(--border-subtle);">
           <div>
-            <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
-              <h1 style="font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 800; letter-spacing: -0.03em;">QuickQR</h1>
-              <span class="tool-badge soon">Coming soon</span>
+            <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 10px;">
+              <h1 style="font-size: clamp(1.8rem, 4vw, 2.4rem); font-weight: 800; letter-spacing: -0.03em;">QuickQR</h1>
+              <span class="tool-badge ready">Available</span>
             </div>
-            <p style="color: var(--text-secondary); max-width: 720px; font-size: 1.05rem; line-height: 1.6;">
-              Generate crisp vector QR codes and barcodes for Wi-Fi, URLs, and text with custom styling entirely in your browser.
+            <p style="color: var(--text-secondary); max-width: 720px; font-size: 1.02rem; line-height: 1.6;">
+              Generate crisp vector QR codes for URLs, Wi-Fi networks, vCard contacts, emails, phone numbers, and plain text with custom colors and instant SVG/PNG exports.
             </p>
           </div>
 
           <div style="display: flex; gap: 10px;">
-            <span class="tool-category">Images & Graphics</span>
+            <span class="tool-category">Images &amp; Graphics</span>
           </div>
         </div>
 
-        <!-- Tool Canvas / Interface Placeholder -->
-        <div style="background: var(--bg-surface); border: 1px solid var(--border-default); border-radius: var(--radius-xl); padding: 48px 24px; text-align: center; min-height: 380px; display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: 0 8px 32px rgba(0,0,0,0.25);">
-          <div style="width: 56px; height: 56px; border-radius: var(--radius-md); background: rgba(139, 128, 249, 0.1); border: 1px solid rgba(139, 128, 249, 0.25); display: flex; align-items: center; justify-content: center; color: var(--accent-light); margin-bottom: 20px;">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="10"></circle>
-              <line x1="12" y1="8" x2="12" y2="12"></line>
-              <line x1="12" y1="16" x2="12.01" y2="16"></line>
-            </svg>
+        <!-- QuickQR Workspace Container -->
+        <div class="qr-app-container">
+          <!-- Notice Banner -->
+          <div class="qr-notice-banner">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+            <div>
+              <strong>Client-Side Generation:</strong> Your QR code is generated locally in your browser. Nothing is uploaded, logged, or sent to any remote server.
+            </div>
           </div>
-          <h2 style="font-size: 1.4rem; font-weight: 700; margin-bottom: 10px; color: var(--text-primary);">QuickQR is Under Development</h2>
-          <p style="color: var(--text-secondary); max-width: 540px; margin-bottom: 28px; line-height: 1.6; font-size: 0.95rem;">
-            This tool skeleton is established and ready for implementation. In keeping with Moyrix Labs principles, it will run entirely inside your browser with zero remote telemetry.
-          </p>
-          <div style="display: flex; gap: 12px; flex-wrap: wrap; justify-content: center;">
-            <a href="/tools/" class="btn btn-secondary">
-              &larr; Back to Tool Directory
-            </a>
-            <a href="https://github.com/Moiryx/moiryx.github.io" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-              View on GitHub
-            </a>
+
+          <!-- Mode Selector Tabs -->
+          <div class="qr-modes-nav" role="tablist" aria-label="QR Code Type">
+            <button class="qr-mode-btn active" data-mode="url" role="tab" aria-selected="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
+              URL / Link
+            </button>
+            <button class="qr-mode-btn" data-mode="text" role="tab" aria-selected="false">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 7 4 4 20 4 20 7"></polyline><line x1="9" y1="20" x2="15" y2="20"></line><line x1="12" y1="4" x2="12" y2="20"></line></svg>
+              Plain Text
+            </button>
+            <button class="qr-mode-btn" data-mode="wifi" role="tab" aria-selected="false">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.55a11 11 0 0 1 14.08 0"></path><path d="M1.42 9a16 16 0 0 1 21.16 0"></path><path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path><line x1="12" y1="20" x2="12.01" y2="20"></line></svg>
+              Wi-Fi
+            </button>
+            <button class="qr-mode-btn" data-mode="email" role="tab" aria-selected="false">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+              Email
+            </button>
+            <button class="qr-mode-btn" data-mode="phone" role="tab" aria-selected="false">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+              Phone
+            </button>
+            <button class="qr-mode-btn" data-mode="sms" role="tab" aria-selected="false">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+              SMS
+            </button>
+            <button class="qr-mode-btn" data-mode="vcard" role="tab" aria-selected="false">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+              vCard Contact
+            </button>
+          </div>
+
+          <!-- Two-Column Workspace -->
+          <div class="qr-workspace">
+            <!-- Left Column: Input Forms & Customization -->
+            <div class="qr-inputs-column">
+              <div class="qr-section-header">
+                <span>Payload Content</span>
+                <div style="display: flex; gap: 8px;">
+                  <button class="qr-btn" id="btnSample" style="padding: 3px 8px; font-size: 0.75rem;" title="Fill with demonstration data">
+                    Sample Data
+                  </button>
+                  <button class="qr-btn" id="btnClear" style="padding: 3px 8px; font-size: 0.75rem;" title="Clear fields in current mode">
+                    Clear
+                  </button>
+                </div>
+              </div>
+
+              <div class="qr-form-body">
+                <!-- Mode 1: URL -->
+                <div class="qr-mode-form active" data-mode="url">
+                  <div class="qr-field-group">
+                    <label class="qr-field-label" for="inputUrl">Target URL or Website <code>https://...</code></label>
+                    <input type="url" id="inputUrl" class="qr-input" placeholder="https://example.com" spellcheck="false">
+                  </div>
+                </div>
+
+                <!-- Mode 2: Plain Text -->
+                <div class="qr-mode-form" data-mode="text">
+                  <div class="qr-field-group">
+                    <label class="qr-field-label" for="inputText">Raw Text Content</label>
+                    <textarea id="inputText" class="qr-textarea" placeholder="Enter text, notes, or raw codes to encode..."></textarea>
+                  </div>
+                </div>
+
+                <!-- Mode 3: Wi-Fi -->
+                <div class="qr-mode-form" data-mode="wifi">
+                  <div class="qr-field-group">
+                    <label class="qr-field-label" for="wifiSsid">Network Name (SSID)</label>
+                    <input type="text" id="wifiSsid" class="qr-input" placeholder="HomeNetwork_5G" spellcheck="false">
+                  </div>
+
+                  <div class="qr-field-row">
+                    <div class="qr-field-group">
+                      <label class="qr-field-label" for="wifiEnc">Security Type</label>
+                      <select id="wifiEnc" class="qr-select">
+                        <option value="WPA" selected>WPA / WPA2 / WPA3</option>
+                        <option value="WEP">WEP</option>
+                        <option value="nopass">None (Open Network)</option>
+                      </select>
+                    </div>
+
+                    <div class="qr-field-group">
+                      <label class="qr-field-label" for="wifiPass">Password / Pre-Shared Key</label>
+                      <input type="text" id="wifiPass" class="qr-input" placeholder="Wi-Fi Password" spellcheck="false">
+                    </div>
+                  </div>
+
+                  <label class="qr-checkbox-label">
+                    <input type="checkbox" id="wifiHidden">
+                    <span>Hidden SSID network</span>
+                  </label>
+                </div>
+
+                <!-- Mode 4: Email -->
+                <div class="qr-mode-form" data-mode="email">
+                  <div class="qr-field-group">
+                    <label class="qr-field-label" for="emailRecipient">Recipient Email Address</label>
+                    <input type="email" id="emailRecipient" class="qr-input" placeholder="contact@example.com" spellcheck="false">
+                  </div>
+
+                  <div class="qr-field-group">
+                    <label class="qr-field-label" for="emailSubject">Subject Line (Optional)</label>
+                    <input type="text" id="emailSubject" class="qr-input" placeholder="Feedback on Moyrix Labs">
+                  </div>
+
+                  <div class="qr-field-group">
+                    <label class="qr-field-label" for="emailBody">Email Body Message (Optional)</label>
+                    <textarea id="emailBody" class="qr-textarea" placeholder="Hello, I wanted to reach out regarding..."></textarea>
+                  </div>
+                </div>
+
+                <!-- Mode 5: Phone -->
+                <div class="qr-mode-form" data-mode="phone">
+                  <div class="qr-field-group">
+                    <label class="qr-field-label" for="phoneNumber">Telephone Number</label>
+                    <input type="tel" id="phoneNumber" class="qr-input" placeholder="+1 (555) 000-1234">
+                  </div>
+                </div>
+
+                <!-- Mode 6: SMS -->
+                <div class="qr-mode-form" data-mode="sms">
+                  <div class="qr-field-group">
+                    <label class="qr-field-label" for="smsNumber">Recipient Phone Number</label>
+                    <input type="tel" id="smsNumber" class="qr-input" placeholder="+1 (555) 000-1234">
+                  </div>
+
+                  <div class="qr-field-group">
+                    <label class="qr-field-label" for="smsMessage">SMS Message Body (Optional)</label>
+                    <textarea id="smsMessage" class="qr-textarea" placeholder="Enter text message..."></textarea>
+                  </div>
+                </div>
+
+                <!-- Mode 7: vCard Contact -->
+                <div class="qr-mode-form" data-mode="vcard">
+                  <div class="qr-field-row">
+                    <div class="qr-field-group">
+                      <label class="qr-field-label" for="vcardName">Full Name *</label>
+                      <input type="text" id="vcardName" class="qr-input" placeholder="Alex Vance">
+                    </div>
+                    <div class="qr-field-group">
+                      <label class="qr-field-label" for="vcardOrg">Organization / Company</label>
+                      <input type="text" id="vcardOrg" class="qr-input" placeholder="Moyrix Labs Inc.">
+                    </div>
+                  </div>
+
+                  <div class="qr-field-row">
+                    <div class="qr-field-group">
+                      <label class="qr-field-label" for="vcardPhone">Phone Number</label>
+                      <input type="tel" id="vcardPhone" class="qr-input" placeholder="+1 555-0199">
+                    </div>
+                    <div class="qr-field-group">
+                      <label class="qr-field-label" for="vcardEmail">Email Address</label>
+                      <input type="email" id="vcardEmail" class="qr-input" placeholder="alex.vance@example.com">
+                    </div>
+                  </div>
+
+                  <div class="qr-field-group">
+                    <label class="qr-field-label" for="vcardUrl">Website URL</label>
+                    <input type="url" id="vcardUrl" class="qr-input" placeholder="https://moiryx.github.io">
+                  </div>
+                </div>
+              </div>
+
+              <!-- Customization Panel -->
+              <div class="qr-customization-section">
+                <div class="qr-custom-title">
+                  <span>Styling &amp; Error Correction</span>
+                  <button class="qr-btn" id="btnResetStyle" style="padding: 2px 8px; font-size: 0.72rem;">
+                    Reset Style
+                  </button>
+                </div>
+
+                <div class="qr-custom-grid">
+                  <div class="qr-field-group">
+                    <label class="qr-field-label" for="selectEcc">Error Correction</label>
+                    <select id="selectEcc" class="qr-select">
+                      <option value="L">Level L (7% Recovery)</option>
+                      <option value="M" selected>Level M (15% Recovery)</option>
+                      <option value="Q">Level Q (25% Recovery)</option>
+                      <option value="H">Level H (30% Recovery)</option>
+                    </select>
+                  </div>
+
+                  <div class="qr-field-group">
+                    <label class="qr-field-label" for="selectSize">Export Resolution</label>
+                    <select id="selectSize" class="qr-select">
+                      <option value="256">256 × 256 px</option>
+                      <option value="320" selected>320 × 320 px</option>
+                      <option value="512">512 × 512 px (HD)</option>
+                      <option value="1024">1024 × 1024 px (Print)</option>
+                      <option value="2048">2048 × 2048 px (Ultra)</option>
+                    </select>
+                  </div>
+
+                  <div class="qr-field-group">
+                    <label class="qr-field-label" for="selectMargin">Quiet Zone Margin</label>
+                    <select id="selectMargin" class="qr-select">
+                      <option value="0">0 Modules (Flush)</option>
+                      <option value="2">2 Modules (Compact)</option>
+                      <option value="4" selected>4 Modules (Standard)</option>
+                      <option value="6">6 Modules (Generous)</option>
+                    </select>
+                  </div>
+
+                  <div class="qr-field-group">
+                    <label class="qr-field-label">Color Scheme</label>
+                    <div style="display: flex; gap: 8px;">
+                      <!-- Foreground -->
+                      <div class="qr-color-picker-wrap" style="flex: 1;" title="Foreground color">
+                        <input type="color" id="fgColorPicker" class="qr-color-input" value="#000000" aria-label="Foreground color">
+                        <input type="text" id="fgColorText" class="qr-input qr-color-text" value="#000000" maxlength="7">
+                      </div>
+                      <!-- Background -->
+                      <div class="qr-color-picker-wrap" style="flex: 1;" title="Background color">
+                        <input type="color" id="bgColorPicker" class="qr-color-input" value="#ffffff" aria-label="Background color">
+                        <input type="text" id="bgColorText" class="qr-input qr-color-text" value="#FFFFFF" maxlength="7">
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Column: Live QR Preview & Export -->
+            <div class="qr-preview-column">
+              <div class="qr-section-header">
+                <span>Vector Preview</span>
+                <span style="font-family: var(--font-mono); font-size: 0.72rem;">Live Render</span>
+              </div>
+
+              <div class="qr-preview-body">
+                <!-- Outer Display Card -->
+                <div class="qr-display-card" id="qrDisplayCard">
+                  <!-- Empty Placeholder -->
+                  <div class="qr-empty-preview" id="qrEmptyPreview" style="display: none;">
+                    <div class="qr-empty-icon">
+                      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+                    </div>
+                    <div style="font-weight: 600; color: var(--text-primary); font-size: 0.95rem;">Enter content to preview</div>
+                    <div style="font-size: 0.8rem; max-width: 220px; line-height: 1.4;">Fill in the form on the left to generate your QR code.</div>
+                  </div>
+
+                  <!-- Live Render Output Container -->
+                  <div id="qrOutputContainer" style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;"></div>
+                </div>
+
+                <!-- Payload Inspector Box -->
+                <div class="qr-payload-box">
+                  <div class="qr-payload-header">
+                    <span>Encoded Payload</span>
+                    <button class="qr-btn" id="btnCopyPayload" style="padding: 2px 6px; font-size: 0.72rem;">Copy Payload</button>
+                  </div>
+                  <div class="qr-payload-text" id="qrPayloadDisplay">Awaiting input...</div>
+                </div>
+              </div>
+
+              <!-- Export Bar -->
+              <div class="qr-export-bar">
+                <span style="font-size: 0.82rem; color: var(--text-muted);">Save vector or raster:</span>
+                <div style="display: flex; gap: 8px;">
+                  <button class="qr-btn" id="btnDownloadSvg" title="Download vector SVG format">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                    Download SVG
+                  </button>
+                  <button class="qr-btn qr-btn-primary" id="btnDownloadPng" title="Download raster PNG format at chosen resolution">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                    Download PNG
+                  </button>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
+
+        <!-- Toast Notifications -->
+        <div class="qr-toast-container" id="qrToastContainer"></div>
 
         <!-- Privacy & Specification Guarantee -->
         <div style="margin-top: 48px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px;">
           <div style="padding: 20px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);">
-            <h4 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">Zero Data Collection</h4>
-            <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">All data processed by QuickQR stays exclusively on your machine.</p>
+            <h4 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">Zero Data Transmission</h4>
+            <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">Your Wi-Fi passwords, contact details, and custom links never leave your machine.</p>
           </div>
           <div style="padding: 20px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);">
-            <h4 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">Direct Canonical URL</h4>
-            <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">Accessible at <code>/tools/quickqr/</code> without any multi-step redirects.</p>
+            <h4 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">Lossless Vector SVG Export</h4>
+            <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">Export scalable vector graphics suitable for print, merchandise, billboards, and responsive web display.</p>
           </div>
           <div style="padding: 20px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);">
-            <h4 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">Offline Capability</h4>
-            <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">Engineered to work standalone without persistent backend dependencies.</p>
+            <h4 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">Configurable Error Correction</h4>
+            <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">Choose from Reed-Solomon L, M, Q, or H levels with up to 30% damage and occlusion tolerance.</p>
           </div>
         </div>
       </div>
@@ -119,19 +391,21 @@
     <!-- Footer -->
     <footer class="site-footer">
       <div class="container">
-        <div class="footer-bottom" style="border: none; padding: 0;">
-          <div>&copy; 2026 Moyrix Labs &bull; QuickQR</div>
-          <div><a href="/" style="color: var(--accent-light);">All Developer Tools</a></div>
+        <div class="footer-bottom" style="border-top: none; padding-top: 0;">
+          <p>&copy; 2026 Moyrix Labs. All rights reserved. Client-side developer utilities.</p>
+          <div class="footer-links">
+            <a href="/">Home</a>
+            <a href="/tools/">All Tools</a>
+            <a href="https://github.com/Moiryx/moiryx.github.io" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </div>
         </div>
       </div>
     </footer>
   </div>
 
-  <script src="/assets/js/shared.js"></script>
+  <!-- Shared Configuration, Vendored Library, and Application Script -->
+  <script src="/assets/js/config.js"></script>
+  <script src="/assets/vendor/qrcode.min.js"></script>
+  <script src="/assets/js/quickqr.js"></script>
 </body>
 </html>
-
-
-
-
-

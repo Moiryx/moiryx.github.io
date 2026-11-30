@@ -5,15 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#090a0f">
   
-  <title>URL Lab — Parse, Encode, Decode & Rebuild URLs | Moyrix Labs</title>
-  <meta name="description" content="Parse URLs, inspect query parameters, encode and decode URL components, and rebuild URLs.">
+  <title>URL Lab — Parse, Inspect, Encode, Decode & Rebuild URLs | Moyrix Labs</title>
+  <meta name="description" content="Parse URLs, inspect and edit query parameters with duplicate key support, encode/decode components, and normalize URLs locally in your browser.">
   <link rel="canonical" href="https://moiryx.github.io/tools/url-lab/">
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://moiryx.github.io/tools/url-lab/">
-  <meta property="og:title" content="URL Lab — Parse, Encode, Decode & Rebuild URLs | Moyrix Labs">
-  <meta property="og:description" content="Parse URLs, inspect query parameters, encode and decode URL components, and rebuild URLs.">
+  <meta property="og:title" content="URL Lab — Parse, Inspect, Encode, Decode & Rebuild URLs | Moyrix Labs">
+  <meta property="og:description" content="Parse URLs, inspect query parameters, encode and decode URL components, and normalize URLs directly in your browser. 100% private.">
 
   <!-- Favicon / Branding -->
   <link rel="icon" type="image/x-icon" href="/assets/images/favicon.ico">
@@ -26,6 +26,7 @@
   <link rel="stylesheet" href="/assets/css/layout.css">
   <link rel="stylesheet" href="/assets/css/components.css">
   <link rel="stylesheet" href="/assets/css/responsive.css">
+  <link rel="stylesheet" href="/assets/css/url-lab.css">
 </head>
 <body>
   <div class="page-container">
@@ -51,66 +52,360 @@
     <!-- Main Content -->
     <main class="main-content">
       <div class="container" style="padding-top: 48px; padding-bottom: 72px;">
-        <!-- Breadcrumb -->
-        <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 20px; font-family: var(--font-mono);">
-          <a href="/" style="color: var(--text-secondary);">Home</a> / 
-          <a href="/tools/" style="color: var(--text-secondary);">Tools</a> / 
-          <span style="color: var(--accent-light);">URL Lab</span>
+        <!-- Breadcrumb & Privacy Badge -->
+        <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 20px;">
+          <div style="font-size: 0.85rem; color: var(--text-muted); font-family: var(--font-mono);">
+            <a href="/" style="color: var(--text-secondary);">Home</a> / 
+            <a href="/tools/" style="color: var(--text-secondary);">Tools</a> / 
+            <span style="color: var(--accent-light);">URL Lab</span>
+          </div>
+          <div class="privacy-badge">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+            Local Execution &bull; URLs Never Transmitted or Fetched
+          </div>
         </div>
 
         <!-- Tool Header -->
-        <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: 32px; padding-bottom: 24px; border-bottom: 1px solid var(--border-subtle);">
+        <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: 24px; padding-bottom: 20px; border-bottom: 1px solid var(--border-subtle);">
           <div>
-            <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
-              <h1 style="font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 800; letter-spacing: -0.03em;">URL Lab</h1>
-              <span class="tool-badge soon">Coming soon</span>
+            <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 10px;">
+              <h1 style="font-size: clamp(1.8rem, 4vw, 2.4rem); font-weight: 800; letter-spacing: -0.03em;">URL Lab</h1>
+              <span class="tool-badge ready">Available</span>
             </div>
-            <p style="color: var(--text-secondary); max-width: 720px; font-size: 1.05rem; line-height: 1.6;">
-              Parse URLs, inspect query parameters, encode and decode URL components, and rebuild URLs.
+            <p style="color: var(--text-secondary); max-width: 720px; font-size: 1.02rem; line-height: 1.6;">
+              Inspect and reconstruct URL components, manage query parameters with duplicate key support, test URI encoding/decoding, and perform rule-based normalization.
             </p>
           </div>
 
           <div style="display: flex; gap: 10px;">
-            <span class="tool-category">Data & Formats</span>
+            <span class="tool-category">Data &amp; Formats</span>
           </div>
         </div>
 
-        <!-- Tool Canvas / Interface Placeholder -->
-        <div style="background: var(--bg-surface); border: 1px solid var(--border-default); border-radius: var(--radius-xl); padding: 48px 24px; text-align: center; min-height: 380px; display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: 0 8px 32px rgba(0,0,0,0.25);">
-          <div style="width: 56px; height: 56px; border-radius: var(--radius-md); background: rgba(139, 128, 249, 0.1); border: 1px solid rgba(139, 128, 249, 0.25); display: flex; align-items: center; justify-content: center; color: var(--accent-light); margin-bottom: 20px;">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="10"></circle>
-              <line x1="12" y1="8" x2="12" y2="12"></line>
-              <line x1="12" y1="16" x2="12.01" y2="16"></line>
-            </svg>
+        <!-- URL Lab Workspace Container -->
+        <div class="url-app-container">
+          <!-- Notice Banner -->
+          <div class="url-notice-banner">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+            <div>
+              <strong>Client-Side Processing Notice:</strong> URLs are parsed locally in browser memory. URL Lab does not visit, ping, or upload URLs or sensitive credentials embedded in query parameters.
+            </div>
           </div>
-          <h2 style="font-size: 1.4rem; font-weight: 700; margin-bottom: 10px; color: var(--text-primary);">URL Lab is Under Development</h2>
-          <p style="color: var(--text-secondary); max-width: 560px; margin-bottom: 28px; line-height: 1.65; font-size: 0.95rem;">
-            Parse complex URLs into protocol, host, path, hash, and interactive query parameter editors with component-level encoding and decoding. In keeping with Moyrix Labs principles, it will run entirely inside your browser with zero remote telemetry.
-          </p>
-          <div style="display: flex; gap: 12px; flex-wrap: wrap; justify-content: center;">
-            <a href="/tools/" class="btn btn-secondary">
-              &larr; Back to Tool Directory
-            </a>
-            <a href="https://github.com/Moiryx/moiryx.github.io" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-              View on GitHub
-            </a>
+
+          <!-- Navigation Tabs -->
+          <div class="url-nav-tabs">
+            <button class="url-tab-btn active" id="tabInspector">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
+              URL Inspector &amp; Params
+            </button>
+            <button class="url-tab-btn" id="tabCodec">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+              Encoder / Decoder
+            </button>
+            <button class="url-tab-btn" id="tabNormalizer">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"></path></svg>
+              URL Normalizer
+            </button>
+          </div>
+
+          <!-- Pane 1: URL Inspector & Query Parameter Studio -->
+          <div class="url-tab-pane active" id="paneInspector">
+            <!-- Toolbar -->
+            <div class="url-toolbar">
+              <div class="url-toolbar-group">
+                <button class="url-btn url-btn-primary" id="btnParse" title="Parse current URL">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  Parse URL
+                </button>
+                <button class="url-btn" id="btnPaste" title="Paste URL from clipboard">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect></svg>
+                  Paste URL
+                </button>
+                <button class="url-btn" id="btnSample" title="Load sample URL with complex parameters">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                  Sample URL
+                </button>
+              </div>
+
+              <div class="url-toolbar-group">
+                <button class="url-btn" id="btnCopyReconstructed" title="Copy live reconstructed URL">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  Copy Reconstructed URL
+                </button>
+                <button class="url-btn url-btn-danger" id="btnClear" title="Clear input and reset workspace">
+                  Clear
+                </button>
+              </div>
+            </div>
+
+            <!-- Status Bar -->
+            <div class="url-status-bar">
+              <div style="display: flex; align-items: center; gap: 10px;">
+                <span class="url-status-badge url-status-waiting" id="statusBadge">Waiting for Input</span>
+                <span style="color: var(--text-muted); font-size: 0.82rem;" id="statusDetails">Paste a URL to inspect its components</span>
+              </div>
+            </div>
+
+            <!-- Main Input Area -->
+            <div class="url-textarea-wrapper">
+              <textarea class="url-textarea" id="urlInput" placeholder="Enter or paste an absolute or relative URL (e.g. https://api.example.com/v1/search?q=test)..." spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
+            </div>
+
+            <!-- Live Reconstructed URL Banner -->
+            <div class="url-reconstructed-box">
+              <div class="url-reconstructed-header">
+                <span>Live Reconstructed URL</span>
+                <span style="font-size: 0.72rem; color: var(--text-muted); text-transform: none;">Updates automatically when editing components or parameters</span>
+              </div>
+              <div class="url-reconstructed-val" id="reconstructedDisplay">Paste or enter a URL above to begin</div>
+            </div>
+
+            <!-- Split Workspace: Components (Left) & Parameters (Right) -->
+            <div class="url-split-workspace">
+              <!-- Left Column: URL Components -->
+              <div class="url-column url-column-left">
+                <div class="url-section-header">
+                  <span>URL Components</span>
+                  <span style="font-family: var(--font-mono); font-size: 0.72rem;">RFC 3986 Standard</span>
+                </div>
+
+                <div class="url-components-form">
+                  <div class="url-field-row">
+                    <div class="url-field-group">
+                      <label class="url-field-label" for="fieldProtocol">Protocol / Scheme <code>protocol</code></label>
+                      <input type="text" id="fieldProtocol" class="url-field-input" placeholder="https">
+                    </div>
+                    <div class="url-field-group">
+                      <label class="url-field-label" for="fieldPort">Port <code>port</code></label>
+                      <input type="text" id="fieldPort" class="url-field-input" placeholder="443 / 80 / custom">
+                    </div>
+                  </div>
+
+                  <div class="url-field-group">
+                    <label class="url-field-label" for="fieldHostname">Hostname <code>hostname</code></label>
+                    <input type="text" id="fieldHostname" class="url-field-input" placeholder="api.example.com">
+                  </div>
+
+                  <div class="url-field-group">
+                    <label class="url-field-label" for="fieldPathname">Path <code>pathname</code></label>
+                    <input type="text" id="fieldPathname" class="url-field-input" placeholder="/v1/search">
+                  </div>
+
+                  <div class="url-field-group">
+                    <label class="url-field-label" for="fieldHash">Fragment / Hash <code>#hash</code></label>
+                    <input type="text" id="fieldHash" class="url-field-input" placeholder="section-id">
+                  </div>
+
+                  <div class="url-field-row">
+                    <div class="url-field-group">
+                      <label class="url-field-label" for="fieldUsername">Username <code>username</code></label>
+                      <input type="text" id="fieldUsername" class="url-field-input" placeholder="(optional)">
+                    </div>
+                    <div class="url-field-group">
+                      <label class="url-field-label" for="fieldPassword">Password <code>password</code></label>
+                      <input type="password" id="fieldPassword" class="url-field-input" placeholder="(optional)">
+                    </div>
+                  </div>
+
+                  <div class="url-field-group">
+                    <label class="url-field-label" for="fieldOrigin">Origin <code>origin</code></label>
+                    <input type="text" id="fieldOrigin" class="url-field-input" readonly style="opacity: 0.7; cursor: default;">
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right Column: Query Parameter Studio -->
+              <div class="url-column">
+                <div class="url-section-header">
+                  <span>Query Parameters <span id="paramCount" style="color: var(--accent-light);">(0)</span></span>
+                  <div style="display: flex; gap: 6px;">
+                    <button class="url-btn" id="btnAddParam" style="padding: 2px 8px; font-size: 0.75rem;">
+                      + Add Param
+                    </button>
+                    <button class="url-btn" id="btnClearParams" style="padding: 2px 8px; font-size: 0.75rem;">
+                      Clear All
+                    </button>
+                  </div>
+                </div>
+
+                <div class="url-params-container">
+                  <div class="url-params-toolbar">
+                    <input type="text" class="url-params-filter-input" id="paramFilterInput" placeholder="Filter parameters..." aria-label="Filter parameters">
+                    <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+                      <button class="url-btn" id="btnCopyQueryString" style="padding: 3px 8px; font-size: 0.75rem;" title="Copy query string (e.g. ?k=v)">
+                        Copy Query String
+                      </button>
+                      <button class="url-btn" id="btnExportJson" style="padding: 3px 8px; font-size: 0.75rem;" title="Export parameters as JSON array">
+                        Export JSON
+                      </button>
+                      <button class="url-btn" id="btnImportJson" style="padding: 3px 8px; font-size: 0.75rem;" title="Import parameters from JSON array">
+                        Import JSON
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="url-params-table-wrapper">
+                    <table class="url-params-table">
+                      <thead>
+                        <tr>
+                          <th style="width: 32px;">#</th>
+                          <th style="width: 40%;">Key / Name</th>
+                          <th>Value</th>
+                          <th style="width: 80px; text-align: right;">Actions</th>
+                        </tr>
+                      </thead>
+                      <tbody id="paramsTableBody"></tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pane 2: Encoder / Decoder Lab -->
+          <div class="url-tab-pane" id="paneCodec">
+            <div class="url-toolbar">
+              <div class="url-toolbar-group">
+                <span style="font-size: 0.85rem; font-weight: 600; color: var(--text-primary);">Mode:</span>
+                <button class="url-btn url-btn-primary" id="btnComponentMode" title="Use encodeURIComponent (encodes :, /, ?, &, #)">
+                  Component Mode (encodeURIComponent)
+                </button>
+                <button class="url-btn" id="btnUriMode" title="Use encodeURI (preserves full URL structure :, /, ?)">
+                  Full URI Mode (encodeURI)
+                </button>
+              </div>
+
+              <div class="url-toolbar-group">
+                <button class="url-btn" id="btnSampleCodec" title="Load sample query string">
+                  Sample Text
+                </button>
+                <button class="url-btn url-btn-danger" id="btnClearCodec" title="Clear inputs">
+                  Clear
+                </button>
+              </div>
+            </div>
+
+            <div class="url-codec-grid">
+              <div class="url-codec-box">
+                <div class="url-field-label">Raw / Input Text</div>
+                <textarea class="url-codec-textarea" id="codecInput" placeholder="Enter text or URL to encode/decode..." spellcheck="false"></textarea>
+              </div>
+              <div class="url-codec-box">
+                <div class="url-field-label">Processed Output</div>
+                <textarea class="url-codec-textarea" id="codecOutput" placeholder="Output appears here..." readonly spellcheck="false"></textarea>
+              </div>
+            </div>
+
+            <div class="url-codec-controls">
+              <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                <button class="url-btn url-btn-primary" id="btnEncode">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                  Encode
+                </button>
+                <button class="url-btn" id="btnDecode">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="8 18 2 12 8 6"></polyline><polyline points="16 6 22 12 16 18"></polyline></svg>
+                  Decode
+                </button>
+                <button class="url-btn" id="btnSwapCodec" title="Swap input and output">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="7 16 3 12 7 8"></polyline><line x1="3" y1="12" x2="21" y2="12"></line><polyline points="17 8 21 12 17 16"></polyline></svg>
+                  Swap
+                </button>
+              </div>
+
+              <div>
+                <button class="url-btn" id="btnCopyCodec">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  Copy Output
+                </button>
+              </div>
+            </div>
+
+            <div class="url-codec-explainer">
+              <strong>Technical Distinction:</strong> <code>encodeURIComponent()</code> escapes all non-alphanumeric characters including <code>; , / ? : @ &amp; = + $ #</code>, making it safe for query string keys and values. In contrast, <code>encodeURI()</code> is designed for complete URLs and deliberately leaves protocol and path separators unescaped. Percent-encoding is an encoding scheme, not cryptographic encryption.
+            </div>
+          </div>
+
+          <!-- Pane 3: URL Normalizer -->
+          <div class="url-tab-pane" id="paneNormalizer">
+            <div class="url-norm-grid">
+              <div class="url-norm-sidebar">
+                <div class="url-section-header" style="background: transparent; padding: 0; margin-bottom: 8px;">
+                  <span>Normalization Rules</span>
+                </div>
+
+                <div class="url-norm-options">
+                  <label class="url-checkbox-label">
+                    <input type="checkbox" id="optDefaultPort" checked>
+                    <span>Remove default ports (:80, :443)</span>
+                  </label>
+                  <label class="url-checkbox-label">
+                    <input type="checkbox" id="optLowercaseHost" checked>
+                    <span>Lowercase protocol and hostname</span>
+                  </label>
+                  <label class="url-checkbox-label">
+                    <input type="checkbox" id="optTrailingSlash" checked>
+                    <span>Remove redundant trailing slash</span>
+                  </label>
+                  <label class="url-checkbox-label">
+                    <input type="checkbox" id="optSortParams" checked>
+                    <span>Sort query parameters alphabetically</span>
+                  </label>
+                  <label class="url-checkbox-label">
+                    <input type="checkbox" id="optDedupParams">
+                    <span>Remove duplicate query parameters</span>
+                  </label>
+                  <label class="url-checkbox-label">
+                    <input type="checkbox" id="optRemoveFragment">
+                    <span>Remove fragment / hash (#)</span>
+                  </label>
+                  <label class="url-checkbox-label">
+                    <input type="checkbox" id="optStripUtm" checked>
+                    <span>Strip tracking params (utm_*, gclid, fbclid)</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="url-norm-main">
+                <div class="url-diff-card">
+                  <div class="url-diff-card-title">Original Input URL</div>
+                  <div class="url-diff-val" id="normOriginal">(no URL parsed)</div>
+                </div>
+
+                <div class="url-diff-card">
+                  <div class="url-diff-card-title">Normalized Result</div>
+                  <div class="url-diff-val" id="normResult" style="color: #4ade80;">(no URL parsed)</div>
+                </div>
+
+                <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                  <button class="url-btn url-btn-primary" id="btnCopyNormalized">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                    Copy Normalized URL
+                  </button>
+                  <button class="url-btn" id="btnUseNormalized">
+                    Apply to Inspector
+                  </button>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
+
+        <!-- Toast Notifications -->
+        <div class="url-toast-container" id="urlToastContainer"></div>
 
         <!-- Privacy & Specification Guarantee -->
         <div style="margin-top: 48px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px;">
           <div style="padding: 20px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);">
-            <h4 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">Zero Data Collection</h4>
-            <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">All data processed by URL Lab stays exclusively on your machine.</p>
+            <h4 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">Zero Remote Requests</h4>
+            <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">All URL parsing, query string rebuilding, and encoding occur entirely in client-side memory.</p>
           </div>
           <div style="padding: 20px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);">
-            <h4 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">Direct Canonical URL</h4>
-            <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">Accessible at <code>/tools/url-lab/</code> without any multi-step redirects.</p>
+            <h4 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">Duplicate Key Preservation</h4>
+            <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">Structured table and JSON arrays preserve repeated query parameters without key collisions or data loss.</p>
           </div>
           <div style="padding: 20px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);">
-            <h4 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">Offline Capability</h4>
-            <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">Engineered to work standalone without persistent backend dependencies.</p>
+            <h4 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">RFC Compliant Codec</h4>
+            <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">Toggle between standard <code>encodeURIComponent</code> and <code>encodeURI</code> with explicit error reporting.</p>
           </div>
         </div>
       </div>
@@ -119,14 +414,20 @@
     <!-- Footer -->
     <footer class="site-footer">
       <div class="container">
-        <div class="footer-bottom" style="border: none; padding: 0;">
-          <div>&copy; 2026 Moyrix Labs &bull; URL Lab</div>
-          <div><a href="/tools/" style="color: var(--accent-light);">All Developer Tools</a></div>
+        <div class="footer-bottom" style="border-top: none; padding-top: 0;">
+          <p>&copy; 2026 Moyrix Labs. All rights reserved. Client-side developer utilities.</p>
+          <div class="footer-links">
+            <a href="/">Home</a>
+            <a href="/tools/">All Tools</a>
+            <a href="https://github.com/Moiryx/moiryx.github.io" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </div>
         </div>
       </div>
     </footer>
   </div>
 
-  <script src="/assets/js/shared.js"></script>
+  <!-- Shared Configuration & Application Script -->
+  <script src="/assets/js/config.js"></script>
+  <script src="/assets/js/url-lab.js"></script>
 </body>
 </html>
