@@ -1,0 +1,683 @@
+/* ==========================================================================
+   Moiryx Labs - TextForge Styles (textforge.css)
+   Deep Technical Dark Theme • Consistent with Moiryx Labs Design Tokens
+   ========================================================================== */
+
+/* Header Navigation & Privacy */
+.tf-header-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.tf-breadcrumb {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+}
+
+.tf-breadcrumb a {
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.tf-breadcrumb a:hover {
+  color: var(--accent-light);
+}
+
+.tf-breadcrumb .active {
+  color: var(--accent-light);
+}
+
+.tf-privacy-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  background: rgba(34, 197, 94, 0.1);
+  border: 1px solid rgba(34, 197, 94, 0.25);
+  border-radius: var(--radius-full);
+  color: #4ade80;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  line-height: 1;
+}
+
+.tf-privacy-pill svg {
+  flex-shrink: 0;
+  width: 13px;
+  height: 13px;
+  display: block;
+}
+
+/* Tool Hero Header */
+.tf-tool-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.tf-title-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+.tf-title {
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.tf-subtitle {
+  color: var(--text-secondary);
+  max-width: 760px;
+  font-size: 1.02rem;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* ==========================================================================
+   Live Statistics Banner (Chars, Words, Lines, Unique, Paragraphs)
+   ========================================================================== */
+.tf-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+@media (max-width: 1100px) {
+  .tf-stats-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .tf-stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.tf-stat-card {
+  display: flex;
+  flex-direction: column;
+  padding: 12px 16px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+  transition: border-color 0.2s ease;
+}
+
+.tf-stat-card:hover {
+  border-color: var(--border-hover);
+}
+
+.tf-stat-label {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.tf-stat-val {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  line-height: 1.2;
+}
+
+.tf-stat-card.primary .tf-stat-val {
+  color: var(--accent-light);
+}
+
+.tf-stat-sub {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  margin-top: 3px;
+}
+
+/* ==========================================================================
+   Preset & Workflow Quick Actions Bar
+   ========================================================================== */
+.tf-workflow-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 12px 18px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  margin-bottom: 20px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+}
+
+.tf-preset-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.tf-select {
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  font-size: 0.84rem;
+  font-weight: 600;
+  padding: 6px 12px;
+  outline: none;
+  cursor: pointer;
+  font-family: inherit;
+  transition: border-color 0.15s ease;
+}
+
+.tf-select:hover,
+.tf-select:focus {
+  border-color: var(--border-focus);
+}
+
+.tf-workflow-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Buttons */
+.tf-btn-sm {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  font-family: inherit;
+  user-select: none;
+}
+
+.tf-btn-sm:hover {
+  background: var(--bg-surface-hover);
+  color: var(--text-primary);
+  border-color: var(--border-focus);
+}
+
+.tf-btn-accent {
+  background: var(--accent-dark);
+  border-color: var(--accent-primary);
+  color: #ffffff;
+}
+
+.tf-btn-accent:hover {
+  background: var(--accent-primary);
+  color: #ffffff;
+}
+
+.tf-btn-danger:hover {
+  background: rgba(239, 68, 68, 0.15);
+  border-color: rgba(239, 68, 68, 0.4);
+  color: #f87171;
+}
+
+/* ==========================================================================
+   Dual-Pane Workspace (Input Editor & Output Preview)
+   ========================================================================== */
+.tf-workspace-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+@media (max-width: 960px) {
+  .tf-workspace-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.tf-panel {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+  display: flex;
+  flex-direction: column;
+}
+
+.tf-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 18px;
+  background: var(--bg-secondary);
+  border-bottom: 1px solid var(--border-subtle);
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.tf-panel-title {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tf-panel-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.tf-panel-body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 420px;
+}
+
+.tf-textarea {
+  width: 100%;
+  flex: 1;
+  min-height: 420px;
+  padding: 16px;
+  background: var(--bg-primary);
+  color: #e2e8f0;
+  border: none;
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  line-height: 1.6;
+  resize: vertical;
+  outline: none;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}
+
+.tf-textarea:focus {
+  background: #07080c;
+}
+
+.tf-textarea[readonly] {
+  background: #090a0f;
+  color: #e2e8f0;
+}
+
+.tf-panel-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+  background: var(--bg-secondary);
+  border-top: 1px solid var(--border-subtle);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.tf-status-msg {
+  font-size: 0.78rem;
+  font-family: var(--font-mono);
+  color: var(--accent-light);
+}
+
+/* Custom Scrollbars */
+.tf-textarea,
+.tf-op-card-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.16) rgba(14, 16, 22, 0.6);
+}
+
+.tf-textarea::-webkit-scrollbar,
+.tf-op-card-scroll::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+.tf-textarea::-webkit-scrollbar-track,
+.tf-op-card-scroll::-webkit-scrollbar-track {
+  background: rgba(14, 16, 22, 0.7);
+  border-radius: var(--radius-sm);
+}
+
+.tf-textarea::-webkit-scrollbar-thumb,
+.tf-op-card-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  transition: background 0.15s ease;
+}
+
+.tf-textarea::-webkit-scrollbar-thumb:hover,
+.tf-op-card-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(139, 128, 249, 0.4);
+  border-color: rgba(139, 128, 249, 0.5);
+}
+
+/* ==========================================================================
+   Transformation Tabs & Tools Panes
+   ========================================================================== */
+.tf-tabs-bar {
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--border-default);
+}
+
+.tf-tabs-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.tf-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  font-family: inherit;
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+}
+
+.tf-tab-btn:hover {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.tf-tab-btn.active {
+  color: var(--accent-light);
+  border-bottom-color: var(--accent-primary);
+  background: rgba(139, 128, 249, 0.08);
+}
+
+.tf-tab-btn svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+.tf-tab-pane {
+  display: none;
+  width: 100%;
+}
+
+.tf-tab-pane.active {
+  display: block;
+}
+
+/* Transformation Cards */
+.tf-op-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-xl);
+  padding: 24px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+  margin-bottom: 24px;
+}
+
+.tf-section-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0 0 6px 0;
+}
+
+.tf-section-desc {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  margin: 0 0 20px 0;
+  max-width: 760px;
+}
+
+/* Operation Button Grids */
+.tf-btn-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.tf-action-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  padding: 12px 14px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  font-family: inherit;
+  gap: 4px;
+}
+
+.tf-action-btn:hover {
+  background: var(--bg-surface-elevated);
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 10px rgba(139, 128, 249, 0.15);
+  transform: translateY(-1px);
+}
+
+.tf-action-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.tf-action-desc {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  line-height: 1.3;
+}
+
+/* Sub-sections within an Op Card */
+.tf-sub-section {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 18px;
+  margin-top: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.tf-sub-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.tf-sub-title {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Inputs & Form Controls */
+.tf-form-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.tf-input-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.tf-input {
+  background: var(--bg-primary);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  padding: 7px 12px;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+.tf-input:focus {
+  border-color: var(--accent-primary);
+}
+
+.tf-checkbox-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  cursor: pointer;
+  user-select: none;
+}
+
+.tf-checkbox {
+  accent-color: var(--accent-primary);
+  cursor: pointer;
+}
+
+/* Badges */
+.tf-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: var(--radius-sm);
+  font-size: 0.72rem;
+  font-weight: 600;
+  font-family: var(--font-mono);
+}
+
+.tf-badge-neutral {
+  background: rgba(139, 128, 249, 0.12);
+  color: var(--accent-light);
+  border: 1px solid rgba(139, 128, 249, 0.25);
+}
+
+.tf-badge-success {
+  background: rgba(34, 197, 94, 0.12);
+  color: #4ade80;
+  border: 1px solid rgba(34, 197, 94, 0.25);
+}
+
+.tf-badge-danger {
+  background: rgba(239, 68, 68, 0.12);
+  color: #f87171;
+  border: 1px solid rgba(239, 68, 68, 0.25);
+}
+
+/* ==========================================================================
+   Find & Replace Layout
+   ========================================================================== */
+.tf-find-replace-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin-bottom: 16px;
+}
+
+@media (max-width: 768px) {
+  .tf-find-replace-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.tf-field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.tf-replace-options {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 10px 14px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  margin-bottom: 16px;
+}
+
+/* ==========================================================================
+   Privacy & Specification Guarantee Cards
+   ========================================================================== */
+.tf-guarantee-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+  margin-top: 36px;
+  margin-bottom: 24px;
+}
+
+.tf-guarantee-card {
+  padding: 20px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  display: flex;
+  flex-direction: column;
+}
+
+.tf-guar-title {
+  font-size: 0.95rem;
+  margin: 0 0 6px 0;
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
+.tf-guar-desc {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+  margin: 0;
+}

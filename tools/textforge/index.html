@@ -5,15 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#090a0f">
   
-  <title>TextForge — Fast Text Transformer, Cleaner & Encoder | Moiryx Labs</title>
-  <meta name="description" content="Clean, sort, deduplicate lines, transform cases (camel, snake, kebab), and encode text instantly.">
+  <title>Text Formatter, Cleaner & Text Tools | TextForge | Moiryx Labs</title>
+  <meta name="description" content="Clean, sort, deduplicate lines, transform cases (camelCase, snake_case, PascalCase, kebab-case), format whitespace, and encode text (Base64, URL, HTML, JSON) instantly. 100% private.">
   <link rel="canonical" href="https://moiryx.github.io/tools/textforge/">
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://moiryx.github.io/tools/textforge/">
-  <meta property="og:title" content="TextForge — Fast Text Transformer, Cleaner & Encoder | Moiryx Labs">
-  <meta property="og:description" content="Clean, sort, deduplicate lines, transform cases (camel, snake, kebab), and encode text instantly.">
+  <meta property="og:title" content="Text Formatter, Cleaner & Text Tools | TextForge | Moiryx Labs">
+  <meta property="og:description" content="Clean, sort, deduplicate lines, transform cases (camelCase, snake_case, PascalCase, kebab-case), format whitespace, and encode text (Base64, URL, HTML, JSON) instantly. 100% private.">
 
   <!-- Favicon / Branding -->
   <link rel="icon" type="image/x-icon" href="/assets/images/favicon.ico">
@@ -26,6 +26,7 @@
   <link rel="stylesheet" href="/assets/css/layout.css">
   <link rel="stylesheet" href="/assets/css/components.css">
   <link rel="stylesheet" href="/assets/css/responsive.css">
+  <link rel="stylesheet" href="/assets/css/textforge.css">
 </head>
 <body>
   <div class="page-container">
@@ -50,67 +51,506 @@
 
     <!-- Main Content -->
     <main class="main-content">
-      <div class="container" style="padding-top: 56px; padding-bottom: 72px;">
-        <!-- Breadcrumb -->
-        <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 20px; font-family: var(--font-mono);">
-          <a href="/" style="color: var(--text-secondary);">Home</a> / 
-          <a href="/tools/" style="color: var(--text-secondary);">Tools</a> / 
-          <span style="color: var(--accent-light);">TextForge</span>
+      <div class="container" style="padding-top: 48px; padding-bottom: 72px;">
+        <!-- Breadcrumbs & Privacy Indicator -->
+        <div class="tf-header-nav">
+          <div class="tf-breadcrumb">
+            <a href="/">Home</a> / 
+            <a href="/tools/">Tools</a> / 
+            <span class="active">TextForge</span>
+          </div>
+          <div class="tf-privacy-pill" title="All text manipulations and encodings execute entirely in your local browser sandbox.">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+            <span>Client-Side Processing &bull; Text Never Transmitted</span>
+          </div>
         </div>
 
-        <!-- Tool Header -->
-        <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: 32px; padding-bottom: 24px; border-bottom: 1px solid var(--border-subtle);">
+        <!-- Tool Hero Header -->
+        <div class="tf-tool-header">
           <div>
-            <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
-              <h1 style="font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 800; letter-spacing: -0.03em;">TextForge</h1>
-              <span class="tool-badge soon">Coming soon</span>
+            <div class="tf-title-group">
+              <h1 class="tf-title">TextForge</h1>
+              <span class="tool-badge ready">Available</span>
             </div>
-            <p style="color: var(--text-secondary); max-width: 720px; font-size: 1.05rem; line-height: 1.6;">
-              Clean, sort, deduplicate lines, transform cases (camel, snake, kebab), and encode text instantly.
+            <p class="tf-subtitle">
+              Professional text transformation and cleaning utility. Sort, deduplicate, filter lines, convert programming casing, normalize whitespace, encode Base64/URL/HTML/JSON, and run safe regex find & replace.
             </p>
           </div>
 
           <div style="display: flex; gap: 10px;">
-            <span class="tool-category">Text & Code</span>
+            <span class="tool-category">Text &amp; Code</span>
           </div>
         </div>
 
-        <!-- Tool Canvas / Interface Placeholder -->
-        <div style="background: var(--bg-surface); border: 1px solid var(--border-default); border-radius: var(--radius-xl); padding: 48px 24px; text-align: center; min-height: 380px; display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: 0 8px 32px rgba(0,0,0,0.25);">
-          <div style="width: 56px; height: 56px; border-radius: var(--radius-md); background: rgba(139, 128, 249, 0.1); border: 1px solid rgba(139, 128, 249, 0.25); display: flex; align-items: center; justify-content: center; color: var(--accent-light); margin-bottom: 20px;">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="10"></circle>
-              <line x1="12" y1="8" x2="12" y2="12"></line>
-              <line x1="12" y1="16" x2="12.01" y2="16"></line>
-            </svg>
+        <!-- Live Statistics Grid -->
+        <div class="tf-stats-grid">
+          <div class="tf-stat-card primary">
+            <span class="tf-stat-label">Characters</span>
+            <span id="tf-stat-chars" class="tf-stat-val">0</span>
+            <span class="tf-stat-sub">Total UTF-8 length</span>
           </div>
-          <h2 style="font-size: 1.4rem; font-weight: 700; margin-bottom: 10px; color: var(--text-primary);">TextForge is Under Development</h2>
-          <p style="color: var(--text-secondary); max-width: 540px; margin-bottom: 28px; line-height: 1.6; font-size: 0.95rem;">
-            This tool skeleton is established and ready for implementation. In keeping with Moiryx Labs principles, it will run entirely inside your browser with zero remote telemetry.
-          </p>
-          <div style="display: flex; gap: 12px; flex-wrap: wrap; justify-content: center;">
-            <a href="/tools/" class="btn btn-secondary">
-              &larr; Back to Tool Directory
-            </a>
-            <a href="https://github.com/Moiryx/moiryx.github.io" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-              View on GitHub
-            </a>
+          <div class="tf-stat-card">
+            <span class="tf-stat-label">No Spaces</span>
+            <span id="tf-stat-chars-nospace" class="tf-stat-val">0</span>
+            <span class="tf-stat-sub">Excluding whitespace</span>
+          </div>
+          <div class="tf-stat-card">
+            <span class="tf-stat-label">Words</span>
+            <span id="tf-stat-words" class="tf-stat-val">0</span>
+            <span class="tf-stat-sub">Natural words</span>
+          </div>
+          <div class="tf-stat-card">
+            <span class="tf-stat-label">Lines</span>
+            <span id="tf-stat-lines" class="tf-stat-val">0</span>
+            <span class="tf-stat-sub">Row breaks</span>
+          </div>
+          <div class="tf-stat-card">
+            <span class="tf-stat-label">Unique Lines</span>
+            <span id="tf-stat-unique-lines" class="tf-stat-val">0</span>
+            <span class="tf-stat-sub">Distinct rows</span>
+          </div>
+          <div class="tf-stat-card">
+            <span class="tf-stat-label">Paragraphs</span>
+            <span id="tf-stat-paras" class="tf-stat-val">0</span>
+            <span class="tf-stat-sub">Non-empty blocks</span>
           </div>
         </div>
 
-        <!-- Privacy & Specification Guarantee -->
-        <div style="margin-top: 48px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px;">
-          <div style="padding: 20px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);">
-            <h4 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">Zero Data Collection</h4>
-            <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">All data processed by TextForge stays exclusively on your machine.</p>
+        <!-- Presets & Workflow Bar -->
+        <div class="tf-workflow-bar">
+          <div class="tf-preset-group">
+            <label for="tf-preset-select" class="tf-input-label" style="margin-bottom: 0;">Sample Workflows:</label>
+            <select id="tf-preset-select" class="tf-select" aria-label="Load preset text workflow">
+              <option value="" disabled selected>Select an example scenario...</option>
+              <option value="emails">Deduplicate & Sort Email List</option>
+              <option value="dirty-lines">Clean Dirty Copied List (Whitespace & Blanks)</option>
+              <option value="case-demo">Case Conversion Sample</option>
+              <option value="numbered-code">Code Snippet (Add/Strip Line Numbers)</option>
+              <option value="unicode-base64">Unicode & International Text</option>
+            </select>
           </div>
-          <div style="padding: 20px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);">
-            <h4 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">Direct Canonical URL</h4>
-            <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">Accessible at <code>/tools/textforge/</code> without any multi-step redirects.</p>
+
+          <div class="tf-workflow-actions">
+            <button id="tf-btn-swap" class="tf-btn-sm tf-btn-accent" title="Swap output text back into input editor">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 3 21 3 21 8"></polyline><line x1="4" y1="20" x2="21" y2="3"></line><polyline points="21 16 21 21 16 21"></polyline><line x1="15" y1="15" x2="21" y2="21"></line><line x1="4" y1="4" x2="9" y2="9"></line></svg>
+              Use Output as Input
+            </button>
+            <button id="tf-btn-undo" class="tf-btn-sm" title="Undo last transformation" disabled>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>
+              Undo
+            </button>
           </div>
-          <div style="padding: 20px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);">
-            <h4 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">Offline Capability</h4>
-            <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">Engineered to work standalone without persistent backend dependencies.</p>
+        </div>
+
+        <!-- Dual-Pane Workspace (Input vs Output) -->
+        <div class="tf-workspace-grid">
+          <!-- Left: Input Editor -->
+          <div class="tf-panel">
+            <div class="tf-panel-header">
+              <div class="tf-panel-title">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+                <span>Input Text</span>
+              </div>
+              <div class="tf-panel-actions">
+                <button id="tf-btn-sample" class="tf-btn-sm" title="Load default sample text">Sample</button>
+                <button id="tf-btn-upload" class="tf-btn-sm" title="Upload plain text file">Upload</button>
+                <input type="file" id="tf-file-input" accept=".txt,.csv,.json,.log,.md,.js,.py,.html" style="display: none;">
+                <button id="tf-btn-copy-input" class="tf-btn-sm" title="Copy input text">Copy</button>
+                <button id="tf-btn-clear-input" class="tf-btn-sm tf-btn-danger" title="Clear input text">Clear</button>
+              </div>
+            </div>
+            <div class="tf-panel-body">
+              <textarea id="tf-input-editor" class="tf-textarea" placeholder="Paste or type text to transform, clean, sort, or encode..." spellcheck="false"></textarea>
+            </div>
+            <div class="tf-panel-footer">
+              <span style="font-size: 0.76rem; color: var(--text-muted);">Edits update statistics instantly in real-time.</span>
+            </div>
+          </div>
+
+          <!-- Right: Output Result -->
+          <div class="tf-panel">
+            <div class="tf-panel-header">
+              <div class="tf-panel-title">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>Transformed Output</span>
+              </div>
+              <div class="tf-panel-actions">
+                <button id="tf-btn-copy-output" class="tf-btn-sm tf-btn-accent" title="Copy transformed output">Copy Output</button>
+                <button id="tf-btn-dl-output" class="tf-btn-sm" title="Download text file">Download</button>
+              </div>
+            </div>
+            <div class="tf-panel-body">
+              <textarea id="tf-output-editor" class="tf-textarea" placeholder="Transformed output will appear here..." readonly spellcheck="false"></textarea>
+            </div>
+            <div class="tf-panel-footer">
+              <span id="tf-output-status" class="tf-status-msg">Ready for transformations</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Categorized Operations Tabs -->
+        <div class="tf-tabs-bar">
+          <div class="tf-tabs-group" role="tablist">
+            <button class="tf-tab-btn active" data-tab="lines" role="tab" aria-selected="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
+              Line Operations
+            </button>
+            <button class="tf-tab-btn" data-tab="case" role="tab" aria-selected="false">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 7 4 4 20 4 20 7"></polyline><line x1="9" y1="20" x2="15" y2="20"></line><line x1="12" y1="4" x2="12" y2="20"></line></svg>
+              Case Converter
+            </button>
+            <button class="tf-tab-btn" data-tab="whitespace" role="tab" aria-selected="false">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+              Whitespace & Formatting
+            </button>
+            <button class="tf-tab-btn" data-tab="encoding" role="tab" aria-selected="false">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+              Encoding & Decoding
+            </button>
+            <button class="tf-tab-btn" data-tab="find" role="tab" aria-selected="false">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+              Find & Replace
+            </button>
+          </div>
+        </div>
+
+        <!-- TAB 1: LINE OPERATIONS -->
+        <div id="tf-pane-lines" class="tf-tab-pane active" role="tabpanel">
+          <div class="tf-op-card">
+            <h3 class="tf-section-title">Line Manipulation & Organization</h3>
+            <p class="tf-section-desc">Sort, deduplicate, filter, number, and clean individual lines in your text document.</p>
+
+            <!-- Sorting & Deduplication -->
+            <div class="tf-btn-grid">
+              <button class="tf-action-btn" data-action="sort-asc">
+                <span class="tf-action-title">Sort A &rarr; Z</span>
+                <span class="tf-action-desc">Alphabetical ascending order</span>
+              </button>
+              <button class="tf-action-btn" data-action="sort-desc">
+                <span class="tf-action-title">Sort Z &rarr; A</span>
+                <span class="tf-action-desc">Alphabetical descending order</span>
+              </button>
+              <button class="tf-action-btn" data-action="sort-ci">
+                <span class="tf-action-title">Sort Case-Insensitive</span>
+                <span class="tf-action-desc">A-Z ignoring lowercase/uppercase</span>
+              </button>
+              <button class="tf-action-btn" data-action="sort-natural">
+                <span class="tf-action-title">Natural Sort</span>
+                <span class="tf-action-desc">Orders item2 before item10</span>
+              </button>
+              <button class="tf-action-btn" data-action="sort-numeric">
+                <span class="tf-action-title">Sort Numerically</span>
+                <span class="tf-action-desc">Orders by numerical value</span>
+              </button>
+              <button class="tf-action-btn" data-action="reverse-lines">
+                <span class="tf-action-title">Reverse Line Order</span>
+                <span class="tf-action-desc">Flips document top to bottom</span>
+              </button>
+              <button class="tf-action-btn" data-action="dedup">
+                <span class="tf-action-title">Remove Duplicate Lines</span>
+                <span class="tf-action-desc">Preserves first occurrence</span>
+              </button>
+              <button class="tf-action-btn" data-action="dedup-ci">
+                <span class="tf-action-title">Deduplicate (Case-Insensitive)</span>
+                <span class="tf-action-desc">Treats foo and FOO as duplicates</span>
+              </button>
+              <button class="tf-action-btn" data-action="dedup-last">
+                <span class="tf-action-title">Deduplicate (Keep Last)</span>
+                <span class="tf-action-desc">Preserves the final occurrence</span>
+              </button>
+              <button class="tf-action-btn" data-action="remove-empty">
+                <span class="tf-action-title">Remove Empty Lines</span>
+                <span class="tf-action-desc">Strips zero-length rows</span>
+              </button>
+              <button class="tf-action-btn" data-action="remove-whitespace-lines">
+                <span class="tf-action-title">Remove Blank & Space Lines</span>
+                <span class="tf-action-desc">Strips lines with only spaces/tabs</span>
+              </button>
+              <button class="tf-action-btn" data-action="collapse-blanks">
+                <span class="tf-action-title">Collapse Repeated Blanks</span>
+                <span class="tf-action-desc">Reduces consecutive blanks to one</span>
+              </button>
+              <button class="tf-action-btn" data-action="add-numbers">
+                <span class="tf-action-title">Add Line Numbers</span>
+                <span class="tf-action-desc">Prefixes 01., 02., 03...</span>
+              </button>
+              <button class="tf-action-btn" data-action="strip-numbers">
+                <span class="tf-action-title">Strip Line Numbers</span>
+                <span class="tf-action-desc">Removes leading "1. ", "02) ", etc.</span>
+              </button>
+              <button class="tf-action-btn" data-action="remove-consecutive-dups">
+                <span class="tf-action-title">Remove Consecutive Dups</span>
+                <span class="tf-action-desc">Like the Unix `uniq` command</span>
+              </button>
+            </div>
+
+            <!-- Prefix & Suffix Controls -->
+            <div class="tf-sub-section">
+              <div class="tf-sub-header">
+                <span class="tf-sub-title">Prefix & Suffix Modification</span>
+              </div>
+              <div class="tf-form-row">
+                <input type="text" id="tf-prefix-input" class="tf-input" placeholder="Custom prefix (e.g. - or // )" style="width: 220px;">
+                <button class="tf-btn-sm tf-btn-accent" data-action="apply-prefix">Add Prefix</button>
+                <input type="text" id="tf-strip-prefix-input" class="tf-input" placeholder="Prefix to remove" style="width: 180px;">
+                <button class="tf-btn-sm" data-action="apply-strip-prefix">Remove Prefix</button>
+              </div>
+              <div class="tf-form-row">
+                <input type="text" id="tf-suffix-input" class="tf-input" placeholder="Custom suffix (e.g. , or ;)" style="width: 220px;">
+                <button class="tf-btn-sm tf-btn-accent" data-action="apply-suffix">Add Suffix</button>
+                <input type="text" id="tf-strip-suffix-input" class="tf-input" placeholder="Suffix to remove" style="width: 180px;">
+                <button class="tf-btn-sm" data-action="apply-strip-suffix">Remove Suffix</button>
+              </div>
+            </div>
+
+            <!-- Line Filtering -->
+            <div class="tf-sub-section">
+              <div class="tf-sub-header">
+                <span class="tf-sub-title">Line Filtering</span>
+              </div>
+              <div class="tf-form-row">
+                <input type="text" id="tf-filter-text-input" class="tf-input" placeholder="Filter pattern..." style="width: 240px;">
+                <button class="tf-btn-sm tf-btn-accent" data-action="filter-contains">Keep Containing</button>
+                <button class="tf-btn-sm" data-action="filter-not-contains">Exclude Containing</button>
+                <button class="tf-btn-sm" data-action="filter-starts-with">Starts With</button>
+                <button class="tf-btn-sm" data-action="filter-ends-with">Ends With</button>
+              </div>
+            </div>
+
+            <!-- Join & Split -->
+            <div class="tf-sub-section">
+              <div class="tf-sub-header">
+                <span class="tf-sub-title">Join & Split Lines</span>
+              </div>
+              <div class="tf-form-row">
+                <input type="text" id="tf-join-delimiter" class="tf-input" value=", " style="width: 100px;" title="Delimiter to place between joined lines">
+                <button class="tf-btn-sm tf-btn-accent" data-action="join-lines">Join Lines with Delimiter</button>
+                <span style="color: var(--text-muted); margin: 0 8px;">|</span>
+                <input type="text" id="tf-split-delimiter" class="tf-input" value="," style="width: 100px;" title="Delimiter to split into separate lines">
+                <button class="tf-btn-sm" data-action="split-lines">Split Text into Lines</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: CASE CONVERTER -->
+        <div id="tf-pane-case" class="tf-tab-pane" role="tabpanel">
+          <div class="tf-op-card">
+            <h3 class="tf-section-title">Programming & Standard Case Converter</h3>
+            <p class="tf-section-desc">Instantly convert identifiers, text strings, and code variables across all standard naming conventions.</p>
+
+            <div class="tf-btn-grid">
+              <button class="tf-action-btn" data-action="upper">
+                <span class="tf-action-title">UPPERCASE</span>
+                <span class="tf-action-desc">ALL LETTERS CAPITALIZED</span>
+              </button>
+              <button class="tf-action-btn" data-action="lower">
+                <span class="tf-action-title">lowercase</span>
+                <span class="tf-action-desc">all letters in small caps</span>
+              </button>
+              <button class="tf-action-btn" data-action="title">
+                <span class="tf-action-title">Title Case</span>
+                <span class="tf-action-desc">Capitalize First Letter of Words</span>
+              </button>
+              <button class="tf-action-btn" data-action="sentence">
+                <span class="tf-action-title">Sentence case</span>
+                <span class="tf-action-desc">Capitalize start of sentences</span>
+              </button>
+              <button class="tf-action-btn" data-action="camel">
+                <span class="tf-action-title">camelCase</span>
+                <span class="tf-action-desc">myVariableNameFormat</span>
+              </button>
+              <button class="tf-action-btn" data-action="pascal">
+                <span class="tf-action-title">PascalCase</span>
+                <span class="tf-action-desc">MyClassNameFormat</span>
+              </button>
+              <button class="tf-action-btn" data-action="snake">
+                <span class="tf-action-title">snake_case</span>
+                <span class="tf-action-desc">my_database_field_name</span>
+              </button>
+              <button class="tf-action-btn" data-action="screamingSnake">
+                <span class="tf-action-title">SCREAMING_SNAKE_CASE</span>
+                <span class="tf-action-desc">MY_GLOBAL_CONSTANT_KEY</span>
+              </button>
+              <button class="tf-action-btn" data-action="kebab">
+                <span class="tf-action-title">kebab-case</span>
+                <span class="tf-action-desc">my-css-slug-url-format</span>
+              </button>
+              <button class="tf-action-btn" data-action="screamingKebab">
+                <span class="tf-action-title">SCREAMING-KEBAB-CASE</span>
+                <span class="tf-action-desc">MY-HTTP-HEADER-FORMAT</span>
+              </button>
+              <button class="tf-action-btn" data-action="dot">
+                <span class="tf-action-title">dot.case</span>
+                <span class="tf-action-desc">my.config.property.key</span>
+              </button>
+              <button class="tf-action-btn" data-action="path">
+                <span class="tf-action-title">path/case</span>
+                <span class="tf-action-desc">my/file/system/route</span>
+              </button>
+              <button class="tf-action-btn" data-action="alternating">
+                <span class="tf-action-title">aLtErNaTiNg CaSe</span>
+                <span class="tf-action-desc">sPoNgEbOb MeMe CaSe</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: WHITESPACE & FORMATTING -->
+        <div id="tf-pane-whitespace" class="tf-tab-pane" role="tabpanel">
+          <div class="tf-op-card">
+            <h3 class="tf-section-title">Whitespace Normalization & Line Endings</h3>
+            <p class="tf-section-desc">Format spacing, clean indentations, normalize tabs, and reconcile Unix / Windows linebreaks.</p>
+
+            <div class="tf-btn-grid">
+              <button class="tf-action-btn" data-action="trim-entire">
+                <span class="tf-action-title">Trim Entire Text</span>
+                <span class="tf-action-desc">Strips leading/trailing space from body</span>
+              </button>
+              <button class="tf-action-btn" data-action="trim-lines">
+                <span class="tf-action-title">Trim Every Line</span>
+                <span class="tf-action-desc">Strips whitespace around each row</span>
+              </button>
+              <button class="tf-action-btn" data-action="collapse-spaces">
+                <span class="tf-action-title">Collapse Consecutive Spaces</span>
+                <span class="tf-action-desc">Converts multi-spaces into single space</span>
+              </button>
+              <button class="tf-action-btn" data-action="remove-all-ws">
+                <span class="tf-action-title">Remove All Whitespace</span>
+                <span class="tf-action-desc">Strips every space, tab, and newline</span>
+              </button>
+              <button class="tf-action-btn" data-action="tabs-to-spaces-2">
+                <span class="tf-action-title">Tabs &rarr; 2 Spaces</span>
+                <span class="tf-action-desc">Replaces \t with 2 space characters</span>
+              </button>
+              <button class="tf-action-btn" data-action="tabs-to-spaces-4">
+                <span class="tf-action-title">Tabs &rarr; 4 Spaces</span>
+                <span class="tf-action-desc">Replaces \t with 4 space characters</span>
+              </button>
+              <button class="tf-action-btn" data-action="spaces-to-tabs">
+                <span class="tf-action-title">2 Spaces &rarr; Tab</span>
+                <span class="tf-action-desc">Converts pairs of spaces to tab \t</span>
+              </button>
+              <button class="tf-action-btn" data-action="line-endings-lf">
+                <span class="tf-action-title">Convert to LF (\n)</span>
+                <span class="tf-action-desc">Standard Unix / Linux / macOS line endings</span>
+              </button>
+              <button class="tf-action-btn" data-action="line-endings-crlf">
+                <span class="tf-action-title">Convert to CRLF (\r\n)</span>
+                <span class="tf-action-desc">Standard Windows line endings</span>
+              </button>
+              <button class="tf-action-btn" data-action="remove-bom">
+                <span class="tf-action-title">Strip Byte Order Mark (BOM)</span>
+                <span class="tf-action-desc">Removes invisible \uFEFF header character</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 4: ENCODING & DECODING -->
+        <div id="tf-pane-encoding" class="tf-tab-pane" role="tabpanel">
+          <div class="tf-op-card">
+            <h3 class="tf-section-title">Encoders, Decoders & Unicode Normalizers</h3>
+            <p class="tf-section-desc">Encode text for web URLs, Base64 payloads, HTML entities, JSON strings, and Unicode standards.</p>
+
+            <div class="tf-btn-grid">
+              <button class="tf-action-btn" data-action="url-encode">
+                <span class="tf-action-title">URL Encode</span>
+                <span class="tf-action-desc">encodeURIComponent format</span>
+              </button>
+              <button class="tf-action-btn" data-action="url-decode">
+                <span class="tf-action-title">URL Decode</span>
+                <span class="tf-action-desc">Translates %20 to spaces, etc.</span>
+              </button>
+              <button class="tf-action-btn" data-action="base64-encode">
+                <span class="tf-action-title">Base64 Encode</span>
+                <span class="tf-action-desc">100% UTF-8 safe encoding</span>
+              </button>
+              <button class="tf-action-btn" data-action="base64-decode">
+                <span class="tf-action-title">Base64 Decode</span>
+                <span class="tf-action-desc">Decodes Base64 to UTF-8 text</span>
+              </button>
+              <button class="tf-action-btn" data-action="html-escape">
+                <span class="tf-action-title">HTML Entity Escape</span>
+                <span class="tf-action-desc">Escapes &amp;, &lt;, &gt;, &quot;, &#039;</span>
+              </button>
+              <button class="tf-action-btn" data-action="html-unescape">
+                <span class="tf-action-title">HTML Entity Unescape</span>
+                <span class="tf-action-desc">Decodes &amp;amp; &amp;lt; to symbols</span>
+              </button>
+              <button class="tf-action-btn" data-action="json-escape">
+                <span class="tf-action-title">Escape for JSON String</span>
+                <span class="tf-action-desc">Escapes quotes, newlines, tabs</span>
+              </button>
+              <button class="tf-action-btn" data-action="json-unescape">
+                <span class="tf-action-title">Unescape JSON String</span>
+                <span class="tf-action-desc">Decodes \n, \", \\ literals</span>
+              </button>
+              <button class="tf-action-btn" data-action="norm-nfc">
+                <span class="tf-action-title">Unicode NFC (Canonical Comp)</span>
+                <span class="tf-action-desc">Standard web normalization form</span>
+              </button>
+              <button class="tf-action-btn" data-action="norm-nfd">
+                <span class="tf-action-title">Unicode NFD (Canonical Decomp)</span>
+                <span class="tf-action-desc">Separates base characters and accents</span>
+              </button>
+              <button class="tf-action-btn" data-action="norm-nfkc">
+                <span class="tf-action-title">Unicode NFKC (Compatibility Comp)</span>
+                <span class="tf-action-desc">Normalizes typographic ligatures</span>
+              </button>
+              <button class="tf-action-btn" data-action="norm-nfkd">
+                <span class="tf-action-title">Unicode NFKD (Compatibility Decomp)</span>
+                <span class="tf-action-desc">Decomposes compatible characters</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 5: FIND & REPLACE -->
+        <div id="tf-pane-find" class="tf-tab-pane" role="tabpanel">
+          <div class="tf-op-card">
+            <h3 class="tf-section-title">Find & Replace Engine</h3>
+            <p class="tf-section-desc">Search and replace matching substrings using literal queries or ECMAScript regular expressions.</p>
+
+            <div class="tf-find-replace-grid">
+              <div class="tf-field-group">
+                <label for="tf-find-input" class="tf-input-label">Find Query:</label>
+                <input type="text" id="tf-find-input" class="tf-input" placeholder="Text or regex pattern to find..." spellcheck="false">
+              </div>
+              <div class="tf-field-group">
+                <label for="tf-replace-input" class="tf-input-label">Replacement Text:</label>
+                <input type="text" id="tf-replace-input" class="tf-input" placeholder="Text to replace with..." spellcheck="false">
+              </div>
+            </div>
+
+            <div class="tf-replace-options">
+              <label class="tf-checkbox-label">
+                <input type="checkbox" id="tf-find-case" class="tf-checkbox">
+                <span>Case Sensitive</span>
+              </label>
+              <label class="tf-checkbox-label">
+                <input type="checkbox" id="tf-find-regex" class="tf-checkbox">
+                <span>Use Regular Expression</span>
+              </label>
+              <span id="tf-find-match-count" class="tf-badge tf-badge-neutral" style="margin-left: auto;">0 matches</span>
+              <button id="tf-btn-do-replace" class="tf-btn-sm tf-btn-accent">Replace All</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Privacy & Specification Guarantee Cards -->
+        <div class="tf-guarantee-grid">
+          <div class="tf-guarantee-card">
+            <h4 class="tf-guar-title">Zero Remote Telemetry</h4>
+            <p class="tf-guar-desc">All sorting, case transforms, and encoding algorithms run 100% inside your local browser runtime. Text data is never uploaded.</p>
+          </div>
+          <div class="tf-guarantee-card">
+            <h4 class="tf-guar-title">UTF-8 & Unicode Fidelity</h4>
+            <p class="tf-guar-desc">Engineered to properly handle international multilingual characters, emojis, diacritics, and varied line endings across all platforms.</p>
+          </div>
+          <div class="tf-guarantee-card">
+            <h4 class="tf-guar-title">Offline & Dependency-Free</h4>
+            <p class="tf-guar-desc">Built with vanilla JavaScript and zero remote CDNs. TextForge functions reliably offline in any modern web browser.</p>
           </div>
         </div>
       </div>
@@ -121,17 +561,13 @@
       <div class="container">
         <div class="footer-bottom" style="border: none; padding: 0;">
           <div>&copy; 2026 Moiryx Labs &bull; TextForge</div>
-          <div><a href="/" style="color: var(--accent-light);">All Developer Tools</a></div>
+          <div><a href="/tools/" style="color: var(--accent-light);">All Developer Tools</a></div>
         </div>
       </div>
     </footer>
   </div>
 
   <script src="/assets/js/shared.js"></script>
+  <script src="/assets/js/textforge.js"></script>
 </body>
 </html>
-
-
-
-
-
