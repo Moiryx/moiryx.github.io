@@ -1,0 +1,714 @@
+/* ==========================================================================
+   Moiryx Labs - JSON Doctor Styles (json-doctor.css)
+   Deep Technical Dark Theme • Consistent with Moiryx Labs Design Tokens
+   ========================================================================== */
+
+/* Privacy Indicator */
+.privacy-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  background: rgba(34, 197, 94, 0.1);
+  border: 1px solid rgba(34, 197, 94, 0.25);
+  border-radius: var(--radius-full);
+  color: #4ade80;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  line-height: 1;
+}
+
+.privacy-badge svg {
+  flex-shrink: 0;
+  width: 14px;
+  height: 14px;
+  display: block;
+}
+
+/* ==========================================================================
+   Custom Internal Scrollbars (Scoped strictly to JSON Doctor)
+   ========================================================================== */
+.jd-editor-textarea,
+.jd-tree-view-wrapper,
+.jd-stats-grid,
+.jd-schema-textarea,
+.jd-search-results-list {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.16) rgba(14, 16, 22, 0.6);
+}
+
+.jd-editor-textarea::-webkit-scrollbar,
+.jd-tree-view-wrapper::-webkit-scrollbar,
+.jd-stats-grid::-webkit-scrollbar,
+.jd-schema-textarea::-webkit-scrollbar,
+.jd-search-results-list::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+.jd-editor-textarea::-webkit-scrollbar-track,
+.jd-tree-view-wrapper::-webkit-scrollbar-track,
+.jd-stats-grid::-webkit-scrollbar-track,
+.jd-schema-textarea::-webkit-scrollbar-track,
+.jd-search-results-list::-webkit-scrollbar-track {
+  background: rgba(14, 16, 22, 0.7);
+  border-radius: var(--radius-sm);
+}
+
+.jd-editor-textarea::-webkit-scrollbar-thumb,
+.jd-tree-view-wrapper::-webkit-scrollbar-thumb,
+.jd-stats-grid::-webkit-scrollbar-thumb,
+.jd-schema-textarea::-webkit-scrollbar-thumb,
+.jd-search-results-list::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.jd-editor-textarea::-webkit-scrollbar-thumb:hover,
+.jd-tree-view-wrapper::-webkit-scrollbar-thumb:hover,
+.jd-stats-grid::-webkit-scrollbar-thumb:hover,
+.jd-schema-textarea::-webkit-scrollbar-thumb:hover,
+.jd-search-results-list::-webkit-scrollbar-thumb:hover {
+  background: rgba(139, 128, 249, 0.4);
+  border-color: rgba(139, 128, 249, 0.5);
+}
+
+.jd-editor-textarea::-webkit-scrollbar-corner,
+.jd-tree-view-wrapper::-webkit-scrollbar-corner,
+.jd-stats-grid::-webkit-scrollbar-corner,
+.jd-schema-textarea::-webkit-scrollbar-corner,
+.jd-search-results-list::-webkit-scrollbar-corner {
+  background: rgba(14, 16, 22, 0.85);
+}
+
+/* ==========================================================================
+   Main App Container
+   ========================================================================== */
+.jd-app-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+}
+
+/* Notice Banner */
+.jd-notice-banner {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: rgba(139, 128, 249, 0.08);
+  border: 1px solid rgba(139, 128, 249, 0.22);
+  border-radius: var(--radius-lg);
+  padding: 14px 18px;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.jd-notice-banner svg {
+  flex-shrink: 0;
+  color: var(--accent-light);
+}
+
+.jd-notice-banner strong {
+  color: var(--text-primary);
+}
+
+/* Validation Status Banner */
+.jd-status-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 18px;
+  border-radius: var(--radius-lg);
+  font-size: 0.88rem;
+  font-weight: 500;
+  border: 1px solid transparent;
+  transition: all 0.2s ease;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.jd-status-bar.valid {
+  background: rgba(34, 197, 94, 0.1);
+  border-color: rgba(34, 197, 94, 0.28);
+  color: #4ade80;
+}
+
+.jd-status-bar.invalid {
+  background: rgba(239, 68, 68, 0.1);
+  border-color: rgba(239, 68, 68, 0.28);
+  color: #f87171;
+}
+
+.jd-status-bar.repaired {
+  background: rgba(245, 158, 11, 0.1);
+  border-color: rgba(245, 158, 11, 0.28);
+  color: #fbbf24;
+}
+
+.jd-status-bar.idle {
+  background: var(--bg-surface);
+  border-color: var(--border-default);
+  color: var(--text-muted);
+}
+
+.jd-status-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.jd-status-left svg {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+}
+
+.jd-status-meta {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+/* Main Split Workspace Grid */
+.jd-split-workspace {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  align-items: stretch;
+}
+
+@media (max-width: 1024px) {
+  .jd-split-workspace {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Card Shell */
+.jd-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+  display: flex;
+  flex-direction: column;
+}
+
+.jd-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 18px;
+  background: var(--bg-secondary);
+  border-bottom: 1px solid var(--border-subtle);
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.jd-card-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+}
+
+.jd-card-title svg {
+  color: var(--accent-light);
+  width: 16px;
+  height: 16px;
+}
+
+.jd-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Tool Buttons */
+.btn-tool {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  color: var(--text-secondary);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  font-family: inherit;
+  user-select: none;
+}
+
+.btn-tool:hover {
+  background: var(--bg-surface-hover);
+  color: var(--text-primary);
+  border-color: var(--border-focus);
+}
+
+.btn-tool.primary {
+  background: var(--accent-dark);
+  border-color: var(--accent-primary);
+  color: #ffffff;
+}
+
+.btn-tool.primary:hover {
+  background: var(--accent-primary);
+  box-shadow: 0 0 12px var(--accent-glow);
+}
+
+.btn-tool.accent-repair {
+  background: rgba(245, 158, 11, 0.15);
+  border-color: rgba(245, 158, 11, 0.4);
+  color: #fde68a;
+}
+
+.btn-tool.accent-repair:hover {
+  background: rgba(245, 158, 11, 0.25);
+  border-color: rgba(245, 158, 11, 0.6);
+  color: #ffffff;
+}
+
+.btn-tool svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+/* Select Dropdown */
+.jd-select {
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  color: var(--text-secondary);
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 5px 10px;
+  outline: none;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.jd-select:hover,
+.jd-select:focus {
+  border-color: var(--border-focus);
+  color: var(--text-primary);
+}
+
+/* Editor Textareas */
+.jd-editor-body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 480px;
+}
+
+.jd-editor-textarea {
+  width: 100%;
+  flex: 1;
+  min-height: 480px;
+  padding: 16px;
+  background: var(--bg-primary);
+  color: #e2e8f0;
+  border: none;
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  line-height: 1.6;
+  resize: vertical;
+  outline: none;
+  tab-size: 2;
+  white-space: pre;
+  overflow-wrap: normal;
+  overflow-x: auto;
+}
+
+.jd-editor-textarea:focus {
+  background: #07080c;
+}
+
+.jd-editor-textarea::placeholder {
+  color: var(--text-muted);
+}
+
+.jd-editor-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+  background: var(--bg-secondary);
+  border-top: 1px solid var(--border-subtle);
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Error Details Box */
+.jd-error-details-box {
+  display: none;
+  padding: 12px 16px;
+  background: rgba(239, 68, 68, 0.08);
+  border-top: 1px solid rgba(239, 68, 68, 0.25);
+  color: #fca5a5;
+  font-size: 0.82rem;
+  font-family: var(--font-mono);
+  line-height: 1.5;
+}
+
+.jd-error-details-box.visible {
+  display: block;
+}
+
+.jd-error-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  color: #f87171;
+  margin-bottom: 4px;
+}
+
+/* Repair Feedback Banner */
+.jd-repair-info-box {
+  display: none;
+  padding: 12px 16px;
+  background: rgba(245, 158, 11, 0.08);
+  border-top: 1px solid rgba(245, 158, 11, 0.25);
+  color: #fde68a;
+  font-size: 0.82rem;
+  font-family: var(--font-mono);
+  line-height: 1.5;
+}
+
+.jd-repair-info-box.visible {
+  display: block;
+}
+
+/* View Mode Tabs (Text vs Tree vs Schema vs Stats) */
+.jd-view-tabs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--bg-primary);
+  padding: 3px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+}
+
+.jd-view-tab-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  font-family: inherit;
+}
+
+.jd-view-tab-btn:hover {
+  color: var(--text-primary);
+}
+
+.jd-view-tab-btn.active {
+  background: var(--bg-surface-elevated);
+  color: var(--accent-light);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* Interactive JSON Tree View */
+.jd-tree-view-wrapper {
+  flex: 1;
+  min-height: 480px;
+  max-height: 720px;
+  overflow: auto;
+  padding: 16px;
+  background: var(--bg-primary);
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  line-height: 1.6;
+  color: #cbd5e1;
+}
+
+.jd-tree-node {
+  margin-left: 18px;
+  position: relative;
+}
+
+.jd-tree-root {
+  margin-left: 0;
+}
+
+.jd-tree-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 1px 0;
+}
+
+.jd-tree-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  border-radius: 3px;
+  padding: 0;
+  flex-shrink: 0;
+  margin-top: 3px;
+  transition: all 0.15s ease;
+}
+
+.jd-tree-toggle:hover {
+  color: var(--accent-light);
+  background: rgba(139, 128, 249, 0.15);
+  border-color: var(--border-accent);
+}
+
+.jd-tree-toggle.collapsed svg {
+  transform: rotate(-90deg);
+}
+
+.jd-tree-toggle svg {
+  width: 12px;
+  height: 12px;
+  transition: transform 0.15s ease;
+}
+
+.jd-tree-key {
+  color: #93c5fd;
+  font-weight: 600;
+  word-break: break-all;
+}
+
+.jd-tree-colon {
+  color: var(--text-muted);
+}
+
+.jd-tree-type-badge {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  background: rgba(255, 255, 255, 0.04);
+  padding: 1px 5px;
+  border-radius: 3px;
+  font-family: var(--font-mono);
+  margin-left: 4px;
+}
+
+/* Syntax Value Colors */
+.jd-val-string {
+  color: #86efac;
+  word-break: break-all;
+}
+
+.jd-val-number {
+  color: #fde047;
+}
+
+.jd-val-boolean {
+  color: #f472b6;
+  font-weight: 600;
+}
+
+.jd-val-null {
+  color: #94a3b8;
+  font-style: italic;
+}
+
+.jd-tree-bracket {
+  color: var(--text-muted);
+}
+
+/* Tree Search Filter Bar */
+.jd-tree-search-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background: var(--bg-secondary);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.jd-tree-search-input {
+  flex: 1;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-sm);
+  padding: 5px 10px;
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  outline: none;
+}
+
+.jd-tree-search-input:focus {
+  border-color: var(--accent-primary);
+}
+
+.jd-tree-highlight {
+  background: rgba(245, 158, 11, 0.25);
+  border-bottom: 2px solid #f59e0b;
+  border-radius: 2px;
+}
+
+/* Statistics Pane Layout */
+.jd-stats-container {
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  gap: 20px;
+}
+
+.jd-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+}
+
+.jd-stat-card {
+  display: flex;
+  flex-direction: column;
+  padding: 14px 18px;
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+}
+
+.jd-stat-card .caption {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.jd-stat-card .value {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+}
+
+.jd-stat-card.accent {
+  border-color: var(--border-accent);
+  background: rgba(139, 128, 249, 0.06);
+}
+
+.jd-stat-card.accent .value {
+  color: var(--accent-light);
+}
+
+/* Schema Validation Pane */
+.jd-schema-container {
+  display: flex;
+  flex-direction: column;
+  padding: 18px;
+  gap: 16px;
+  min-height: 480px;
+}
+
+.jd-schema-textarea {
+  width: 100%;
+  height: 240px;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  color: #e2e8f0;
+  padding: 14px;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.jd-schema-textarea:focus {
+  border-color: var(--accent-primary);
+  outline: none;
+}
+
+.jd-schema-results {
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  font-size: 0.85rem;
+  font-family: var(--font-mono);
+  line-height: 1.5;
+  display: none;
+}
+
+.jd-schema-results.valid {
+  display: block;
+  background: rgba(34, 197, 94, 0.1);
+  border: 1px solid rgba(34, 197, 94, 0.28);
+  color: #4ade80;
+}
+
+.jd-schema-results.invalid {
+  display: block;
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.28);
+  color: #f87171;
+}
+
+/* Toast Feedback */
+.jd-toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--border-default);
+  color: var(--text-primary);
+  padding: 10px 18px;
+  border-radius: var(--radius-md);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  font-size: 0.88rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  z-index: 1000;
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  transition: all 0.2s ease;
+}
+
+.jd-toast.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.jd-toast.success {
+  border-color: var(--status-ready-border);
+}
+
+.jd-toast.success svg {
+  color: var(--status-ready-text);
+}
+
+.jd-toast.error {
+  border-color: rgba(239, 68, 68, 0.4);
+}
+
+.jd-toast.error svg {
+  color: #ef4444;
+}

@@ -6,14 +6,14 @@
   <meta name="theme-color" content="#090a0f">
   
   <title>JSON Doctor — Parse, Validate & Repair JSON Payloads | Moiryx Labs</title>
-  <meta name="description" content="Parse, repair malformed syntax, format, validate schema, and query JSON payloads instantly with zero cloud roundtrips.">
+  <meta name="description" content="Parse, repair malformed syntax, format, validate schema, inspect interactive trees, and query JSON payloads instantly with zero cloud roundtrips.">
   <link rel="canonical" href="https://moiryx.github.io/tools/json-doctor/">
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://moiryx.github.io/tools/json-doctor/">
   <meta property="og:title" content="JSON Doctor — Parse, Validate & Repair JSON Payloads | Moiryx Labs">
-  <meta property="og:description" content="Parse, repair malformed syntax, format, validate schema, and query JSON payloads instantly with zero cloud roundtrips.">
+  <meta property="og:description" content="Parse, repair malformed syntax, format, validate schema, inspect interactive trees, and query JSON payloads instantly with zero cloud roundtrips.">
 
   <!-- Favicon / Branding -->
   <link rel="icon" type="image/x-icon" href="/assets/images/favicon.ico">
@@ -26,6 +26,7 @@
   <link rel="stylesheet" href="/assets/css/layout.css">
   <link rel="stylesheet" href="/assets/css/components.css">
   <link rel="stylesheet" href="/assets/css/responsive.css">
+  <link rel="stylesheet" href="/assets/css/json-doctor.css">
 </head>
 <body>
   <div class="page-container">
@@ -50,67 +51,270 @@
 
     <!-- Main Content -->
     <main class="main-content">
-      <div class="container" style="padding-top: 56px; padding-bottom: 72px;">
-        <!-- Breadcrumb -->
-        <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 20px; font-family: var(--font-mono);">
-          <a href="/" style="color: var(--text-secondary);">Home</a> / 
-          <a href="/tools/" style="color: var(--text-secondary);">Tools</a> / 
-          <span style="color: var(--accent-light);">JSON Doctor</span>
+      <div class="container" style="padding-top: 48px; padding-bottom: 72px;">
+        <!-- Breadcrumb & Privacy Badge -->
+        <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 20px;">
+          <div style="font-size: 0.85rem; color: var(--text-muted); font-family: var(--font-mono);">
+            <a href="/" style="color: var(--text-secondary);">Home</a> / 
+            <a href="/tools/" style="color: var(--text-secondary);">Tools</a> / 
+            <span style="color: var(--accent-light);">JSON Doctor</span>
+          </div>
+          <div class="privacy-badge">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+            Client-Side Processing &bull; JSON Payloads Never Transmitted
+          </div>
         </div>
 
         <!-- Tool Header -->
-        <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: 32px; padding-bottom: 24px; border-bottom: 1px solid var(--border-subtle);">
+        <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: 24px; padding-bottom: 20px; border-bottom: 1px solid var(--border-subtle);">
           <div>
-            <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
-              <h1 style="font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 800; letter-spacing: -0.03em;">JSON Doctor</h1>
-              <span class="tool-badge soon">Coming soon</span>
+            <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 10px;">
+              <h1 style="font-size: clamp(1.8rem, 4vw, 2.4rem); font-weight: 800; letter-spacing: -0.03em;">JSON Doctor</h1>
+              <span class="tool-badge ready">Available</span>
             </div>
-            <p style="color: var(--text-secondary); max-width: 720px; font-size: 1.05rem; line-height: 1.6;">
-              Parse, repair malformed syntax, format, validate schema, and query JSON payloads instantly with zero cloud roundtrips.
+            <p style="color: var(--text-secondary); max-width: 720px; font-size: 1.02rem; line-height: 1.6;">
+              Inspect, format, minify, and validate JSON documents. Features an intelligent heuristic syntax repair engine, interactive object tree explorer, schema verification, and structural statistics.
             </p>
           </div>
 
           <div style="display: flex; gap: 10px;">
-            <span class="tool-category">Data & Formats</span>
+            <span class="tool-category">Data &amp; Formats</span>
           </div>
         </div>
 
-        <!-- Tool Canvas / Interface Placeholder -->
-        <div style="background: var(--bg-surface); border: 1px solid var(--border-default); border-radius: var(--radius-xl); padding: 48px 24px; text-align: center; min-height: 380px; display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: 0 8px 32px rgba(0,0,0,0.25);">
-          <div style="width: 56px; height: 56px; border-radius: var(--radius-md); background: rgba(139, 128, 249, 0.1); border: 1px solid rgba(139, 128, 249, 0.25); display: flex; align-items: center; justify-content: center; color: var(--accent-light); margin-bottom: 20px;">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="10"></circle>
-              <line x1="12" y1="8" x2="12" y2="12"></line>
-              <line x1="12" y1="16" x2="12.01" y2="16"></line>
-            </svg>
+        <!-- JSON Doctor App Container -->
+        <div class="jd-app-container">
+          <!-- Privacy Notice Banner -->
+          <div class="jd-notice-banner">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+            <div>
+              <strong>Client-Side Processing:</strong> All JSON parsing, validation, repair, and transformations execute exclusively in your browser sandbox. Nothing is transmitted to external servers.
+            </div>
           </div>
-          <h2 style="font-size: 1.4rem; font-weight: 700; margin-bottom: 10px; color: var(--text-primary);">JSON Doctor is Under Development</h2>
-          <p style="color: var(--text-secondary); max-width: 540px; margin-bottom: 28px; line-height: 1.6; font-size: 0.95rem;">
-            This tool skeleton is established and ready for implementation. In keeping with Moiryx Labs principles, it will run entirely inside your browser with zero remote telemetry.
-          </p>
-          <div style="display: flex; gap: 12px; flex-wrap: wrap; justify-content: center;">
-            <a href="/tools/" class="btn btn-secondary">
-              &larr; Back to Tool Directory
-            </a>
-            <a href="https://github.com/Moiryx/moiryx.github.io" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-              View on GitHub
-            </a>
+
+          <!-- Dynamic Status Bar -->
+          <div class="jd-status-bar idle" id="jd-status-bar">
+            <div class="jd-status-left">
+              <svg id="jd-status-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+              <span id="jd-status-text">Paste or type JSON to validate and inspect</span>
+            </div>
+            <div class="jd-status-meta" id="jd-status-meta">Ready</div>
+          </div>
+
+          <!-- Heuristic Repair Notification Box -->
+          <div class="jd-repair-info-box" id="jd-repair-info">
+            <div id="jd-repair-msg">Heuristic syntax repair applied.</div>
+          </div>
+
+          <!-- Parsing Error Details Box -->
+          <div class="jd-error-details-box" id="jd-error-details">
+            <div class="jd-error-title">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+              Syntax Parsing Error Detected
+            </div>
+            <div id="jd-error-msg">Error description</div>
+          </div>
+
+          <!-- Split Workspace Layout -->
+          <div class="jd-split-workspace">
+            <!-- Left Card: Input Editor -->
+            <div class="jd-card">
+              <div class="jd-card-header">
+                <div class="jd-card-title">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                  JSON Input
+                </div>
+                <div class="jd-card-actions">
+                  <label class="btn-tool" title="Upload JSON file" style="cursor: pointer;">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                    Upload
+                    <input type="file" id="jd-file-upload" accept=".json,application/json,text/plain" style="display: none;">
+                  </label>
+                  <button class="btn-tool" id="btn-load-sample" title="Load sample valid JSON">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                    Sample
+                  </button>
+                  <button class="btn-tool" id="btn-load-malformed" title="Load malformed JSON to test repair assistant">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>
+                    Test Broken
+                  </button>
+                  <button class="btn-tool" id="btn-clear-workspace" title="Clear input editor">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                    Clear
+                  </button>
+                </div>
+              </div>
+
+              <div class="jd-editor-body">
+                <textarea id="jd-input-editor" class="jd-editor-textarea" placeholder="Paste or type raw JSON data here..." spellcheck="false"></textarea>
+              </div>
+
+              <div class="jd-editor-footer">
+                <div style="display: flex; gap: 14px;">
+                  <span id="jd-input-char-count">0 chars</span>
+                  <span>&bull;</span>
+                  <span id="jd-input-byte-count">0 B</span>
+                </div>
+                <div>
+                  <button class="btn-tool accent-repair" id="btn-repair-json" title="Attempt heuristic repair of trailing commas, unquoted keys, single quotes, or comments">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>
+                    Repair Syntax
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Card: Output / Inspector / Tree View -->
+            <div class="jd-card">
+              <div class="jd-card-header">
+                <!-- Mode View Switcher Tabs -->
+                <div class="jd-view-tabs">
+                  <button class="jd-view-tab-btn active" data-view="editor">Formatted</button>
+                  <button class="jd-view-tab-btn" data-view="tree">Tree View</button>
+                  <button class="jd-view-tab-btn" data-view="schema">Schema</button>
+                  <button class="jd-view-tab-btn" data-view="stats">Stats</button>
+                </div>
+
+                <div class="jd-card-actions">
+                  <!-- Indentation selector -->
+                  <select id="jd-indent-select" class="jd-select" title="Indentation spacing">
+                    <option value="2">2 Spaces</option>
+                    <option value="4">4 Spaces</option>
+                    <option value="tab">Tabs</option>
+                  </select>
+
+                  <button class="btn-tool primary" id="btn-format-json" title="Format &amp; pretty-print JSON">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="21" y1="10" x2="3" y2="10"></line><line x1="21" y1="6" x2="3" y2="6"></line><line x1="21" y1="14" x2="3" y2="14"></line><line x1="21" y1="18" x2="3" y2="18"></line></svg>
+                    Format
+                  </button>
+                  <button class="btn-tool" id="btn-minify-json" title="Minify JSON payload">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 14 10 14 10 20"></polyline><polyline points="20 10 14 10 14 4"></polyline></svg>
+                    Minify
+                  </button>
+                  <button class="btn-tool" id="btn-copy-output" title="Copy output to clipboard">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                    Copy
+                  </button>
+                  <button class="btn-tool" id="btn-download-json" title="Download .json file">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                    Download
+                  </button>
+                </div>
+              </div>
+
+              <!-- VIEW 1: Formatted Editor Pane -->
+              <div id="jd-editor-pane" class="jd-editor-body">
+                <textarea id="jd-output-editor" class="jd-editor-textarea" readonly placeholder="Formatted or repaired JSON output will appear here..." spellcheck="false"></textarea>
+                
+                <div class="jd-editor-footer">
+                  <div style="display: flex; gap: 14px;">
+                    <span id="jd-output-char-count">0 chars</span>
+                    <span>&bull;</span>
+                    <span id="jd-output-byte-count">0 B</span>
+                  </div>
+                  <div style="display: flex; gap: 8px;">
+                    <button class="btn-tool" id="btn-apply-repaired" title="Apply repaired or formatted output back into input editor">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                      Apply to Input
+                    </button>
+                    <button class="btn-tool" id="btn-convert-csv" title="Export array of objects to CSV dataset">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+                      To CSV
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- VIEW 2: Interactive Tree View Pane -->
+              <div id="jd-tree-pane" class="jd-editor-body" style="display: none;">
+                <div class="jd-tree-search-bar">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--text-muted);"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                  <input type="text" id="jd-tree-search-input" class="jd-tree-search-input" placeholder="Search keys or values in tree...">
+                  <button class="btn-tool" id="btn-tree-expand-all" title="Expand all nodes">Expand All</button>
+                  <button class="btn-tool" id="btn-tree-collapse-all" title="Collapse all nodes">Collapse All</button>
+                </div>
+                <div id="jd-tree-view-wrapper" class="jd-tree-view-wrapper">
+                  <!-- Interactive Tree Rendered Here -->
+                </div>
+              </div>
+
+              <!-- VIEW 3: Schema Validator Pane -->
+              <div id="jd-schema-pane" class="jd-editor-body" style="display: none;">
+                <div class="jd-schema-container">
+                  <div style="display: flex; align-items: center; justify-content: space-between;">
+                    <span style="font-size: 0.84rem; font-weight: 700; color: var(--text-secondary);">JSON Schema Definition (Draft-07)</span>
+                    <button class="btn-tool primary" id="btn-validate-schema">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                      Validate Against Schema
+                    </button>
+                  </div>
+                  <textarea id="jd-schema-input" class="jd-schema-textarea" placeholder="Paste JSON Schema here..." spellcheck="false"></textarea>
+                  <div id="jd-schema-results" class="jd-schema-results">
+                    <!-- Schema validation results -->
+                  </div>
+                </div>
+              </div>
+
+              <!-- VIEW 4: Statistics Pane -->
+              <div id="jd-stats-pane" class="jd-editor-body" style="display: none;">
+                <div class="jd-stats-container">
+                  <div class="jd-stats-grid">
+                    <div class="jd-stat-card accent">
+                      <span class="caption">Total Nodes</span>
+                      <span class="value" id="stat-total-nodes">0</span>
+                    </div>
+                    <div class="jd-stat-card">
+                      <span class="caption">Objects</span>
+                      <span class="value" id="stat-objects">0</span>
+                    </div>
+                    <div class="jd-stat-card">
+                      <span class="caption">Arrays</span>
+                      <span class="value" id="stat-arrays">0</span>
+                    </div>
+                    <div class="jd-stat-card">
+                      <span class="caption">Keys Count</span>
+                      <span class="value" id="stat-total-keys">0</span>
+                    </div>
+                    <div class="jd-stat-card">
+                      <span class="caption">Max Nesting Depth</span>
+                      <span class="value" id="stat-max-depth">0</span>
+                    </div>
+                    <div class="jd-stat-card">
+                      <span class="caption">Strings</span>
+                      <span class="value" id="stat-strings">0</span>
+                    </div>
+                    <div class="jd-stat-card">
+                      <span class="caption">Numbers</span>
+                      <span class="value" id="stat-numbers">0</span>
+                    </div>
+                    <div class="jd-stat-card">
+                      <span class="caption">Booleans</span>
+                      <span class="value" id="stat-booleans">0</span>
+                    </div>
+                    <div class="jd-stat-card">
+                      <span class="caption">Null Values</span>
+                      <span class="value" id="stat-nulls">0</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
 
-        <!-- Privacy & Specification Guarantee -->
+        <!-- Privacy & Specification Guarantee Cards -->
         <div style="margin-top: 48px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px;">
           <div style="padding: 20px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);">
             <h4 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">Zero Data Collection</h4>
-            <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">All data processed by JSON Doctor stays exclusively on your machine.</p>
+            <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">JSON Doctor processes all payloads completely client-side. Zero telemetry or server transmission.</p>
           </div>
           <div style="padding: 20px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);">
-            <h4 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">Direct Canonical URL</h4>
-            <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">Accessible at <code>/tools/json-doctor/</code> without any multi-step redirects.</p>
+            <h4 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">Safe Heuristic Repair</h4>
+            <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">Fix trailing commas, single-quoted strings, and unquoted keys explicitly without mutating your original input.</p>
           </div>
           <div style="padding: 20px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);">
             <h4 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">Offline Capability</h4>
-            <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">Engineered to work standalone without persistent backend dependencies.</p>
+            <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">Engineered to work standalone with zero runtime CDN requirements or external API dependencies.</p>
           </div>
         </div>
       </div>
@@ -127,11 +331,14 @@
     </footer>
   </div>
 
+  <!-- Toast Notification -->
+  <div class="jd-toast" id="jd-toast">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+    <span id="jd-toast-msg">Action completed</span>
+  </div>
+
+  <!-- Scripts -->
   <script src="/assets/js/shared.js"></script>
+  <script src="/assets/js/json-doctor.js"></script>
 </body>
 </html>
-
-
-
-
-
