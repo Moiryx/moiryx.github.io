@@ -1,0 +1,761 @@
+/* ==========================================================================
+   Moiryx Labs - TokenLens Styles (tokenlens.css)
+   Deep Technical Dark Theme • Consistent with Moiryx Labs Design Tokens
+   ========================================================================== */
+
+/* Privacy Indicator */
+.privacy-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  background: rgba(34, 197, 94, 0.1);
+  border: 1px solid rgba(34, 197, 94, 0.25);
+  border-radius: var(--radius-full);
+  color: #4ade80;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  line-height: 1;
+}
+
+.privacy-badge svg {
+  flex-shrink: 0;
+  width: 14px;
+  height: 14px;
+  display: block;
+}
+
+/* ==========================================================================
+   Custom Internal Scrollbars (Scoped strictly to TokenLens)
+   ========================================================================== */
+.tl-editor-textarea,
+.tl-tokens-preview-box,
+.tl-compare-textarea {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.16) rgba(14, 16, 22, 0.6);
+}
+
+.tl-editor-textarea::-webkit-scrollbar,
+.tl-tokens-preview-box::-webkit-scrollbar,
+.tl-compare-textarea::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+.tl-editor-textarea::-webkit-scrollbar-track,
+.tl-tokens-preview-box::-webkit-scrollbar-track,
+.tl-compare-textarea::-webkit-scrollbar-track {
+  background: rgba(14, 16, 22, 0.7);
+  border-radius: var(--radius-sm);
+}
+
+.tl-editor-textarea::-webkit-scrollbar-thumb,
+.tl-tokens-preview-box::-webkit-scrollbar-thumb,
+.tl-compare-textarea::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.tl-editor-textarea::-webkit-scrollbar-thumb:hover,
+.tl-tokens-preview-box::-webkit-scrollbar-thumb:hover,
+.tl-compare-textarea::-webkit-scrollbar-thumb:hover {
+  background: rgba(139, 128, 249, 0.4);
+  border-color: rgba(139, 128, 249, 0.5);
+}
+
+.tl-editor-textarea::-webkit-scrollbar-corner,
+.tl-tokens-preview-box::-webkit-scrollbar-corner,
+.tl-compare-textarea::-webkit-scrollbar-corner {
+  background: rgba(14, 16, 22, 0.85);
+}
+
+/* ==========================================================================
+   Main App Container
+   ========================================================================== */
+.tl-app-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+}
+
+/* Notice Banner */
+.tl-notice-banner {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: rgba(139, 128, 249, 0.08);
+  border: 1px solid rgba(139, 128, 249, 0.22);
+  border-radius: var(--radius-lg);
+  padding: 14px 18px;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.tl-notice-banner svg {
+  flex-shrink: 0;
+  color: var(--accent-light);
+}
+
+.tl-notice-banner strong {
+  color: var(--text-primary);
+}
+
+/* Mode Tabs Navigation */
+.tl-tabs-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1px solid var(--border-default);
+  padding-bottom: 2px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.tl-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  font-family: inherit;
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+}
+
+.tl-tab-btn:hover {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.tl-tab-btn.active {
+  color: var(--accent-light);
+  border-bottom-color: var(--accent-primary);
+  background: rgba(139, 128, 249, 0.08);
+}
+
+.tl-tab-btn svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+/* Tab Panes */
+.tl-tab-pane {
+  display: none;
+  width: 100%;
+}
+
+.tl-tab-pane.active {
+  display: block;
+}
+
+/* Card Shell */
+.tl-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+  display: flex;
+  flex-direction: column;
+}
+
+.tl-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 18px;
+  background: var(--bg-secondary);
+  border-bottom: 1px solid var(--border-subtle);
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.tl-card-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+}
+
+.tl-card-title svg {
+  color: var(--accent-light);
+  width: 16px;
+  height: 16px;
+}
+
+.tl-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Tool Buttons */
+.btn-tool {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  color: var(--text-secondary);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  font-family: inherit;
+  user-select: none;
+}
+
+.btn-tool:hover {
+  background: var(--bg-surface-hover);
+  color: var(--text-primary);
+  border-color: var(--border-focus);
+}
+
+.btn-tool.primary {
+  background: var(--accent-dark);
+  border-color: var(--accent-primary);
+  color: #ffffff;
+}
+
+.btn-tool.primary:hover {
+  background: var(--accent-primary);
+  box-shadow: 0 0 12px var(--accent-glow);
+}
+
+.btn-tool svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+/* Select Dropdown */
+.tl-select {
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  color: var(--text-secondary);
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 5px 10px;
+  outline: none;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.tl-select:hover,
+.tl-select:focus {
+  border-color: var(--border-focus);
+  color: var(--text-primary);
+}
+
+/* ==========================================================================
+   Primary Metrics Banner (Key Token Numbers)
+   ========================================================================== */
+.tl-metrics-banner {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.tl-metric-card {
+  display: flex;
+  flex-direction: column;
+  padding: 14px 18px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+}
+
+.tl-metric-card.hero {
+  background: rgba(139, 128, 249, 0.08);
+  border-color: var(--border-accent);
+}
+
+.tl-metric-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+
+.tl-metric-title {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 700;
+}
+
+.tl-badge-accuracy {
+  font-size: 0.68rem;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-weight: 600;
+}
+
+.tl-badge-accuracy.estimate {
+  background: rgba(245, 158, 11, 0.12);
+  color: #fbbf24;
+  border: 1px solid rgba(245, 158, 11, 0.25);
+}
+
+.tl-badge-accuracy.exact {
+  background: rgba(34, 197, 94, 0.12);
+  color: #4ade80;
+  border: 1px solid rgba(34, 197, 94, 0.25);
+}
+
+.tl-metric-val {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  line-height: 1.2;
+}
+
+.tl-metric-card.hero .tl-metric-val {
+  color: var(--accent-light);
+}
+
+.tl-metric-sub {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+/* ==========================================================================
+   Main Split Workspace Grid (Editor & Breakdown)
+   ========================================================================== */
+.tl-workspace-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+@media (max-width: 1024px) {
+  .tl-workspace-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.tl-editor-body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 420px;
+}
+
+.tl-editor-textarea {
+  width: 100%;
+  flex: 1;
+  min-height: 420px;
+  padding: 16px;
+  background: var(--bg-primary);
+  color: #e2e8f0;
+  border: none;
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  line-height: 1.6;
+  resize: vertical;
+  outline: none;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}
+
+.tl-editor-textarea:focus {
+  background: #07080c;
+}
+
+.tl-editor-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+  background: var(--bg-secondary);
+  border-top: 1px solid var(--border-subtle);
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Token Chunk Highlighting Preview Box */
+.tl-tokens-preview-box {
+  width: 100%;
+  flex: 1;
+  min-height: 420px;
+  max-height: 600px;
+  padding: 16px;
+  background: var(--bg-primary);
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  line-height: 1.8;
+  overflow: auto;
+  word-break: break-all;
+}
+
+/* Alternating token highlight colors */
+.tl-token {
+  display: inline-block;
+  padding: 0 2px;
+  margin: 1px 0;
+  border-radius: 2px;
+  transition: all 0.15s ease;
+}
+
+.tl-token:hover {
+  outline: 1px solid #ffffff;
+  filter: brightness(1.25);
+}
+
+.tl-tok-0 { background: rgba(139, 128, 249, 0.22); color: #e0e7ff; }
+.tl-tok-1 { background: rgba(59, 130, 246, 0.22); color: #bfdbfe; }
+.tl-tok-2 { background: rgba(16, 185, 129, 0.22); color: #a7f3d0; }
+.tl-tok-3 { background: rgba(245, 158, 11, 0.22); color: #fde68a; }
+.tl-tok-4 { background: rgba(236, 72, 153, 0.22); color: #fbcfe8; }
+.tl-tok-5 { background: rgba(168, 85, 247, 0.22); color: #e9d5ff; }
+
+/* ==========================================================================
+   Context Window Progress Bar & Gauge
+   ========================================================================== */
+.tl-context-section {
+  display: flex;
+  flex-direction: column;
+  padding: 18px;
+  gap: 14px;
+}
+
+.tl-context-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.tl-progress-bar-wrap {
+  width: 100%;
+  height: 12px;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  position: relative;
+}
+
+.tl-progress-bar-fill {
+  height: 100%;
+  background: var(--accent-primary);
+  border-radius: var(--radius-full);
+  transition: width 0.3s ease, background 0.3s ease;
+}
+
+.tl-progress-bar-fill.warning {
+  background: #f59e0b;
+}
+
+.tl-progress-bar-fill.danger {
+  background: #ef4444;
+}
+
+.tl-context-legend {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  font-family: var(--font-mono);
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   Detailed Stats List
+   ========================================================================== */
+.tl-stats-kv-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+  padding: 16px 18px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.tl-stat-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  background: var(--bg-surface-elevated);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+}
+
+.tl-stat-row .key {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.tl-stat-row .val {
+  font-size: 0.88rem;
+  font-weight: 700;
+  font-family: var(--font-mono);
+  color: var(--text-primary);
+}
+
+/* ==========================================================================
+   Cost Estimator Tab Layout
+   ========================================================================== */
+.tl-cost-container {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 20px;
+  padding: 20px;
+}
+
+@media (max-width: 900px) {
+  .tl-cost-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+.tl-cost-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.tl-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.tl-form-group label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.tl-input {
+  width: 100%;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  padding: 8px 12px;
+  outline: none;
+}
+
+.tl-input:focus {
+  border-color: var(--accent-primary);
+}
+
+.tl-cost-results-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  align-content: start;
+}
+
+.tl-cost-card {
+  display: flex;
+  flex-direction: column;
+  padding: 18px;
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+}
+
+.tl-cost-card.highlight {
+  border-color: var(--status-ready-border);
+  background: rgba(34, 197, 94, 0.06);
+}
+
+.tl-cost-card .title {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.tl-cost-card .price {
+  font-size: 1.6rem;
+  font-weight: 800;
+  font-family: var(--font-mono);
+  color: var(--text-primary);
+}
+
+.tl-cost-card.highlight .price {
+  color: #4ade80;
+}
+
+/* ==========================================================================
+   Budget Planner Tab
+   ========================================================================== */
+.tl-budget-container {
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  gap: 20px;
+  padding: 20px;
+}
+
+@media (max-width: 900px) {
+  .tl-budget-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+.tl-budget-sliders {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.tl-slider-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.tl-slider-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.82rem;
+}
+
+.tl-slider-header .val {
+  font-family: var(--font-mono);
+  color: var(--accent-light);
+  font-weight: 600;
+}
+
+.tl-slider {
+  width: 100%;
+  accent-color: var(--accent-primary);
+  cursor: pointer;
+}
+
+.tl-budget-breakdown-box {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* ==========================================================================
+   Prompt Comparison Tab
+   ========================================================================== */
+.tl-compare-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  padding: 20px;
+}
+
+@media (max-width: 900px) {
+  .tl-compare-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.tl-compare-pane {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tl-compare-textarea {
+  width: 100%;
+  height: 260px;
+  padding: 12px;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  color: #e2e8f0;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.tl-compare-stat-pill {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+}
+
+/* Toast Notifications */
+.tl-toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--border-default);
+  color: var(--text-primary);
+  padding: 10px 18px;
+  border-radius: var(--radius-md);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  font-size: 0.88rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  z-index: 1000;
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  transition: all 0.2s ease;
+}
+
+.tl-toast.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.tl-toast.success {
+  border-color: var(--status-ready-border);
+}
+
+.tl-toast.success svg {
+  color: var(--status-ready-text);
+}
+
+.tl-toast.error {
+  border-color: rgba(239, 68, 68, 0.4);
+}
+
+.tl-toast.error svg {
+  color: #ef4444;
+}

@@ -6,14 +6,14 @@
   <meta name="theme-color" content="#090a0f">
   
   <title>TokenLens — Real-Time LLM Token Counter & Breakdown | Moiryx Labs</title>
-  <meta name="description" content="Real-time LLM token counter, token breakdown visualizer, and context cost estimator for OpenAI, Anthropic, and open models.">
+  <meta name="description" content="Real-time LLM token counter, subword token visualizer, context window utilization meter, prompt budget planner, and API cost estimator for GPT-4o, Claude 3.5, and open models.">
   <link rel="canonical" href="https://moiryx.github.io/tools/tokenlens/">
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://moiryx.github.io/tools/tokenlens/">
   <meta property="og:title" content="TokenLens — Real-Time LLM Token Counter & Breakdown | Moiryx Labs">
-  <meta property="og:description" content="Real-time LLM token counter, token breakdown visualizer, and context cost estimator for OpenAI, Anthropic, and open models.">
+  <meta property="og:description" content="Real-time LLM token counter, subword token visualizer, context window utilization meter, prompt budget planner, and API cost estimator for GPT-4o, Claude 3.5, and open models.">
 
   <!-- Favicon / Branding -->
   <link rel="icon" type="image/x-icon" href="/assets/images/favicon.ico">
@@ -26,6 +26,7 @@
   <link rel="stylesheet" href="/assets/css/layout.css">
   <link rel="stylesheet" href="/assets/css/components.css">
   <link rel="stylesheet" href="/assets/css/responsive.css">
+  <link rel="stylesheet" href="/assets/css/tokenlens.css">
 </head>
 <body>
   <div class="page-container">
@@ -50,67 +51,460 @@
 
     <!-- Main Content -->
     <main class="main-content">
-      <div class="container" style="padding-top: 56px; padding-bottom: 72px;">
-        <!-- Breadcrumb -->
-        <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 20px; font-family: var(--font-mono);">
-          <a href="/" style="color: var(--text-secondary);">Home</a> / 
-          <a href="/tools/" style="color: var(--text-secondary);">Tools</a> / 
-          <span style="color: var(--accent-light);">TokenLens</span>
+      <div class="container tl-container">
+        <!-- Breadcrumbs & Privacy Indicator -->
+        <div class="tl-header-nav">
+          <div class="tl-breadcrumb">
+            <a href="/">Home</a> / 
+            <a href="/tools/">Tools</a> / 
+            <span class="active">TokenLens</span>
+          </div>
+          <div class="tl-privacy-pill" title="All token processing and calculations execute entirely in your local browser runtime.">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+            <span>Client-Side Processing &bull; Text Never Transmitted</span>
+          </div>
         </div>
 
-        <!-- Tool Header -->
-        <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: 32px; padding-bottom: 24px; border-bottom: 1px solid var(--border-subtle);">
+        <!-- Tool Hero Header -->
+        <div class="tl-tool-header">
           <div>
-            <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
-              <h1 style="font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 800; letter-spacing: -0.03em;">TokenLens</h1>
-              <span class="tool-badge soon">Coming soon</span>
+            <div class="tl-title-group">
+              <h1 class="tl-title">TokenLens</h1>
+              <span class="tool-badge ready">Available</span>
+              <span class="tool-category">Text & LLM</span>
             </div>
-            <p style="color: var(--text-secondary); max-width: 720px; font-size: 1.05rem; line-height: 1.6;">
-              Real-time LLM token counter, token breakdown visualizer, and context cost estimator for OpenAI, Anthropic, and open models.
+            <p class="tl-subtitle">
+              Real-time LLM token counter, subword breakdown visualizer, context window utilization meter, prompt budget planner, and API cost estimator.
             </p>
           </div>
+        </div>
 
-          <div style="display: flex; gap: 10px;">
-            <span class="tool-category">Text & Code</span>
+        <!-- Model Preset Selector & Specs Bar -->
+        <div class="tl-model-bar">
+          <div class="tl-model-selector-group">
+            <label for="tl-model-select" class="tl-model-label">Model Target:</label>
+            <div class="tl-select-wrapper">
+              <select id="tl-model-select" class="tl-select" aria-label="Select target LLM model">
+                <optgroup label="OpenAI (BPE o200k / cl100k)">
+                  <option value="gpt-4o" selected>GPT-4o / GPT-4o mini (o200k)</option>
+                  <option value="gpt-4-turbo">GPT-4 Turbo (cl100k)</option>
+                  <option value="gpt-3.5-turbo">GPT-3.5 Turbo (cl100k)</option>
+                </optgroup>
+                <optgroup label="Anthropic Claude">
+                  <option value="claude-3-5-sonnet">Claude 3.5 Sonnet</option>
+                  <option value="claude-3-haiku">Claude 3 / 3.5 Haiku</option>
+                </optgroup>
+                <optgroup label="Meta Open Weights">
+                  <option value="llama-3-70b">Llama 3 / 3.1 (Tiktoken 128k)</option>
+                </optgroup>
+                <optgroup label="Google DeepMind">
+                  <option value="gemini-1-5-pro">Gemini 1.5 Pro (2M)</option>
+                  <option value="gemini-1-5-flash">Gemini 1.5 Flash (1M)</option>
+                </optgroup>
+                <optgroup label="Mistral AI">
+                  <option value="mistral-large">Mistral Large 2</option>
+                </optgroup>
+                <optgroup label="Custom Setup">
+                  <option value="custom">Custom Context & Pricing</option>
+                </optgroup>
+              </select>
+            </div>
+            <span id="tl-estimation-badge" class="tl-badge tl-badge-info">Rule-based BPE (Subword)</span>
+          </div>
+
+          <div class="tl-model-details">
+            <span id="tl-model-ctx-window" class="tl-model-spec-pill">Max Context: 128,000 tokens</span>
+            <span id="tl-model-desc" class="tl-model-desc-text">OpenAI flagship multimodal model with o200k vocabulary</span>
           </div>
         </div>
 
-        <!-- Tool Canvas / Interface Placeholder -->
-        <div style="background: var(--bg-surface); border: 1px solid var(--border-default); border-radius: var(--radius-xl); padding: 48px 24px; text-align: center; min-height: 380px; display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: 0 8px 32px rgba(0,0,0,0.25);">
-          <div style="width: 56px; height: 56px; border-radius: var(--radius-md); background: rgba(139, 128, 249, 0.1); border: 1px solid rgba(139, 128, 249, 0.25); display: flex; align-items: center; justify-content: center; color: var(--accent-light); margin-bottom: 20px;">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="10"></circle>
-              <line x1="12" y1="8" x2="12" y2="12"></line>
-              <line x1="12" y1="16" x2="12.01" y2="16"></line>
-            </svg>
+        <!-- Top Metrics Banner -->
+        <div class="tl-metrics-grid">
+          <div class="tl-metric-card tl-metric-primary">
+            <div class="tl-metric-label">Token Count</div>
+            <div id="tl-stat-tokens" class="tl-metric-value">0</div>
+            <div class="tl-metric-sub">Subword BPE units</div>
           </div>
-          <h2 style="font-size: 1.4rem; font-weight: 700; margin-bottom: 10px; color: var(--text-primary);">TokenLens is Under Development</h2>
-          <p style="color: var(--text-secondary); max-width: 540px; margin-bottom: 28px; line-height: 1.6; font-size: 0.95rem;">
-            This tool skeleton is established and ready for implementation. In keeping with Moiryx Labs principles, it will run entirely inside your browser with zero remote telemetry.
-          </p>
-          <div style="display: flex; gap: 12px; flex-wrap: wrap; justify-content: center;">
-            <a href="/tools/" class="btn btn-secondary">
-              &larr; Back to Tool Directory
-            </a>
-            <a href="https://github.com/Moiryx/moiryx.github.io" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-              View on GitHub
-            </a>
+          <div class="tl-metric-card">
+            <div class="tl-metric-label">Characters</div>
+            <div id="tl-stat-chars" class="tl-metric-value">0</div>
+            <div class="tl-metric-sub">Total UTF-8 characters</div>
+          </div>
+          <div class="tl-metric-card">
+            <div class="tl-metric-label">Words</div>
+            <div id="tl-stat-words" class="tl-metric-value">0</div>
+            <div class="tl-metric-sub">Natural language words</div>
+          </div>
+          <div class="tl-metric-card">
+            <div class="tl-metric-label">Lines</div>
+            <div id="tl-stat-lines" class="tl-metric-value">0</div>
+            <div class="tl-metric-sub">Line break rows</div>
+          </div>
+          <div class="tl-metric-card">
+            <div class="tl-metric-label">Chars / Token</div>
+            <div id="tl-stat-cpt" class="tl-metric-value">0.00</div>
+            <div class="tl-metric-sub">Avg density ratio</div>
+          </div>
+          <div class="tl-metric-card">
+            <div class="tl-metric-label">Tokens / Word</div>
+            <div id="tl-stat-tpw" class="tl-metric-value">0.00</div>
+            <div class="tl-metric-sub">Subword expansion</div>
           </div>
         </div>
 
-        <!-- Privacy & Specification Guarantee -->
-        <div style="margin-top: 48px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px;">
-          <div style="padding: 20px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);">
-            <h4 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">Zero Data Collection</h4>
-            <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">All data processed by TokenLens stays exclusively on your machine.</p>
+        <!-- Context Window Utilization Gauge -->
+        <div class="tl-gauge-card">
+          <div class="tl-gauge-header">
+            <div class="tl-gauge-title-group">
+              <span class="tl-gauge-label">Context Window Utilization</span>
+              <span id="tl-ctx-status-badge" class="tl-badge tl-badge-success">Within Safe Bounds</span>
+            </div>
+            <div class="tl-gauge-stats">
+              <span id="tl-ctx-used-text" class="tl-gauge-used">0 tokens</span>
+              <span class="tl-gauge-sep">/</span>
+              <span id="tl-ctx-capacity-text" class="tl-gauge-cap">128,000 tokens</span>
+              <span id="tl-ctx-percent-text" class="tl-gauge-pct">0.0%</span>
+            </div>
           </div>
-          <div style="padding: 20px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);">
-            <h4 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">Direct Canonical URL</h4>
-            <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">Accessible at <code>/tools/tokenlens/</code> without any multi-step redirects.</p>
+          <div class="tl-progress-track">
+            <div id="tl-ctx-progress-bar" class="tl-progress-bar tl-bar-safe" style="width: 0%;"></div>
           </div>
-          <div style="padding: 20px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);">
-            <h4 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">Offline Capability</h4>
-            <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">Engineered to work standalone without persistent backend dependencies.</p>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <div class="tl-tabs-bar">
+          <div class="tl-tabs-group" role="tablist">
+            <button class="tl-tab-btn active" data-tab="analysis" role="tab" aria-selected="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+              Token Analysis
+            </button>
+            <button class="tl-tab-btn" data-tab="context" role="tab" aria-selected="false">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg>
+              Context & Budget Planner
+            </button>
+            <button class="tl-tab-btn" data-tab="cost" role="tab" aria-selected="false">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+              Cost Estimator
+            </button>
+            <button class="tl-tab-btn" data-tab="compare" role="tab" aria-selected="false">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+              Prompt Compare
+            </button>
+          </div>
+        </div>
+
+        <!-- TAB 1: TOKEN ANALYSIS WORKSPACE -->
+        <div id="tl-pane-analysis" class="tl-tab-pane active" role="tabpanel">
+          <div class="tl-workspace-grid">
+            <!-- Left: Text Editor -->
+            <div class="tl-panel">
+              <div class="tl-panel-header">
+                <div class="tl-panel-title">
+                  <span>Input Prompt / Text</span>
+                </div>
+                <div class="tl-panel-actions">
+                  <button id="tl-btn-sample" class="tl-btn-sm" title="Load sample prompt">Sample</button>
+                  <button id="tl-btn-upload" class="tl-btn-sm" title="Upload text file">Upload</button>
+                  <input type="file" id="tl-file-input" accept=".txt,.md,.json,.csv,.py,.js,.html,.ts" style="display: none;">
+                  <button id="tl-btn-copy" class="tl-btn-sm" title="Copy input text">Copy</button>
+                  <button id="tl-btn-clear" class="tl-btn-sm tl-btn-danger" title="Clear text">Clear</button>
+                </div>
+              </div>
+              <div class="tl-panel-body">
+                <textarea id="tl-editor" class="tl-textarea" placeholder="Paste or type text, prompts, code, or context here to analyze token consumption..." spellcheck="false"></textarea>
+              </div>
+              <div class="tl-panel-footer">
+                <span class="tl-footer-note">Real-time tokenizer calculations happen locally on keystroke.</span>
+              </div>
+            </div>
+
+            <!-- Right: Subword Token Visualizer -->
+            <div class="tl-panel">
+              <div class="tl-panel-header">
+                <div class="tl-panel-title">
+                  <span>Subword Token Visualizer</span>
+                </div>
+                <div class="tl-panel-actions">
+                  <span class="tl-legend-item"><span class="tl-legend-dot tl-tok-0"></span> Chunk 1</span>
+                  <span class="tl-legend-item"><span class="tl-legend-dot tl-tok-1"></span> Chunk 2</span>
+                  <span class="tl-legend-item"><span class="tl-legend-dot tl-tok-2"></span> Chunk 3</span>
+                </div>
+              </div>
+              <div class="tl-panel-body">
+                <div id="tl-vis-limit-notice" class="tl-vis-notice" hidden></div>
+                <div id="tl-token-visualizer" class="tl-token-stream">
+                  <div class="tl-empty-state">
+                    <p class="tl-empty-hint">Type or paste text on the left to inspect subword token boundaries.</p>
+                  </div>
+                </div>
+              </div>
+              <div class="tl-panel-footer">
+                <span class="tl-footer-note">Hover over any token pill to view its sequence index and character length.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: CONTEXT & BUDGET PLANNER -->
+        <div id="tl-pane-context" class="tl-tab-pane" role="tabpanel">
+          <div class="tl-budget-card">
+            <div class="tl-budget-header">
+              <div>
+                <h3 class="tl-section-title">LLM Prompt Budget Planner</h3>
+                <p class="tl-section-desc">Allocate your context window across System Instructions, User Query, RAG Retrieval, and Reserved Output space to prevent truncation and out-of-context errors.</p>
+              </div>
+              <div class="tl-budget-capacity-picker">
+                <label for="tl-budget-capacity" class="tl-input-label">Total Window Limit:</label>
+                <select id="tl-budget-capacity" class="tl-select tl-select-sm">
+                  <option value="4096">4,096 (4K - Legacy)</option>
+                  <option value="8192">8,192 (8K - Standard)</option>
+                  <option value="16384">16,384 (16K)</option>
+                  <option value="32768">32,768 (32K)</option>
+                  <option value="65536">65,536 (64K)</option>
+                  <option value="128000" selected>128,000 (128K - Modern)</option>
+                  <option value="200000">200,000 (200K - Claude)</option>
+                  <option value="1000000">1,000,000 (1M - Flash)</option>
+                  <option value="2000000">2,000,000 (2M - Gemini)</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Segmented Budget Bar -->
+            <div class="tl-budget-bar-container">
+              <div class="tl-budget-bar-labels">
+                <div class="tl-bbar-legend">
+                  <span class="tl-bdot b-sys"></span> System Prompt
+                  <span class="tl-bdot b-usr"></span> User Prompt
+                  <span class="tl-bdot b-rag"></span> RAG / Context
+                  <span class="tl-bdot b-out"></span> Reserved Output
+                </div>
+                <div id="tl-budget-total-used" class="tl-bbar-summary">0 / 128,000 tokens</div>
+              </div>
+              <div class="tl-segmented-track">
+                <div id="tl-bbar-system" class="tl-seg-slice b-sys" style="width: 1.2%;"></div>
+                <div id="tl-bbar-user" class="tl-seg-slice b-usr" style="width: 2.3%;"></div>
+                <div id="tl-bbar-rag" class="tl-seg-slice b-rag" style="width: 7.8%;"></div>
+                <div id="tl-bbar-output" class="tl-seg-slice b-out" style="width: 3.2%;"></div>
+              </div>
+              <div class="tl-budget-headroom">
+                <span>Available Headroom:</span>
+                <span id="tl-budget-remaining" class="tl-budget-rem tl-success">109,404 tokens (85.5% headroom)</span>
+              </div>
+            </div>
+
+            <!-- Budget Allocation Sliders -->
+            <div class="tl-slider-grid">
+              <!-- System Prompt -->
+              <div class="tl-slider-box">
+                <div class="tl-slider-top">
+                  <label class="tl-slider-label" for="tl-slider-system">
+                    <span class="tl-bdot b-sys"></span> System Instructions
+                  </label>
+                  <div class="tl-slider-input-wrap">
+                    <input type="number" id="tl-val-system" class="tl-num-input" value="1500" min="0" step="100">
+                    <span class="tl-input-unit">tokens</span>
+                  </div>
+                </div>
+                <input type="range" id="tl-slider-system" class="tl-range" min="0" max="32000" step="100" value="1500">
+                <span class="tl-slider-hint">Role instructions, behavioral guidelines, schema definitions.</span>
+              </div>
+
+              <!-- User Prompt -->
+              <div class="tl-slider-box">
+                <div class="tl-slider-top">
+                  <label class="tl-slider-label" for="tl-slider-user">
+                    <span class="tl-bdot b-usr"></span> User Prompt
+                  </label>
+                  <div class="tl-slider-input-wrap">
+                    <input type="number" id="tl-val-user" class="tl-num-input" value="3000" min="0" step="100">
+                    <span class="tl-input-unit">tokens</span>
+                  </div>
+                </div>
+                <input type="range" id="tl-slider-user" class="tl-range" min="0" max="64000" step="100" value="3000">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 6px;">
+                  <span class="tl-slider-hint">Current user question or input payload.</span>
+                  <button id="tl-btn-sync-user-budget" class="tl-btn-inline" title="Sync current editor token count">Sync from Editor</button>
+                </div>
+              </div>
+
+              <!-- RAG / Knowledge Base -->
+              <div class="tl-slider-box">
+                <div class="tl-slider-top">
+                  <label class="tl-slider-label" for="tl-slider-rag">
+                    <span class="tl-bdot b-rag"></span> RAG / Context Chunks
+                  </label>
+                  <div class="tl-slider-input-wrap">
+                    <input type="number" id="tl-val-rag" class="tl-num-input" value="10000" min="0" step="500">
+                    <span class="tl-input-unit">tokens</span>
+                  </div>
+                </div>
+                <input type="range" id="tl-slider-rag" class="tl-range" min="0" max="128000" step="500" value="10000">
+                <span class="tl-slider-hint">Retrieved documents, vector search snippets, chat history.</span>
+              </div>
+
+              <!-- Reserved Output -->
+              <div class="tl-slider-box">
+                <div class="tl-slider-top">
+                  <label class="tl-slider-label" for="tl-slider-output">
+                    <span class="tl-bdot b-out"></span> Reserved Completion Space
+                  </label>
+                  <div class="tl-slider-input-wrap">
+                    <input type="number" id="tl-val-output" class="tl-num-input" value="4096" min="1" step="256">
+                    <span class="tl-input-unit">tokens</span>
+                  </div>
+                </div>
+                <input type="range" id="tl-slider-output" class="tl-range" min="256" max="16384" step="256" value="4096">
+                <span class="tl-slider-hint">Space reserved for the model's generated response.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: COST ESTIMATOR -->
+        <div id="tl-pane-cost" class="tl-tab-pane" role="tabpanel">
+          <div class="tl-cost-card">
+            <div class="tl-cost-header">
+              <div>
+                <h3 class="tl-section-title">API Cost & Volume Estimator</h3>
+                <p class="tl-section-desc">Estimate API costs based on token length and standard per-1M token pricing tiers for single queries or production volumes.</p>
+              </div>
+              <div>
+                <button id="tl-cost-sync-btn" class="tl-btn-sm tl-btn-accent">Sync from Editor (0 tok)</button>
+              </div>
+            </div>
+
+            <div class="tl-cost-content-grid">
+              <!-- Cost Inputs -->
+              <div class="tl-cost-inputs">
+                <div class="tl-cost-field">
+                  <label for="tl-cost-input-tokens" class="tl-input-label">Prompt Input Tokens (Per Call):</label>
+                  <input type="number" id="tl-cost-input-tokens" class="tl-input" value="1500" min="0" step="100">
+                </div>
+
+                <div class="tl-cost-field">
+                  <label for="tl-cost-output-tokens" class="tl-input-label">Expected Output Tokens (Per Call):</label>
+                  <input type="number" id="tl-cost-output-tokens" class="tl-input" value="800" min="0" step="50">
+                </div>
+
+                <div class="tl-cost-row-2">
+                  <div class="tl-cost-field">
+                    <label for="tl-cost-input-rate" class="tl-input-label">Input Price ($ / 1M Tokens):</label>
+                    <input type="number" id="tl-cost-input-rate" class="tl-input" value="2.50" min="0" step="0.05">
+                  </div>
+                  <div class="tl-cost-field">
+                    <label for="tl-cost-output-rate" class="tl-input-label">Output Price ($ / 1M Tokens):</label>
+                    <input type="number" id="tl-cost-output-rate" class="tl-input" value="10.00" min="0" step="0.10">
+                  </div>
+                </div>
+
+                <div class="tl-cost-field">
+                  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                    <label for="tl-cost-calls" class="tl-input-label" style="margin-bottom: 0;">Production Call Volume:</label>
+                    <div class="tl-vol-pills">
+                      <button class="tl-cost-vol-btn" data-volume="100">100</button>
+                      <button class="tl-cost-vol-btn active" data-volume="1000">1K</button>
+                      <button class="tl-cost-vol-btn" data-volume="10000">10K</button>
+                      <button class="tl-cost-vol-btn" data-volume="100000">100K</button>
+                    </div>
+                  </div>
+                  <input type="number" id="tl-cost-calls" class="tl-input" value="1000" min="1" step="100">
+                </div>
+              </div>
+
+              <!-- Cost Output Cards -->
+              <div class="tl-cost-results">
+                <div class="tl-cost-hero-box">
+                  <div class="tl-cost-hero-label">Estimated Single Request</div>
+                  <div id="tl-cost-single" class="tl-cost-hero-val">$0.0118</div>
+                  <div class="tl-cost-hero-sub">Cost for one round-trip prompt & response</div>
+                </div>
+
+                <div class="tl-cost-hero-box tl-cost-batch-box">
+                  <div class="tl-cost-hero-label">Total Batch / Volume Cost</div>
+                  <div id="tl-cost-total-batch" class="tl-cost-hero-val tl-cost-accent">$11.75</div>
+                  <div class="tl-cost-hero-sub">Scaled cost for the specified request volume</div>
+                </div>
+
+                <div class="tl-cost-breakdown-box">
+                  <div class="tl-breakdown-row">
+                    <span>Input Share:</span>
+                    <strong id="tl-cost-input-share">$3.75 (1,500 in × 1,000)</strong>
+                  </div>
+                  <div class="tl-breakdown-row">
+                    <span>Output Share:</span>
+                    <strong id="tl-cost-output-share">$8.00 (800 out × 1,000)</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 4: PROMPT COMPARE -->
+        <div id="tl-pane-compare" class="tl-tab-pane" role="tabpanel">
+          <div class="tl-compare-card">
+            <div class="tl-compare-header">
+              <div>
+                <h3 class="tl-section-title">Side-by-Side Prompt Comparison</h3>
+                <p class="tl-section-desc">Compare two versions of a prompt, system instruction, or template to evaluate token reduction and optimization gains.</p>
+              </div>
+              <div>
+                <button id="tl-comp-copy-main" class="tl-btn-sm tl-btn-accent">Copy Current Prompt to Doc A</button>
+              </div>
+            </div>
+
+            <!-- Comparison Delta Banner -->
+            <div class="tl-comp-delta-banner">
+              <div class="tl-comp-stat-item">
+                <span class="tl-comp-stat-label">Document A:</span>
+                <span id="tl-comp-tok-a" class="tl-comp-stat-val">0 tokens</span>
+                <span class="tl-comp-stat-sub"><span id="tl-comp-words-a">0</span> words &bull; <span id="tl-comp-chars-a">0</span> chars</span>
+              </div>
+              <div class="tl-comp-delta-center">
+                <span class="tl-comp-stat-label">Difference (B vs A):</span>
+                <span id="tl-comp-delta-tok" class="tl-comp-delta">0 (Identical)</span>
+                <span id="tl-comp-delta-pct" class="tl-comp-pct">0.0% change</span>
+              </div>
+              <div class="tl-comp-stat-item">
+                <span class="tl-comp-stat-label">Document B:</span>
+                <span id="tl-comp-tok-b" class="tl-comp-stat-val">0 tokens</span>
+                <span class="tl-comp-stat-sub"><span id="tl-comp-words-b">0</span> words &bull; <span id="tl-comp-chars-b">0</span> chars</span>
+              </div>
+            </div>
+
+            <!-- Side-by-Side Textareas -->
+            <div class="tl-compare-editors">
+              <div class="tl-comp-col">
+                <div class="tl-comp-col-header">
+                  <span>Version A (Original / Baseline)</span>
+                  <button id="tl-comp-clear-a" class="tl-btn-sm tl-btn-danger">Clear</button>
+                </div>
+                <textarea id="tl-compare-a" class="tl-textarea tl-comp-textarea" placeholder="Paste baseline prompt or text..." spellcheck="false"></textarea>
+              </div>
+              <div class="tl-comp-col">
+                <div class="tl-comp-col-header">
+                  <span>Version B (Revised / Optimized)</span>
+                  <button id="tl-comp-clear-b" class="tl-btn-sm tl-btn-danger">Clear</button>
+                </div>
+                <textarea id="tl-compare-b" class="tl-textarea tl-comp-textarea" placeholder="Paste optimized prompt or revised text..." spellcheck="false"></textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Privacy & Specification Guarantee Cards -->
+        <div class="tl-guarantee-grid">
+          <div class="tl-guarantee-card">
+            <h4 class="tl-guar-title">Zero Remote Telemetry</h4>
+            <p class="tl-guar-desc">All token chunking, text calculations, and cost estimates execute 100% inside your browser runtime. No prompt text is ever transmitted.</p>
+          </div>
+          <div class="tl-guarantee-card">
+            <h4 class="tl-guar-title">Honest Estimation Labeling</h4>
+            <p class="tl-guar-desc">Explicitly differentiates rule-based BPE regex splitting from heuristic character-to-token ratios so you always know token calculation precision.</p>
+          </div>
+          <div class="tl-guarantee-card">
+            <h4 class="tl-guar-title">Offline & Dependency-Free</h4>
+            <p class="tl-guar-desc">Engineered with vanilla JavaScript and zero remote CDNs. TokenLens functions reliably offline in any modern browser.</p>
           </div>
         </div>
       </div>
@@ -121,17 +515,13 @@
       <div class="container">
         <div class="footer-bottom" style="border: none; padding: 0;">
           <div>&copy; 2026 Moiryx Labs &bull; TokenLens</div>
-          <div><a href="/" style="color: var(--accent-light);">All Developer Tools</a></div>
+          <div><a href="/tools/" style="color: var(--accent-light);">All Developer Tools</a></div>
         </div>
       </div>
     </footer>
   </div>
 
   <script src="/assets/js/shared.js"></script>
+  <script src="/assets/js/tokenlens.js"></script>
 </body>
 </html>
-
-
-
-
-
