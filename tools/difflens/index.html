@@ -5,15 +5,37 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#090a0f">
   
-  <title>DiffLens — Side-by-Side Text & Code Difference Checker | Moiryx Labs</title>
-  <meta name="description" content="Side-by-side and unified text and code comparison with Myers diffing, intraline character-level highlighting, change navigation, and patch export. 100% private.">
+  <title>Diff Checker Online — Compare Text &amp; Code Differences | Moiryx Labs</title>
+  <meta name="description" content="Compare text and code online with side-by-side or unified diff views. Highlight changed lines and characters, navigate differences, and copy or download patches privately in your browser.">
+  <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://moiryx.github.io/tools/difflens/">
 
   <!-- Open Graph -->
+  <meta property="og:site_name" content="Moiryx Labs">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://moiryx.github.io/tools/difflens/">
-  <meta property="og:title" content="DiffLens — Side-by-Side Text & Code Difference Checker | Moiryx Labs">
-  <meta property="og:description" content="Side-by-side and unified text and code comparison with Myers diffing, intraline character-level highlighting, change navigation, and patch export. 100% private.">
+  <meta property="og:title" content="Diff Checker Online — Compare Text &amp; Code Differences | Moiryx Labs">
+  <meta property="og:description" content="Compare text and code online with side-by-side or unified diff views. Highlight changed lines and characters, navigate differences, and copy or download patches privately in your browser.">
+  <meta property="og:image" content="https://moiryx.github.io/assets/images/logo.png">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Diff Checker Online — Compare Text &amp; Code Differences | Moiryx Labs">
+  <meta name="twitter:description" content="Compare text and code online with side-by-side or unified diff views. Highlight changed lines and characters, navigate differences, and copy or download patches privately in your browser.">
+  <meta name="twitter:image" content="https://moiryx.github.io/assets/images/logo.png">
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "DiffLens",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Web browser",
+    "url": "https://moiryx.github.io/tools/difflens/",
+    "description": "Compare text and code online using Myers line diffing with side-by-side and unified views, intraline character highlighting, change navigation, and patch export in your browser."
+  }
+  </script>
 
   <!-- Favicon / Branding -->
   <link rel="icon" type="image/x-icon" href="/assets/images/favicon.ico">
@@ -69,7 +91,7 @@
         <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: 24px; padding-bottom: 20px; border-bottom: 1px solid var(--border-subtle);">
           <div>
             <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 10px;">
-              <h1 style="font-size: clamp(1.8rem, 4vw, 2.4rem); font-weight: 800; letter-spacing: -0.03em;">DiffLens</h1>
+              <h1 style="font-size: clamp(1.8rem, 4vw, 2.4rem); font-weight: 800; letter-spacing: -0.03em;">Online Diff Checker &amp; Text Comparison Tool</h1>
               <span class="tool-badge ready">Available</span>
             </div>
             <p style="color: var(--text-secondary); max-width: 720px; font-size: 1.02rem; line-height: 1.6;">
@@ -256,21 +278,124 @@
           </div>
         </div>
 
-        <!-- Privacy & Specification Guarantee Cards -->
-        <div style="margin-top: 48px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px;">
-          <div style="padding: 20px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);">
-            <h4 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">Zero Server Transmission</h4>
-            <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">All code comparisons, Myers line diffing, and intraline tokens execute 100% locally in your browser memory.</p>
+        <!-- SEO & Documentation Sections -->
+        <section style="margin-top: 56px; display: flex; flex-direction: column; gap: 40px;">
+          <!-- DiffLens Features -->
+          <div>
+            <h2 style="font-size: 1.45rem; font-weight: 700; margin-bottom: 14px; color: var(--text-primary);">DiffLens Features</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px;">
+              <div style="padding: 20px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);">
+                <h3 style="font-size: 0.98rem; margin-bottom: 6px; color: var(--text-primary);">Myers Line-Diff Engine</h3>
+                <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.55;">Computes line-by-line additions, removals, and modifications using the Myers diff algorithm with intraline character-level highlighting.</p>
+              </div>
+              <div style="padding: 20px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);">
+                <h3 style="font-size: 0.98rem; margin-bottom: 6px; color: var(--text-primary);">Side-by-Side &amp; Unified Views</h3>
+                <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.55;">Switch between dual-column side-by-side comparison and a compact unified inline diff view.</p>
+              </div>
+              <div style="padding: 20px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);">
+                <h3 style="font-size: 0.98rem; margin-bottom: 6px; color: var(--text-primary);">Diff Rules &amp; Navigation</h3>
+                <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.55;">Configure whitespace and case sensitivity options, jump between changes with Next/Prev controls, and copy or download unified <code>.patch</code> files.</p>
+              </div>
+            </div>
           </div>
-          <div style="padding: 20px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);">
-            <h4 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">Precise Character Diffs</h4>
-            <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">Modified lines feature sub-line character highlighting so you can pinpoint altered variables, tokens, and typos instantly.</p>
+
+          <!-- How to Compare Text Online -->
+          <div>
+            <h2 style="font-size: 1.45rem; font-weight: 700; margin-bottom: 14px; color: var(--text-primary);">How to Compare Text Online</h2>
+            <ol style="color: var(--text-secondary); font-size: 0.92rem; line-height: 1.7; padding-left: 20px; margin: 0;">
+              <li>Paste or type your original text into the left pane and the modified text into the right pane (or load the sample).</li>
+              <li>Choose <strong>Side-by-Side</strong> or <strong>Unified</strong> view from the toolbar.</li>
+              <li>Toggle diff rules such as ignoring whitespace or case differences as needed.</li>
+              <li>Use the change navigation buttons to step through each difference.</li>
+              <li>Click <strong>Copy Patch</strong> or <strong>Download Patch</strong> to export the unified diff.</li>
+            </ol>
           </div>
-          <div style="padding: 20px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);">
-            <h4 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">Offline Capability</h4>
-            <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">Built with vanilla standards to work seamlessly offline with zero runtime CDN requirements.</p>
+
+          <!-- Side-by-Side vs. Unified Diff & Understanding Added, Removed, and Changed Lines -->
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px;">
+            <div>
+              <h2 style="font-size: 1.45rem; font-weight: 700; margin-bottom: 14px; color: var(--text-primary);">Side-by-Side vs. Unified Diff</h2>
+              <p style="color: var(--text-secondary); font-size: 0.92rem; line-height: 1.65; margin: 0;">
+                <strong>Side-by-Side</strong> aligns original and modified lines across two columns, making structural edits easy to scan. <strong>Unified</strong> interleaves removed and added lines in a single column, matching standard patch output.
+              </p>
+            </div>
+            <div>
+              <h2 style="font-size: 1.45rem; font-weight: 700; margin-bottom: 14px; color: var(--text-primary);">Understanding Added, Removed, and Changed Lines</h2>
+              <p style="color: var(--text-secondary); font-size: 0.92rem; line-height: 1.65; margin: 0;">
+                Removed lines are highlighted in red (<code>-</code>), added lines in green (<code>+</code>), and modified lines pair intraline character highlights so you can spot exact token or typo changes.
+              </p>
+            </div>
           </div>
-        </div>
+
+          <!-- Comparing Code with DiffLens -->
+          <div>
+            <h2 style="font-size: 1.45rem; font-weight: 700; margin-bottom: 14px; color: var(--text-primary);">Comparing Code with DiffLens</h2>
+            <p style="color: var(--text-secondary); font-size: 0.92rem; line-height: 1.65; margin: 0;">
+              DiffLens works cleanly for comparing code snippets, configuration files, SQL scripts, and JSON payloads. Note that DiffLens is a text and code diff checker—it does not provide folder comparison, Git repository integration, or interactive merge conflict resolution.
+            </p>
+          </div>
+
+          <!-- Privacy and Browser-Based Processing -->
+          <div>
+            <h2 style="font-size: 1.45rem; font-weight: 700; margin-bottom: 14px; color: var(--text-primary);">Privacy and Browser-Based Processing</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px;">
+              <div style="padding: 20px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);">
+                <h3 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">Zero Server Transmission</h3>
+                <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">All text comparisons, line tokenization, and character diffs run locally in your browser.</p>
+              </div>
+              <div style="padding: 20px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);">
+                <h3 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">Precise Character Diffs</h3>
+                <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">Modified lines feature sub-line character highlighting so you can pinpoint altered variables, tokens, and typos.</p>
+              </div>
+              <div style="padding: 20px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);">
+                <h3 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">Dependency-Free</h3>
+                <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">Built with vanilla JavaScript and zero runtime CDN requirements.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Frequently Asked Questions -->
+          <div>
+            <h2 style="font-size: 1.45rem; font-weight: 700; margin-bottom: 16px; color: var(--text-primary);">Frequently Asked Questions</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px;">
+              <div style="padding: 18px; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md);">
+                <h3 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">How does DiffLens compare two texts?</h3>
+                <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">DiffLens uses the Myers line-diff algorithm to find line additions and deletions, then runs character-level diffing on modified lines.</p>
+              </div>
+              <div style="padding: 18px; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md);">
+                <h3 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">Is my text or code uploaded to a server?</h3>
+                <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">No. All comparison and patch generation happen locally in your browser.</p>
+              </div>
+              <div style="padding: 18px; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md);">
+                <h3 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">Can I export the diff as a patch file?</h3>
+                <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">Yes. You can copy the unified diff to your clipboard or download it as a <code>.patch</code> file.</p>
+              </div>
+              <div style="padding: 18px; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md);">
+                <h3 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">Does DiffLens support folder comparison or Git merge?</h3>
+                <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">No. DiffLens compares two text/code inputs and does not support folder diffs, Git integration, or merge conflict resolution.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Related Developer Tools -->
+          <div>
+            <h2 style="font-size: 1.45rem; font-weight: 700; margin-bottom: 14px; color: var(--text-primary);">Related Developer Tools</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px;">
+              <a href="https://moiryx.github.io/tools/sql-formatter/" style="padding: 18px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); text-decoration: none; display: block;">
+                <h3 style="font-size: 0.98rem; margin-bottom: 4px; color: var(--accent-light);">SQL Formatter</h3>
+                <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5; margin: 0;">Format SQL queries cleanly before comparing schema changes.</p>
+              </a>
+              <a href="https://moiryx.github.io/tools/json-doctor/" style="padding: 18px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); text-decoration: none; display: block;">
+                <h3 style="font-size: 0.98rem; margin-bottom: 4px; color: var(--accent-light);">JSON Doctor</h3>
+                <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5; margin: 0;">Format and validate JSON payloads before running a diff.</p>
+              </a>
+              <a href="https://moiryx.github.io/tools/markdown-viewer/" style="padding: 18px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); text-decoration: none; display: block;">
+                <h3 style="font-size: 0.98rem; margin-bottom: 4px; color: var(--accent-light);">Markdown Viewer</h3>
+                <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5; margin: 0;">Edit and preview GitHub-Flavored Markdown documents.</p>
+              </a>
+            </div>
+          </div>
+        </section>
       </div>
     </main>
 
