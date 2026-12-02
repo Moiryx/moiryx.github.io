@@ -5,15 +5,38 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#090a0f">
   
-  <title>URL Lab — Parse, Inspect, Encode, Decode & Rebuild URLs | Moiryx Labs</title>
-  <meta name="description" content="Parse URLs, inspect and edit query parameters with duplicate key support, encode/decode components, and normalize URLs locally in your browser.">
+  <title>URL Parser Online — Edit Query Parameters, Encode &amp; Decode | Moiryx Labs</title>
+  <meta name="description" content="Parse and rebuild URLs online, edit query parameters, preserve duplicate keys, and encode or decode URI components. Free, private, and processed entirely in your browser.">
+  <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://moiryx.github.io/tools/url-lab/">
 
   <!-- Open Graph -->
+  <meta property="og:site_name" content="Moiryx Labs">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://moiryx.github.io/tools/url-lab/">
-  <meta property="og:title" content="URL Lab — Parse, Inspect, Encode, Decode & Rebuild URLs | Moiryx Labs">
-  <meta property="og:description" content="Parse URLs, inspect query parameters, encode and decode URL components, and normalize URLs directly in your browser. 100% private.">
+  <meta property="og:title" content="URL Parser Online — Edit Query Parameters, Encode &amp; Decode | Moiryx Labs">
+  <meta property="og:description" content="Parse and rebuild URLs online, edit query parameters, preserve duplicate keys, and encode or decode URI components. Free, private, and processed entirely in your browser.">
+  <meta property="og:image" content="https://moiryx.github.io/assets/images/logo.png">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="URL Parser Online — Edit Query Parameters, Encode &amp; Decode | Moiryx Labs">
+  <meta name="twitter:description" content="Parse and rebuild URLs online, edit query parameters, preserve duplicate keys, and encode or decode URI components. Free, private, and processed entirely in your browser.">
+  <meta name="twitter:image" content="https://moiryx.github.io/assets/images/logo.png">
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "URL Lab",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Web browser",
+    "browserRequirements": "Modern browser with JavaScript enabled",
+    "url": "https://moiryx.github.io/tools/url-lab/",
+    "description": "Parse and rebuild URLs online, edit query parameters with duplicate key preservation, encode and decode URI components, and apply rule-based URL normalization in your browser."
+  }
+  </script>
 
   <!-- Favicon / Branding -->
   <link rel="icon" type="image/x-icon" href="/assets/images/favicon.ico">
@@ -69,7 +92,7 @@
         <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: 24px; padding-bottom: 20px; border-bottom: 1px solid var(--border-subtle);">
           <div>
             <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 10px;">
-              <h1 style="font-size: clamp(1.8rem, 4vw, 2.4rem); font-weight: 800; letter-spacing: -0.03em;">URL Lab</h1>
+              <h1 style="font-size: clamp(1.8rem, 4vw, 2.4rem); font-weight: 800; letter-spacing: -0.03em;">Online URL Parser &amp; Query Parameter Editor</h1>
               <span class="tool-badge ready">Available</span>
             </div>
             <p style="color: var(--text-secondary); max-width: 720px; font-size: 1.02rem; line-height: 1.6;">
@@ -393,21 +416,151 @@
         <!-- Toast Notifications -->
         <div class="url-toast-container" id="urlToastContainer"></div>
 
-        <!-- Privacy & Specification Guarantee -->
-        <div style="margin-top: 48px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px;">
-          <div style="padding: 20px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);">
-            <h4 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">Zero Remote Requests</h4>
-            <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">All URL parsing, query string rebuilding, and encoding occur entirely in client-side memory.</p>
+        <!-- SEO & Documentation Sections -->
+        <section style="margin-top: 56px; display: flex; flex-direction: column; gap: 40px;">
+          <!-- Key Features -->
+          <div>
+            <h2 style="font-size: 1.45rem; font-weight: 700; margin-bottom: 14px; color: var(--text-primary);">Key Features</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px;">
+              <div style="padding: 20px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);">
+                <h3 style="font-size: 0.98rem; margin-bottom: 6px; color: var(--text-primary);">Parse &amp; Rebuild URLs</h3>
+                <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.55;">Break down any valid URL into protocol, credentials, hostname, port, pathname, query string, and hash, and edit fields to reconstruct the URL.</p>
+              </div>
+              <div style="padding: 20px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);">
+                <h3 style="font-size: 0.98rem; margin-bottom: 6px; color: var(--text-primary);">Query Parameter Editor</h3>
+                <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.55;">Add, edit, duplicate, and delete query parameters in a structured table while preserving duplicate query keys.</p>
+              </div>
+              <div style="padding: 20px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);">
+                <h3 style="font-size: 0.98rem; margin-bottom: 6px; color: var(--text-primary);">URI Encode &amp; Decode</h3>
+                <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.55;">Encode and decode URI components using <code>encodeURIComponent</code> or <code>encodeURI</code> with clear error reporting.</p>
+              </div>
+              <div style="padding: 20px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);">
+                <h3 style="font-size: 0.98rem; margin-bottom: 6px; color: var(--text-primary);">Rule-Based Normalization</h3>
+                <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.55;">Apply configurable normalization rules such as lowercasing hosts, stripping default ports, removing fragments, and removing tracking parameters.</p>
+              </div>
+            </div>
           </div>
-          <div style="padding: 20px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);">
-            <h4 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">Duplicate Key Preservation</h4>
-            <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">Structured table and JSON arrays preserve repeated query parameters without key collisions or data loss.</p>
+
+          <!-- How to Parse and Edit a URL -->
+          <div>
+            <h2 style="font-size: 1.45rem; font-weight: 700; margin-bottom: 14px; color: var(--text-primary);">How to Parse and Edit a URL</h2>
+            <ol style="color: var(--text-secondary); font-size: 0.92rem; line-height: 1.7; padding-left: 20px; margin: 0;">
+              <li>Enter or paste a URL into the input field (or load a sample URL).</li>
+              <li>Inspect the parsed components in the inspector fields.</li>
+              <li>Edit individual components such as hostname, pathname, or hash.</li>
+              <li>Add, modify, duplicate, or remove query parameters in the parameters table.</li>
+              <li>Copy the reconstructed URL directly from the output bar.</li>
+            </ol>
           </div>
-          <div style="padding: 20px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);">
-            <h4 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">RFC Compliant Codec</h4>
-            <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">Toggle between standard <code>encodeURIComponent</code> and <code>encodeURI</code> with explicit error reporting.</p>
+
+          <!-- Understanding URL Components -->
+          <div>
+            <h2 style="font-size: 1.45rem; font-weight: 700; margin-bottom: 14px; color: var(--text-primary);">Understanding URL Components</h2>
+            <p style="color: var(--text-secondary); font-size: 0.92rem; line-height: 1.65; margin-bottom: 12px;">
+              A standard URL follows the structure: <code>protocol://user:password@hostname:port/pathname?query#hash</code> (for example, <code>https://api.example.com:8443/v1/items?tag=a&amp;tag=b#top</code>).
+            </p>
+            <ul style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.7; padding-left: 20px; margin: 0;">
+              <li><strong>Protocol:</strong> The scheme (such as <code>https:</code> or <code>http:</code>).</li>
+              <li><strong>User &amp; Password:</strong> Optional credentials before the <code>@</code> symbol.</li>
+              <li><strong>Hostname &amp; Port:</strong> The domain or IP address and optional network port.</li>
+              <li><strong>Pathname:</strong> The resource path on the server.</li>
+              <li><strong>Query &amp; Hash:</strong> Key-value parameters after <code>?</code> and the client-side fragment after <code>#</code>.</li>
+            </ul>
           </div>
-        </div>
+
+          <!-- Query Parameters and Duplicate Keys -->
+          <div>
+            <h2 style="font-size: 1.45rem; font-weight: 700; margin-bottom: 14px; color: var(--text-primary);">Query Parameters and Duplicate Keys</h2>
+            <p style="color: var(--text-secondary); font-size: 0.92rem; line-height: 1.65; margin: 0;">
+              Query strings store key-value pairs after <code>?</code>, separated by <code>&amp;</code>. Many APIs and filters use repeated keys—such as <code>?tag=js&amp;tag=web</code>—to pass multiple values. Unlike simple key-value objects that overwrite duplicate keys, URL Lab preserves every repeated parameter row during editing and reconstruction.
+            </p>
+          </div>
+
+          <!-- URL Encoding, Decoding & Normalization -->
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px;">
+            <div>
+              <h2 style="font-size: 1.45rem; font-weight: 700; margin-bottom: 14px; color: var(--text-primary);">URL Encoding and Decoding</h2>
+              <p style="color: var(--text-secondary); font-size: 0.92rem; line-height: 1.65; margin: 0;">
+                Special characters such as spaces, <code>&amp;</code>, <code>=</code>, and non-ASCII text must be percent-encoded so they are not misinterpreted as URL delimiters. URL Lab lets you encode and decode strings using <code>encodeURIComponent</code> or <code>encodeURI</code>.
+              </p>
+            </div>
+            <div>
+              <h2 style="font-size: 1.45rem; font-weight: 700; margin-bottom: 14px; color: var(--text-primary);">URL Normalization</h2>
+              <p style="color: var(--text-secondary); font-size: 0.92rem; line-height: 1.65; margin: 0;">
+                The Normalizer tab applies specific, selectable transformations: lowercasing the hostname and protocol, removing default ports (<code>80</code> for HTTP, <code>443</code> for HTTPS), removing the <code>#hash</code> fragment, and stripping common tracking parameters (<code>utm_*</code>, <code>fbclid</code>, <code>gclid</code>).
+              </p>
+            </div>
+          </div>
+
+          <!-- Privacy and Local Processing -->
+          <div>
+            <h2 style="font-size: 1.45rem; font-weight: 700; margin-bottom: 14px; color: var(--text-primary);">Privacy and Local Processing</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px;">
+              <div style="padding: 20px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);">
+                <h3 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">Zero Remote Requests</h3>
+                <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">URL parsing, editing, encoding, decoding, and normalization run locally in your browser. User-entered URLs are not sent to any external API.</p>
+              </div>
+              <div style="padding: 20px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);">
+                <h3 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">No Target URL Fetching</h3>
+                <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">URL Lab inspects the URL string itself and never fetches or pings the target URL.</p>
+              </div>
+              <div style="padding: 20px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);">
+                <h3 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">Duplicate Key Preservation</h3>
+                <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">Preserves repeated query parameters without key collisions or data loss.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Frequently Asked Questions -->
+          <div>
+            <h2 style="font-size: 1.45rem; font-weight: 700; margin-bottom: 16px; color: var(--text-primary);">Frequently Asked Questions</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px;">
+              <div style="padding: 18px; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md);">
+                <h3 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">What is a URL parser?</h3>
+                <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">A URL parser splits a web address into its structural components (protocol, host, port, path, query parameters, and hash) so you can inspect or modify them cleanly.</p>
+              </div>
+              <div style="padding: 18px; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md);">
+                <h3 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">Can I edit URL query parameters online?</h3>
+                <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">Yes. You can add, edit, duplicate, and delete query parameters in the table and immediately copy the rebuilt URL.</p>
+              </div>
+              <div style="padding: 18px; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md);">
+                <h3 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">Does URL Lab preserve duplicate query parameters?</h3>
+                <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">Yes. Repeated keys such as <code>?id=1&amp;id=2</code> are preserved as separate rows.</p>
+              </div>
+              <div style="padding: 18px; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md);">
+                <h3 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">What is the difference between URL encoding and decoding?</h3>
+                <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">Encoding converts reserved or special characters into <code>%XX</code> sequences for safe transport, while decoding converts <code>%XX</code> sequences back into readable characters.</p>
+              </div>
+              <div style="padding: 18px; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md);">
+                <h3 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">Does URL Lab send my URLs to a server?</h3>
+                <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">No. All parsing, editing, and encoding happen locally in your browser.</p>
+              </div>
+              <div style="padding: 18px; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md);">
+                <h3 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">Can URL Lab check HTTP status codes or redirects?</h3>
+                <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">No. HTTP status checking and redirect tracing are not supported because URL Lab does not make network requests.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Related Developer Tools -->
+          <div>
+            <h2 style="font-size: 1.45rem; font-weight: 700; margin-bottom: 14px; color: var(--text-primary);">Related Developer Tools</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px;">
+              <a href="https://moiryx.github.io/tools/jwt-inspector/" style="padding: 18px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); text-decoration: none; display: block;">
+                <h3 style="font-size: 0.98rem; margin-bottom: 4px; color: var(--accent-light);">JWT Inspector</h3>
+                <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5; margin: 0;">Decode JWT tokens found in OAuth/OIDC redirect URLs.</p>
+              </a>
+              <a href="https://moiryx.github.io/tools/json-doctor/" style="padding: 18px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); text-decoration: none; display: block;">
+                <h3 style="font-size: 0.98rem; margin-bottom: 4px; color: var(--accent-light);">JSON Doctor</h3>
+                <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5; margin: 0;">Format and validate JSON payloads extracted from query parameters.</p>
+              </a>
+              <a href="https://moiryx.github.io/tools/textforge/" style="padding: 18px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); text-decoration: none; display: block;">
+                <h3 style="font-size: 0.98rem; margin-bottom: 4px; color: var(--accent-light);">TextForge</h3>
+                <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5; margin: 0;">Clean, sort, and encode multi-line text and URL lists.</p>
+              </a>
+            </div>
+          </div>
+        </section>
       </div>
     </main>
 
