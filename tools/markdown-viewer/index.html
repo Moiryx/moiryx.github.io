@@ -5,15 +5,36 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#090a0f">
   
-  <title>Markdown Viewer — Live GFM Editor & Clean HTML Exporter | Moiryx Labs</title>
-  <meta name="description" content="Fast, privacy-first browser-native Markdown editor and live preview tool. Full GitHub-Flavored Markdown support, syntax highlighting, and zero server transmission.">
+  <title>Markdown Viewer &amp; Online Markdown Editor with Live Preview | Moiryx Labs</title>
+  <meta name="description" content="Write, edit, and preview GitHub-Flavored Markdown online with live split-screen rendering and code syntax highlighting. Free, private, and processed entirely in your browser.">
+  <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://moiryx.github.io/tools/markdown-viewer/">
 
   <!-- Open Graph -->
+  <meta property="og:site_name" content="Moiryx Labs">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://moiryx.github.io/tools/markdown-viewer/">
-  <meta property="og:title" content="Markdown Viewer — Live GFM Editor & Clean HTML Exporter | Moiryx Labs">
-  <meta property="og:description" content="Fast, privacy-first browser-native Markdown editor and live preview tool. Full GitHub-Flavored Markdown support with syntax highlighting.">
+  <meta property="og:title" content="Markdown Viewer &amp; Online Markdown Editor with Live Preview | Moiryx Labs">
+  <meta property="og:description" content="Write, edit, and preview GitHub-Flavored Markdown online with live split-screen rendering and code syntax highlighting. Free, private, and processed entirely in your browser.">
+  <meta property="og:image" content="https://moiryx.github.io/assets/images/logo.png">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Markdown Viewer &amp; Online Markdown Editor with Live Preview | Moiryx Labs">
+  <meta name="twitter:description" content="Write, edit, and preview GitHub-Flavored Markdown online with live split-screen rendering and code syntax highlighting. Free, private, and processed entirely in your browser.">
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Moiryx Labs Markdown Viewer",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Web Browser",
+    "url": "https://moiryx.github.io/tools/markdown-viewer/",
+    "description": "Write, edit, and preview GitHub-Flavored Markdown online with live split-screen rendering and code syntax highlighting. Processed locally in your browser."
+  }
+  </script>
 
   <!-- Favicon / Branding -->
   <link rel="icon" type="image/x-icon" href="/assets/images/favicon.ico">
@@ -64,11 +85,11 @@
         <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: 24px; padding-bottom: 20px; border-bottom: 1px solid var(--border-subtle);">
           <div>
             <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 10px;">
-              <h1 style="font-size: clamp(1.8rem, 4vw, 2.4rem); font-weight: 800; letter-spacing: -0.03em;">Markdown Viewer</h1>
+              <h1 style="font-size: clamp(1.8rem, 4vw, 2.4rem); font-weight: 800; letter-spacing: -0.03em;">Markdown Viewer &amp; Live Editor</h1>
               <span class="tool-badge ready">Available</span>
             </div>
             <p style="color: var(--text-secondary); max-width: 720px; font-size: 1.02rem; line-height: 1.6;">
-              Live GitHub-Flavored Markdown editor and renderer with syntax highlighting, sanitization, and instant export.
+              Write, edit, and preview Markdown instantly with Moiryx Labs' free online Markdown editor. Work with GitHub-Flavored Markdown, view rendered output in real time, and highlight code blocks without uploading your content to a server.
             </p>
           </div>
 
@@ -158,21 +179,168 @@
           </div>
         </div>
 
-        <!-- Privacy & Specification Guarantee -->
-        <div style="margin-top: 48px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px;">
-          <div style="padding: 20px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);">
-            <h4 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">Zero Data Collection</h4>
-            <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">All parsing and syntax highlighting execute in browser memory. Documents are never stored or sent anywhere.</p>
+        <!-- SEO & Documentation Sections -->
+        <section style="margin-top: 56px; display: flex; flex-direction: column; gap: 40px;">
+          <!-- Key Features -->
+          <div>
+            <h2 style="font-size: 1.45rem; font-weight: 700; margin-bottom: 14px; color: var(--text-primary);">Key Features of Our Online Markdown Editor</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px;">
+              <div style="padding: 20px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);">
+                <h3 style="font-size: 0.98rem; margin-bottom: 6px; color: var(--text-primary);">Live Editing &amp; View Modes</h3>
+                <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.55;">Switch between Split, Editor-only, and Preview-only modes with debounced real-time rendering and live character, word, and line counters.</p>
+              </div>
+              <div style="padding: 20px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);">
+                <h3 style="font-size: 0.98rem; margin-bottom: 6px; color: var(--text-primary);">GitHub-Flavored Markdown</h3>
+                <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.55;">Full GFM support including headings, tables, task lists, blockquotes, links, strikethrough, and fenced code blocks.</p>
+              </div>
+              <div style="padding: 20px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);">
+                <h3 style="font-size: 0.98rem; margin-bottom: 6px; color: var(--text-primary);">Syntax Highlighting &amp; Code Copy</h3>
+                <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.55;">Automatic language detection and GitHub Dark syntax highlighting for code blocks, complete with one-click copy buttons.</p>
+              </div>
+              <div style="padding: 20px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);">
+                <h3 style="font-size: 0.98rem; margin-bottom: 6px; color: var(--text-primary);">Toolbar, Shortcuts &amp; .md Export</h3>
+                <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.55;">Format text with the toolbar or keyboard shortcuts, copy your Markdown source, or download it directly as a <code>.md</code> file.</p>
+              </div>
+            </div>
           </div>
-          <div style="padding: 20px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);">
-            <h4 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">XSS Sanitization</h4>
-            <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">Sanitized via DOMPurify to strip script tags, event handlers, and unsafe URL protocols before rendering.</p>
+
+          <!-- Supported Markdown Syntax -->
+          <div>
+            <h2 style="font-size: 1.45rem; font-weight: 700; margin-bottom: 14px; color: var(--text-primary);">Supported Markdown Syntax</h2>
+            <p style="color: var(--text-secondary); font-size: 0.92rem; line-height: 1.6; margin-bottom: 16px;">The editor supports standard Markdown and GitHub-Flavored Markdown (GFM) elements:</p>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; font-size: 0.86rem;">
+              <div style="padding: 14px; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md);">
+                <strong style="color: var(--text-primary);">Headings:</strong> <code style="color: var(--accent-light);"># H1</code>, <code style="color: var(--accent-light);">## H2</code>, <code style="color: var(--accent-light);">### H3</code>
+              </div>
+              <div style="padding: 14px; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md);">
+                <strong style="color: var(--text-primary);">Emphasis:</strong> <code style="color: var(--accent-light);">**bold**</code>, <code style="color: var(--accent-light);">*italic*</code>, <code style="color: var(--accent-light);">~~strike~~</code>
+              </div>
+              <div style="padding: 14px; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md);">
+                <strong style="color: var(--text-primary);">Lists:</strong> <code style="color: var(--accent-light);">- item</code>, <code style="color: var(--accent-light);">1. item</code>, <code style="color: var(--accent-light);">- [x] task</code>
+              </div>
+              <div style="padding: 14px; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md);">
+                <strong style="color: var(--text-primary);">Links &amp; Quotes:</strong> <code style="color: var(--accent-light);">[title](url)</code>, <code style="color: var(--accent-light);">&gt; quote</code>
+              </div>
+              <div style="padding: 14px; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md);">
+                <strong style="color: var(--text-primary);">Code:</strong> <code style="color: var(--accent-light);">`inline`</code> and <code style="color: var(--accent-light);">```lang ... ```</code>
+              </div>
+              <div style="padding: 14px; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md);">
+                <strong style="color: var(--text-primary);">Tables:</strong> <code style="color: var(--accent-light);">| Col 1 | Col 2 |</code> with <code style="color: var(--accent-light);">| --- | --- |</code>
+              </div>
+            </div>
           </div>
-          <div style="padding: 20px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);">
-            <h4 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">Offline Capability</h4>
-            <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">All rendering libraries are locally hosted in <code>/assets/vendor/</code> without external CDN runtime dependencies.</p>
+
+          <!-- How to Use & Keyboard Shortcuts -->
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px;">
+            <div>
+              <h2 style="font-size: 1.45rem; font-weight: 700; margin-bottom: 14px; color: var(--text-primary);">How to Use the Markdown Editor</h2>
+              <ol style="color: var(--text-secondary); font-size: 0.92rem; line-height: 1.7; padding-left: 20px; margin: 0;">
+                <li>Enter or paste your Markdown into the left editor pane.</li>
+                <li>Watch the live preview on the right update automatically.</li>
+                <li>Switch between Split, Editor, and Preview modes as needed.</li>
+                <li>Use the formatting toolbar or keyboard shortcuts to style text.</li>
+                <li>Copy your Markdown source or download it as a <code>.md</code> file.</li>
+              </ol>
+            </div>
+
+            <div>
+              <h2 style="font-size: 1.45rem; font-weight: 700; margin-bottom: 14px; color: var(--text-primary);">Keyboard Shortcuts</h2>
+              <p style="color: var(--text-muted); font-size: 0.84rem; margin-bottom: 10px;">Use <code>Cmd</code> instead of <code>Ctrl</code> on macOS.</p>
+              <table style="width: 100%; border-collapse: collapse; font-size: 0.88rem; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); overflow: hidden;">
+                <thead>
+                  <tr style="background: var(--bg-secondary); text-align: left;">
+                    <th style="padding: 10px 14px; border-bottom: 1px solid var(--border-subtle); color: var(--text-primary);">Action</th>
+                    <th style="padding: 10px 14px; border-bottom: 1px solid var(--border-subtle); color: var(--text-primary);">Shortcut</th>
+                  </tr>
+                </thead>
+                <tbody style="color: var(--text-secondary);">
+                  <tr><td style="padding: 8px 14px; border-bottom: 1px solid var(--border-subtle);">Bold</td><td style="padding: 8px 14px; border-bottom: 1px solid var(--border-subtle);"><code>Ctrl/Cmd + B</code></td></tr>
+                  <tr><td style="padding: 8px 14px; border-bottom: 1px solid var(--border-subtle);">Italic</td><td style="padding: 8px 14px; border-bottom: 1px solid var(--border-subtle);"><code>Ctrl/Cmd + I</code></td></tr>
+                  <tr><td style="padding: 8px 14px; border-bottom: 1px solid var(--border-subtle);">Insert link</td><td style="padding: 8px 14px; border-bottom: 1px solid var(--border-subtle);"><code>Ctrl/Cmd + K</code></td></tr>
+                  <tr><td style="padding: 8px 14px; border-bottom: 1px solid var(--border-subtle);">Copy Markdown</td><td style="padding: 8px 14px; border-bottom: 1px solid var(--border-subtle);"><code>Ctrl/Cmd + Shift + C</code></td></tr>
+                  <tr><td style="padding: 8px 14px;">Indent (2 spaces)</td><td style="padding: 8px 14px;"><code>Tab</code></td></tr>
+                </tbody>
+              </table>
+            </div>
           </div>
-        </div>
+
+          <!-- Privacy and Security -->
+          <div>
+            <h2 style="font-size: 1.45rem; font-weight: 700; margin-bottom: 14px; color: var(--text-primary);">Privacy and Security</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px;">
+              <div style="padding: 20px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);">
+                <h3 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">Local Browser Processing</h3>
+                <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">Markdown parsing and syntax highlighting execute locally in your browser. The application does not transmit your content to a backend server.</p>
+              </div>
+              <div style="padding: 20px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);">
+                <h3 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">XSS Sanitization</h3>
+                <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">Rendered HTML is sanitized with DOMPurify to strip script tags, unsafe attributes, and dangerous URL protocols before display.</p>
+              </div>
+              <div style="padding: 20px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);">
+                <h3 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">Locally Hosted Libraries</h3>
+                <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">All rendering dependencies (<code>marked</code>, <code>DOMPurify</code>, and <code>highlight.js</code>) are hosted in <code>/assets/vendor/</code> without external CDN calls.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Frequently Asked Questions -->
+          <div>
+            <h2 style="font-size: 1.45rem; font-weight: 700; margin-bottom: 16px; color: var(--text-primary);">Frequently Asked Questions</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px;">
+              <div style="padding: 18px; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md);">
+                <h3 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">Is this Markdown editor free to use?</h3>
+                <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">Yes, it is free to use in your browser with no account or sign-up required.</p>
+              </div>
+              <div style="padding: 18px; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md);">
+                <h3 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">Can I preview Markdown online?</h3>
+                <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">Yes. Paste or type Markdown into the editor to see the rendered output immediately in Split or Preview mode.</p>
+              </div>
+              <div style="padding: 18px; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md);">
+                <h3 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">Does the editor support GitHub-Flavored Markdown?</h3>
+                <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">Yes, GFM features such as tables, task lists, strikethrough, and fenced code blocks are enabled.</p>
+              </div>
+              <div style="padding: 18px; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md);">
+                <h3 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">Does the Markdown preview update automatically?</h3>
+                <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">Yes, the preview updates automatically as you type.</p>
+              </div>
+              <div style="padding: 18px; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md);">
+                <h3 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">Can I download my Markdown file?</h3>
+                <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">Yes, click the Download button in the toolbar to save your document as <code>document.md</code>.</p>
+              </div>
+              <div style="padding: 18px; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md);">
+                <h3 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">Is my Markdown content uploaded to a server?</h3>
+                <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">No. All rendering and sanitization happen locally in your browser memory.</p>
+              </div>
+              <div style="padding: 18px; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md);">
+                <h3 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">Does the editor support syntax highlighting?</h3>
+                <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">Yes, fenced code blocks in the preview are syntax-highlighted automatically using Highlight.js.</p>
+              </div>
+              <div style="padding: 18px; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md);">
+                <h3 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">Can I export the rendered Markdown as HTML?</h3>
+                <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">Currently, the tool supports copying and downloading the Markdown source as a <code>.md</code> file, not exporting rendered HTML.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Related Developer Tools -->
+          <div>
+            <h2 style="font-size: 1.45rem; font-weight: 700; margin-bottom: 14px; color: var(--text-primary);">Related Developer Tools</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px;">
+              <a href="https://moiryx.github.io/tools/textforge/" style="padding: 18px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); text-decoration: none; display: block;">
+                <h3 style="font-size: 0.98rem; margin-bottom: 4px; color: var(--accent-light);">TextForge</h3>
+                <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5; margin: 0;">Text transformation and formatting.</p>
+              </a>
+              <a href="https://moiryx.github.io/tools/difflens/" style="padding: 18px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); text-decoration: none; display: block;">
+                <h3 style="font-size: 0.98rem; margin-bottom: 4px; color: var(--accent-light);">DiffLens</h3>
+                <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5; margin: 0;">Compare text and code.</p>
+              </a>
+              <a href="https://moiryx.github.io/tools/tokenlens/" style="padding: 18px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); text-decoration: none; display: block;">
+                <h3 style="font-size: 0.98rem; margin-bottom: 4px; color: var(--accent-light);">TokenLens</h3>
+                <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5; margin: 0;">Analyze text and AI token usage.</p>
+              </a>
+            </div>
+          </div>
+        </section>
       </div>
     </main>
 
