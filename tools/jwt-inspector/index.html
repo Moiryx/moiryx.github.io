@@ -5,15 +5,37 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#090a0f">
   
-  <title>JWT Inspector — Decode & Inspect JSON Web Tokens Locally | Moiryx Labs</title>
-  <meta name="description" content="Decode JWT headers and payloads, inspect claims and expiration timestamps locally. 100% private, zero uploads, zero tracking.">
+  <title>JWT Decoder Online — Inspect JSON Web Token Claims &amp; Expiration | Moiryx Labs</title>
+  <meta name="description" content="Decode JWT headers and payloads online, inspect registered claims, and check expiration timestamps. Private, browser-based processing with no token uploads.">
+  <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://moiryx.github.io/tools/jwt-inspector/">
 
   <!-- Open Graph -->
+  <meta property="og:site_name" content="Moiryx Labs">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://moiryx.github.io/tools/jwt-inspector/">
-  <meta property="og:title" content="JWT Inspector — Decode & Inspect JSON Web Tokens Locally | Moiryx Labs">
-  <meta property="og:description" content="Decode JWT headers and payloads, inspect claims and expiration timestamps locally. 100% private, zero uploads.">
+  <meta property="og:title" content="JWT Decoder Online — Inspect JSON Web Token Claims &amp; Expiration | Moiryx Labs">
+  <meta property="og:description" content="Decode JWT headers and payloads online, inspect registered claims, and check expiration timestamps. Private, browser-based processing with no token uploads.">
+  <meta property="og:image" content="https://moiryx.github.io/assets/images/logo.png">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="JWT Decoder Online — Inspect JSON Web Token Claims &amp; Expiration | Moiryx Labs">
+  <meta name="twitter:description" content="Decode JWT headers and payloads online, inspect registered claims, and check expiration timestamps. Private, browser-based processing with no token uploads.">
+  <meta name="twitter:image" content="https://moiryx.github.io/assets/images/logo.png">
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "JWT Inspector",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Any, through a modern browser",
+    "url": "https://moiryx.github.io/tools/jwt-inspector/",
+    "description": "A browser-based JWT decoder and claims inspector."
+  }
+  </script>
 
   <!-- Favicon / Branding -->
   <link rel="icon" type="image/x-icon" href="/assets/images/favicon.ico">
@@ -69,7 +91,7 @@
         <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: 24px; padding-bottom: 20px; border-bottom: 1px solid var(--border-subtle);">
           <div>
             <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 10px;">
-              <h1 style="font-size: clamp(1.8rem, 4vw, 2.4rem); font-weight: 800; letter-spacing: -0.03em;">JWT Inspector</h1>
+              <h1 style="font-size: clamp(1.8rem, 4vw, 2.4rem); font-weight: 800; letter-spacing: -0.03em;">JWT Decoder &amp; Claims Inspector</h1>
               <span class="tool-badge ready">Available</span>
             </div>
             <p style="color: var(--text-secondary); max-width: 720px; font-size: 1.02rem; line-height: 1.6;">
@@ -243,21 +265,158 @@
         <!-- Toast Notifications Container -->
         <div class="jwt-toast-container" id="jwtToastContainer"></div>
 
-        <!-- Privacy & Specification Guarantees -->
-        <div style="margin-top: 48px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px;">
-          <div style="padding: 20px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);">
-            <h4 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">Zero Data Collection</h4>
-            <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">Tokens and credentials are processed strictly in browser memory. No network requests, telemetry, or storage.</p>
+        <!-- SEO & Documentation Sections -->
+        <section style="margin-top: 56px; display: flex; flex-direction: column; gap: 40px;">
+          <!-- Key Features -->
+          <div>
+            <h2 style="font-size: 1.45rem; font-weight: 700; margin-bottom: 14px; color: var(--text-primary);">Key Features</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px;">
+              <div style="padding: 20px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);">
+                <h3 style="font-size: 0.98rem; margin-bottom: 6px; color: var(--text-primary);">Header &amp; Payload Decoding</h3>
+                <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.55;">Decodes Base64URL-encoded JWT header and payload segments with UTF-8 multi-byte character support and clear color-coded visualization.</p>
+              </div>
+              <div style="padding: 20px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);">
+                <h3 style="font-size: 0.98rem; margin-bottom: 6px; color: var(--text-primary);">Registered Claims &amp; Timestamps</h3>
+                <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.55;">Inspects standard claims and interprets <code>exp</code> (expiration) and <code>nbf</code> (not-before) timestamps into human-readable dates and relative time.</p>
+              </div>
+              <div style="padding: 20px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);">
+                <h3 style="font-size: 0.98rem; margin-bottom: 6px; color: var(--text-primary);">Malformed Token Error Handling</h3>
+                <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.55;">Detects missing segments, invalid Base64URL encoding, or malformed JSON payloads and displays clear diagnostic messages.</p>
+              </div>
+              <div style="padding: 20px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);">
+                <h3 style="font-size: 0.98rem; margin-bottom: 6px; color: var(--text-primary);">Local Browser Processing</h3>
+                <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.55;">All decoding runs locally in your browser without sending tokens to external APIs, with quick copy, clear, and sample-loading utilities.</p>
+              </div>
+            </div>
           </div>
-          <div style="padding: 20px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);">
-            <h4 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">Safe Base64URL Decoding</h4>
-            <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">Handles padding corrections and UTF-8 multi-byte characters accurately without corrupting non-ASCII claims.</p>
+
+          <!-- How to Decode a JWT -->
+          <div>
+            <h2 style="font-size: 1.45rem; font-weight: 700; margin-bottom: 14px; color: var(--text-primary);">How to Decode a JWT</h2>
+            <ol style="color: var(--text-secondary); font-size: 0.92rem; line-height: 1.7; padding-left: 20px; margin: 0;">
+              <li>Paste a JSON Web Token into the input area (or load the built-in sample token).</li>
+              <li>Decode and inspect the formatted JSON header and payload.</li>
+              <li>Review the registered claims table and expiration/not-before timestamps.</li>
+              <li>Inspect the raw Base64URL-encoded signature segment.</li>
+            </ol>
           </div>
-          <div style="padding: 20px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);">
-            <h4 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">Decoder vs Verifier Clarity</h4>
-            <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">Clearly distinguishes token decoding from cryptographic signature verification, preventing false trust assumptions.</p>
+
+          <!-- JWT Structure -->
+          <div>
+            <h2 style="font-size: 1.45rem; font-weight: 700; margin-bottom: 14px; color: var(--text-primary);">JWT Structure: Header, Payload &amp; Signature</h2>
+            <p style="color: var(--text-secondary); font-size: 0.92rem; line-height: 1.65; margin-bottom: 12px;">
+              A compact JSON Web Token consists of three Base64URL-encoded parts separated by dots: <code>header.payload.signature</code>.
+            </p>
+            <ul style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.7; padding-left: 20px; margin: 0;">
+              <li><strong>Header:</strong> JSON metadata typically specifying the token type (<code>typ</code>) and signing algorithm (<code>alg</code>).</li>
+              <li><strong>Payload:</strong> JSON object containing claims about the subject, issuer, audience, and timestamps.</li>
+              <li><strong>Signature:</strong> Encoded cryptographic signature generated by the issuer. Displaying this segment does not verify it.</li>
+            </ul>
           </div>
-        </div>
+
+          <!-- Understanding Registered JWT Claims -->
+          <div>
+            <h2 style="font-size: 1.45rem; font-weight: 700; margin-bottom: 14px; color: var(--text-primary);">Understanding Registered JWT Claims</h2>
+            <p style="color: var(--text-secondary); font-size: 0.92rem; line-height: 1.6; margin-bottom: 14px;">
+              JWT Inspector highlights standard registered claims defined in RFC 7519:
+            </p>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; font-size: 0.86rem;">
+              <div style="padding: 12px 14px; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md);"><code style="color: var(--accent-light);">iss</code> — Issuer of the token</div>
+              <div style="padding: 12px 14px; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md);"><code style="color: var(--accent-light);">sub</code> — Subject (user or entity ID)</div>
+              <div style="padding: 12px 14px; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md);"><code style="color: var(--accent-light);">aud</code> — Intended audience</div>
+              <div style="padding: 12px 14px; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md);"><code style="color: var(--accent-light);">exp</code> — Expiration time (Unix seconds)</div>
+              <div style="padding: 12px 14px; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md);"><code style="color: var(--accent-light);">nbf</code> — Not-before time (Unix seconds)</div>
+              <div style="padding: 12px 14px; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md);"><code style="color: var(--accent-light);">iat</code> — Issued-at timestamp (informational)</div>
+              <div style="padding: 12px 14px; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md);"><code style="color: var(--accent-light);">jti</code> — Unique JWT identifier</div>
+            </div>
+          </div>
+
+          <!-- Decoding vs. Signature Verification -->
+          <div style="padding: 22px; background: rgba(245, 158, 11, 0.06); border: 1px solid rgba(245, 158, 11, 0.25); border-radius: var(--radius-lg);">
+            <h2 style="font-size: 1.35rem; font-weight: 700; margin-bottom: 10px; color: var(--text-primary);">Decoding vs. Signature Verification</h2>
+            <p style="color: var(--text-secondary); font-size: 0.92rem; line-height: 1.65; margin-bottom: 10px;">
+              Decoding Base64URL-encoded JWT segments is <strong>not</strong> cryptographic verification. Anyone can decode or craft a JWT header and payload without knowing the signing key.
+            </p>
+            <ul style="color: var(--text-secondary); font-size: 0.88rem; line-height: 1.65; padding-left: 20px; margin: 0;">
+              <li>JWT Inspector <strong>does not verify signatures</strong>; the signature segment is displayed as encoded text only.</li>
+              <li>Decoded header and payload data must be treated as untrusted input until independently verified with your server's keys.</li>
+              <li>A decoded token is not proof of authenticity, integrity, or authorization.</li>
+            </ul>
+          </div>
+
+          <!-- Privacy and Client-Side Processing -->
+          <div>
+            <h2 style="font-size: 1.45rem; font-weight: 700; margin-bottom: 14px; color: var(--text-primary);">Privacy and Client-Side Processing</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px;">
+              <div style="padding: 20px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);">
+                <h3 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">Zero Token Uploads</h3>
+                <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">JWT decoding and claim inspection run locally in your browser. This tool does not transmit tokens to external APIs.</p>
+              </div>
+              <div style="padding: 20px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);">
+                <h3 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">Safe Base64URL Decoding</h3>
+                <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">Handles padding corrections and UTF-8 multi-byte characters accurately without corrupting non-ASCII claims.</p>
+              </div>
+              <div style="padding: 20px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);">
+                <h3 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">Decoder vs. Verifier Clarity</h3>
+                <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">Clearly distinguishes token decoding from cryptographic signature verification to prevent false trust assumptions.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Frequently Asked Questions -->
+          <div>
+            <h2 style="font-size: 1.45rem; font-weight: 700; margin-bottom: 16px; color: var(--text-primary);">Frequently Asked Questions</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px;">
+              <div style="padding: 18px; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md);">
+                <h3 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">What is a JWT?</h3>
+                <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">A JSON Web Token (JWT) is a compact, URL-safe token format (<code>header.payload.signature</code>) used to represent claims between parties.</p>
+              </div>
+              <div style="padding: 18px; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md);">
+                <h3 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">How do I decode a JWT online?</h3>
+                <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">Paste your token into the input box above to immediately view the decoded JSON header, payload, and registered claims.</p>
+              </div>
+              <div style="padding: 18px; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md);">
+                <h3 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">Can I inspect JWT expiration?</h3>
+                <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">Yes. JWT Inspector reads <code>exp</code> and <code>nbf</code> Unix timestamps and shows whether the token appears active or expired based on your local clock.</p>
+              </div>
+              <div style="padding: 18px; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md);">
+                <h3 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">Does decoding a JWT verify its signature?</h3>
+                <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">No. Decoding only reads Base64URL-encoded data; it does not check cryptographic signatures.</p>
+              </div>
+              <div style="padding: 18px; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md);">
+                <h3 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">Does JWT Inspector upload my token?</h3>
+                <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">No. All decoding happens locally in your browser without sending tokens to any backend server.</p>
+              </div>
+              <div style="padding: 18px; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md);">
+                <h3 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">Can JWT Inspector verify signed JWTs?</h3>
+                <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">No. HMAC, RSA, ECDSA, and JWK/JWKS signature verification are not supported.</p>
+              </div>
+              <div style="padding: 18px; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md);">
+                <h3 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">Does JWT Inspector support encrypted JWE tokens?</h3>
+                <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">No. Only standard 3-part JWS/JWT tokens are decoded; JWE decryption is not supported.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Related Developer Tools -->
+          <div>
+            <h2 style="font-size: 1.45rem; font-weight: 700; margin-bottom: 14px; color: var(--text-primary);">Related Developer Tools</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px;">
+              <a href="https://moiryx.github.io/tools/json-doctor/" style="padding: 18px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); text-decoration: none; display: block;">
+                <h3 style="font-size: 0.98rem; margin-bottom: 4px; color: var(--accent-light);">JSON Doctor</h3>
+                <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5; margin: 0;">Format and inspect decoded JSON header or payload data.</p>
+              </a>
+              <a href="https://moiryx.github.io/tools/textforge/" style="padding: 18px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); text-decoration: none; display: block;">
+                <h3 style="font-size: 0.98rem; margin-bottom: 4px; color: var(--accent-light);">TextForge</h3>
+                <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5; margin: 0;">Base64 and URL encoding/decoding utilities.</p>
+              </a>
+              <a href="https://moiryx.github.io/tools/url-lab/" style="padding: 18px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); text-decoration: none; display: block;">
+                <h3 style="font-size: 0.98rem; margin-bottom: 4px; color: var(--accent-light);">URL Lab</h3>
+                <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5; margin: 0;">Inspect OAuth/OIDC redirect URLs and query parameters.</p>
+              </a>
+            </div>
+          </div>
+        </section>
       </div>
     </main>
 
