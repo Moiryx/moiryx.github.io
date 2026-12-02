@@ -5,15 +5,37 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#090a0f">
   
-  <title>SVGLab — Vector SVG Minifier, Optimizer & Real-Time Inspector | Moiryx Labs</title>
-  <meta name="description" content="Interactive browser-native SVG editor, optimizer, minifier, sprite generator, and real-time path inspection canvas. 100% private and client-side.">
+  <title>SVG Editor Online — Preview, Optimize &amp; Inspect SVG Files | Moiryx Labs</title>
+  <meta name="description" content="Edit, preview, optimize, and inspect SVG files online with practical tools for working with vector graphics. Free, private, and processed in your browser.">
+  <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://moiryx.github.io/tools/svglab/">
 
   <!-- Open Graph -->
+  <meta property="og:site_name" content="Moiryx Labs">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://moiryx.github.io/tools/svglab/">
-  <meta property="og:title" content="SVGLab — Vector SVG Minifier, Optimizer & Real-Time Inspector | Moiryx Labs">
-  <meta property="og:description" content="Interactive browser-native SVG editor, optimizer, minifier, sprite generator, and real-time path inspection canvas. 100% client-side.">
+  <meta property="og:title" content="SVG Editor Online — Preview, Optimize &amp; Inspect SVG Files | Moiryx Labs">
+  <meta property="og:description" content="Edit, preview, optimize, and inspect SVG files online with practical tools for working with vector graphics. Free, private, and processed in your browser.">
+  <meta property="og:image" content="https://moiryx.github.io/assets/images/logo.png">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="SVG Editor Online — Preview, Optimize &amp; Inspect SVG Files | Moiryx Labs">
+  <meta name="twitter:description" content="Edit, preview, optimize, and inspect SVG files online with practical tools for working with vector graphics. Free, private, and processed in your browser.">
+  <meta name="twitter:image" content="https://moiryx.github.io/assets/images/logo.png">
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "SVGLab",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Web browser",
+    "url": "https://moiryx.github.io/tools/svglab/",
+    "description": "Edit SVG code, preview vector graphics, optimize and minify SVG markup, inspect structure and paths, and generate SVG sprites in your browser."
+  }
+  </script>
 
   <!-- Favicon / Branding -->
   <link rel="icon" type="image/x-icon" href="/assets/images/favicon.ico">
@@ -69,7 +91,7 @@
         <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: 24px; padding-bottom: 20px; border-bottom: 1px solid var(--border-subtle);">
           <div>
             <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 10px;">
-              <h1 style="font-size: clamp(1.8rem, 4vw, 2.4rem); font-weight: 800; letter-spacing: -0.03em;">SVGLab</h1>
+              <h1 style="font-size: clamp(1.8rem, 4vw, 2.4rem); font-weight: 800; letter-spacing: -0.03em;">Online SVG Editor, Viewer &amp; Optimizer</h1>
               <span class="tool-badge ready">Available</span>
             </div>
             <p style="color: var(--text-secondary); max-width: 720px; font-size: 1.02rem; line-height: 1.6;">
@@ -581,21 +603,136 @@
           </div>
         </div>
 
-        <!-- Privacy & Specification Guarantee Cards -->
-        <div style="margin-top: 48px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px;">
-          <div style="padding: 20px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);">
-            <h4 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">Zero Data Collection</h4>
-            <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">All SVG parsing, sanitization, optimization, and sprite generation executes strictly in your browser.</p>
+        <!-- SEO & Documentation Sections -->
+        <section style="margin-top: 56px; display: flex; flex-direction: column; gap: 40px;">
+          <!-- SVG Lab Features -->
+          <div>
+            <h2 style="font-size: 1.45rem; font-weight: 700; margin-bottom: 14px; color: var(--text-primary);">SVG Lab Features</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px;">
+              <div style="padding: 20px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);">
+                <h3 style="font-size: 0.98rem; margin-bottom: 6px; color: var(--text-primary);">SVG Code Editor &amp; Live Preview</h3>
+                <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.55;">Edit raw SVG markup with real-time rendering, zoom controls, pretty-print formatting, and minification. (Note: SVG Lab is a code-based SVG editor and inspector, not a full freehand vector illustration suite.)</p>
+              </div>
+              <div style="padding: 20px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);">
+                <h3 style="font-size: 0.98rem; margin-bottom: 6px; color: var(--text-primary);">SVG Optimization</h3>
+                <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.55;">Reduce SVG file size using configurable optimization rules and compare original vs. optimized byte counts.</p>
+              </div>
+              <div style="padding: 20px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);">
+                <h3 style="font-size: 0.98rem; margin-bottom: 6px; color: var(--text-primary);">Structure, Path &amp; Sprite Tools</h3>
+                <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.55;">Inspect element tag breakdowns, color palettes, element IDs, individual <code>&lt;path&gt;</code> data, and combine multiple SVGs into an SVG <code>&lt;symbol&gt;</code> sprite.</p>
+              </div>
+            </div>
           </div>
-          <div style="padding: 20px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);">
-            <h4 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">Safe DOM Sanitization</h4>
-            <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">Untrusted scripts, active event handlers, and malicious URI schemes are neutralized automatically before rendering.</p>
+
+          <!-- How to Use SVG Lab -->
+          <div>
+            <h2 style="font-size: 1.45rem; font-weight: 700; margin-bottom: 14px; color: var(--text-primary);">How to Use SVG Lab</h2>
+            <ol style="color: var(--text-secondary); font-size: 0.92rem; line-height: 1.7; padding-left: 20px; margin: 0;">
+              <li>Paste SVG markup into the editor, upload an <code>.svg</code> file, or load a sample graphic.</li>
+              <li>Inspect the live preview with zoom and background controls.</li>
+              <li>Switch to <strong>Optimizer</strong> to minify or clean markup, or <strong>Inspector</strong> / <strong>Path Inspector</strong> to analyze elements and paths.</li>
+              <li>Use <strong>Sprite Generator</strong> to bundle multiple SVG icons into a single sprite sheet.</li>
+              <li>Copy or download the resulting <code>.svg</code> file.</li>
+            </ol>
           </div>
-          <div style="padding: 20px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);">
-            <h4 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">Offline Capability</h4>
-            <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">Engineered with vanilla standards to operate offline without external CDN dependencies or servers.</p>
+
+          <!-- SVG Preview & Optimization -->
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px;">
+            <div>
+              <h2 style="font-size: 1.45rem; font-weight: 700; margin-bottom: 14px; color: var(--text-primary);">SVG Preview and Editing Capabilities</h2>
+              <p style="color: var(--text-secondary); font-size: 0.92rem; line-height: 1.65; margin: 0;">
+                Edit SVG XML directly in the code pane and see updates immediately on the preview canvas. You can format indented XML, minify whitespace, and zoom in to verify crisp edges.
+              </p>
+            </div>
+            <div>
+              <h2 style="font-size: 1.45rem; font-weight: 700; margin-bottom: 14px; color: var(--text-primary);">SVG Optimization and Code Inspection</h2>
+              <p style="color: var(--text-secondary); font-size: 0.92rem; line-height: 1.65; margin: 0;">
+                Remove redundant metadata, comments, and unnecessary attributes to shrink SVG payloads for web pages. SVG Lab does not convert raster PNG/JPG images to SVG or export SVG to PNG/JPG/PDF.
+              </p>
+            </div>
           </div>
-        </div>
+
+          <!-- Structure, Path Analysis & Sprite Generation -->
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px;">
+            <div>
+              <h2 style="font-size: 1.45rem; font-weight: 700; margin-bottom: 14px; color: var(--text-primary);">SVG Structure and Path Analysis</h2>
+              <p style="color: var(--text-secondary); font-size: 0.92rem; line-height: 1.65; margin: 0;">
+                The Inspector summarizes element tag counts, detected colors, and element IDs, while the Path Inspector lets you select individual <code>&lt;path&gt;</code> nodes and inspect their geometry.
+              </p>
+            </div>
+            <div>
+              <h2 style="font-size: 1.45rem; font-weight: 700; margin-bottom: 14px; color: var(--text-primary);">SVG Sprite Generation</h2>
+              <p style="color: var(--text-secondary); font-size: 0.92rem; line-height: 1.65; margin: 0;">
+                Add multiple SVG icons in the Sprite Generator tab to produce a combined <code>&lt;svg&gt;</code> sprite using <code>&lt;symbol&gt;</code> definitions ready for <code>&lt;use&gt;</code> references.
+              </p>
+            </div>
+          </div>
+
+          <!-- Privacy and Browser-Based Processing -->
+          <div>
+            <h2 style="font-size: 1.45rem; font-weight: 700; margin-bottom: 14px; color: var(--text-primary);">Privacy and Browser-Based Processing</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px;">
+              <div style="padding: 20px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);">
+                <h3 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">Zero Data Collection</h3>
+                <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">All SVG parsing, optimization, and sprite generation execute locally in your browser without server uploads.</p>
+              </div>
+              <div style="padding: 20px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);">
+                <h3 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">Safe DOM Sanitization</h3>
+                <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">Untrusted scripts and active event handlers are stripped before rendering on the preview canvas.</p>
+              </div>
+              <div style="padding: 20px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);">
+                <h3 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">Dependency-Free</h3>
+                <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">Engineered with vanilla JavaScript and zero external CDN requirements.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Frequently Asked Questions -->
+          <div>
+            <h2 style="font-size: 1.45rem; font-weight: 700; margin-bottom: 16px; color: var(--text-primary);">Frequently Asked Questions</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px;">
+              <div style="padding: 18px; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md);">
+                <h3 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">Can I edit and preview SVG files online?</h3>
+                <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">Yes. Paste SVG code or upload an <code>.svg</code> file to edit the markup and preview changes immediately.</p>
+              </div>
+              <div style="padding: 18px; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md);">
+                <h3 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">Does SVG Lab convert PNG/JPG to SVG or SVG to PNG?</h3>
+                <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">No. SVG Lab works with SVG markup only and does not perform raster-to-vector or vector-to-raster conversion.</p>
+              </div>
+              <div style="padding: 18px; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md);">
+                <h3 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">Are my SVG files uploaded to a server?</h3>
+                <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">No. All processing happens locally in your browser.</p>
+              </div>
+              <div style="padding: 18px; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md);">
+                <h3 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">Can I generate an SVG sprite?</h3>
+                <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">Yes. Use the Sprite Generator tab to combine multiple SVG icons into one <code>&lt;symbol&gt;</code> sprite.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Related Developer Tools -->
+          <div>
+            <h2 style="font-size: 1.45rem; font-weight: 700; margin-bottom: 14px; color: var(--text-primary);">Related Developer Tools</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px;">
+              <a href="https://moiryx.github.io/tools/quickqr/" style="padding: 18px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); text-decoration: none; display: block;">
+                <h3 style="font-size: 0.98rem; margin-bottom: 4px; color: var(--accent-light);">QuickQR</h3>
+                <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5; margin: 0;">Generate vector SVG QR codes and optimize them in SVG Lab.</p>
+              </a>
+              <a href="https://moiryx.github.io/tools/difflens/" style="padding: 18px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); text-decoration: none; display: block;">
+                <h3 style="font-size: 0.98rem; margin-bottom: 4px; color: var(--accent-light);">DiffLens</h3>
+                <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5; margin: 0;">Compare original and optimized SVG markup side-by-side.</p>
+              </a>
+              <a href="https://moiryx.github.io/tools/markdown-viewer/" style="padding: 18px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); text-decoration: none; display: block;">
+                <h3 style="font-size: 0.98rem; margin-bottom: 4px; color: var(--accent-light);">Markdown Viewer</h3>
+                <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5; margin: 0;">Preview documentation containing SVG badges and diagrams.</p>
+              </a>
+              <a href="https://moiryx.github.io/tools/json-doctor/" style="padding: 18px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); text-decoration: none; display: block;">
+                <h3 style="font-size: 0.98rem; margin-bottom: 4px; color: var(--accent-light);">JSON Doctor</h3>
+                <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5; margin: 0;">Format and inspect JSON icon manifests and metadata.</p>
+              </a>
+            </div>
+          </div>
+        </section>
       </div>
     </main>
 
