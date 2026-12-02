@@ -211,7 +211,7 @@
       category: 'data',
       categoryLabel: 'Data & Formats',
       description: 'View, search, sort, filter and convert CSV datasets directly in your browser.',
-      keywords: ['csv', 'excel', 'spreadsheet', 'data', 'viewer', 'filter', 'tsv', 'table'],
+      keywords: ['csv', 'tsv', 'csv viewer', 'csv reader', 'csv filter', 'csv sorter', 'csv to json', 'data', 'table'],
       status: 'Available',
       statusClass: 'ready',
       featured: false,

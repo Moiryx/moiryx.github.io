@@ -5,15 +5,37 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#090a0f">
   
-  <title>CSV Studio — Browser-Native CSV & TSV Workspace | Moiryx Labs</title>
-  <meta name="description" content="View, search, sort, filter and convert CSV and TSV datasets directly in your browser. 100% private, zero uploads, zero tracking.">
+  <title>CSV Viewer Online — View, Filter, Sort &amp; Convert CSV/TSV | Moiryx Labs</title>
+  <meta name="description" content="View, search, sort, filter, and convert CSV and TSV files online. Includes RFC 4180 parsing, column statistics, and JSON export—processed privately in your browser.">
+  <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://moiryx.github.io/tools/csv-studio/">
 
   <!-- Open Graph -->
+  <meta property="og:site_name" content="Moiryx Labs">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://moiryx.github.io/tools/csv-studio/">
-  <meta property="og:title" content="CSV Studio — Browser-Native CSV & TSV Workspace | Moiryx Labs">
-  <meta property="og:description" content="View, search, sort, filter and convert CSV and TSV datasets directly in your browser. 100% private, zero uploads.">
+  <meta property="og:title" content="CSV Viewer Online — View, Filter, Sort &amp; Convert CSV/TSV | Moiryx Labs">
+  <meta property="og:description" content="View, search, sort, filter, and convert CSV and TSV files online. Includes RFC 4180 parsing, column statistics, and JSON export—processed privately in your browser.">
+  <meta property="og:image" content="https://moiryx.github.io/assets/images/logo.png">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="CSV Viewer Online — View, Filter, Sort &amp; Convert CSV/TSV | Moiryx Labs">
+  <meta name="twitter:description" content="View, search, sort, filter, and convert CSV and TSV files online. Includes RFC 4180 parsing, column statistics, and JSON export—processed privately in your browser.">
+  <meta name="twitter:image" content="https://moiryx.github.io/assets/images/logo.png">
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "CSV Studio",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Any, through a modern browser",
+    "url": "https://moiryx.github.io/tools/csv-studio/",
+    "description": "A browser-based CSV and TSV viewer for searching, filtering, sorting, analyzing and exporting tabular datasets."
+  }
+  </script>
 
   <!-- Favicon / Branding -->
   <link rel="icon" type="image/x-icon" href="/assets/images/favicon.ico">
@@ -69,7 +91,7 @@
         <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: 24px; padding-bottom: 20px; border-bottom: 1px solid var(--border-subtle);">
           <div>
             <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 10px;">
-              <h1 style="font-size: clamp(1.8rem, 4vw, 2.4rem); font-weight: 800; letter-spacing: -0.03em;">CSV Studio</h1>
+              <h1 style="font-size: clamp(1.8rem, 4vw, 2.4rem); font-weight: 800; letter-spacing: -0.03em;">CSV &amp; TSV Viewer Online</h1>
               <span class="tool-badge ready">Available</span>
             </div>
             <p style="color: var(--text-secondary); max-width: 720px; font-size: 1.02rem; line-height: 1.6;">
@@ -308,21 +330,127 @@
         <!-- Toast Notifications -->
         <div class="csv-toast-container" id="csvToastContainer"></div>
 
-        <!-- Privacy & Specification Guarantee -->
-        <div style="margin-top: 48px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px;">
-          <div style="padding: 20px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);">
-            <h4 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">Zero Data Collection</h4>
-            <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">All data processed by CSV Studio stays exclusively on your machine. No telemetry or server transmissions.</p>
+        <!-- SEO & Documentation Sections -->
+        <section style="margin-top: 56px; display: flex; flex-direction: column; gap: 40px;">
+          <!-- Key Features -->
+          <div>
+            <h2 style="font-size: 1.45rem; font-weight: 700; margin-bottom: 14px; color: var(--text-primary);">Key Features</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px;">
+              <div style="padding: 20px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);">
+                <h3 style="font-size: 0.98rem; margin-bottom: 6px; color: var(--text-primary);">CSV &amp; TSV Viewing</h3>
+                <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.55;">Inspect tabular CSV and TSV files with automatic or manual delimiter detection, sticky headers, and paginated table rendering.</p>
+              </div>
+              <div style="padding: 20px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);">
+                <h3 style="font-size: 0.98rem; margin-bottom: 6px; color: var(--text-primary);">Search, Filter &amp; Sort</h3>
+                <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.55;">Run global keyword searches, apply per-column text filters, and sort columns in ascending or descending order.</p>
+              </div>
+              <div style="padding: 20px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);">
+                <h3 style="font-size: 0.98rem; margin-bottom: 6px; color: var(--text-primary);">Dataset Statistics</h3>
+                <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.55;">View row counts, column counts, non-empty cell counts, and column-level summaries in the browser.</p>
+              </div>
+              <div style="padding: 20px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);">
+                <h3 style="font-size: 0.98rem; margin-bottom: 6px; color: var(--text-primary);">CSV, TSV &amp; JSON Export</h3>
+                <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.55;">Export filtered or full datasets as CSV, TSV, or JSON with formula injection protection on exported cells.</p>
+              </div>
+            </div>
           </div>
-          <div style="padding: 20px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);">
-            <h4 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">RFC 4180 Parsing</h4>
-            <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">Handles escaped quotes, multi-line cells, custom delimiters, and UTF-8 BOM encoding seamlessly.</p>
+
+          <!-- How to View and Filter CSV Files -->
+          <div>
+            <h2 style="font-size: 1.45rem; font-weight: 700; margin-bottom: 14px; color: var(--text-primary);">How to View and Filter CSV Files</h2>
+            <ol style="color: var(--text-secondary); font-size: 0.92rem; line-height: 1.7; padding-left: 20px; margin: 0;">
+              <li>Click <strong>Open File</strong> to load a local <code>.csv</code>, <code>.tsv</code>, <code>.txt</code>, or <code>.tab</code> file (or load the sample dataset).</li>
+              <li>Let CSV Studio detect the delimiter automatically or select one manually.</li>
+              <li>Explore the parsed rows and columns in the interactive table.</li>
+              <li>Use global search, column filter popovers, column sorting, and pagination controls to narrow down records.</li>
+              <li>Export the processed dataset as CSV, TSV, or JSON.</li>
+            </ol>
           </div>
-          <div style="padding: 20px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);">
-            <h4 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">Formula Injection Protection</h4>
-            <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">Exported files escape dangerous spreadsheet formula prefixes (<code>=</code>, <code>+</code>, <code>-</code>, <code>@</code>) safely.</p>
+
+          <!-- Supported Formats and Delimiters -->
+          <div>
+            <h2 style="font-size: 1.45rem; font-weight: 700; margin-bottom: 14px; color: var(--text-primary);">Supported Formats and Delimiters</h2>
+            <p style="color: var(--text-secondary); font-size: 0.92rem; line-height: 1.65; margin-bottom: 12px;">
+              CSV Studio supports plain-text delimited files with <code>.csv</code>, <code>.tsv</code>, <code>.txt</code>, and <code>.tab</code> extensions. Its RFC 4180-style parser handles quoted fields, escaped quotes, and multiline cells, with automatic or manual delimiter selection.
+            </p>
+            <p style="color: var(--text-muted); font-size: 0.88rem; line-height: 1.55; margin: 0;">
+              <strong>Note:</strong> Binary or XML-based Excel spreadsheet files (<code>.xls</code> and <code>.xlsx</code>) are <strong>not</strong> supported.
+            </p>
           </div>
-        </div>
+
+          <!-- Privacy and Formula Injection Protection -->
+          <div>
+            <h2 style="font-size: 1.45rem; font-weight: 700; margin-bottom: 14px; color: var(--text-primary);">Privacy and Formula Injection Protection</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px;">
+              <div style="padding: 20px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);">
+                <h3 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">Local Browser Processing</h3>
+                <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">Imported datasets are parsed and filtered locally in your browser without external APIs, CDN dependencies, or remote uploads.</p>
+              </div>
+              <div style="padding: 20px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);">
+                <h3 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">RFC 4180 Parsing</h3>
+                <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">Handles escaped quotes, multiline cells, custom delimiters, and UTF-8 BOM encoding cleanly.</p>
+              </div>
+              <div style="padding: 20px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);">
+                <h3 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">Formula Injection Protection</h3>
+                <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">When exporting CSV/TSV files, cells starting with <code>=</code>, <code>+</code>, <code>-</code>, or <code>@</code> are escaped to help mitigate spreadsheet formula injection.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Frequently Asked Questions -->
+          <div>
+            <h2 style="font-size: 1.45rem; font-weight: 700; margin-bottom: 16px; color: var(--text-primary);">Frequently Asked Questions</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px;">
+              <div style="padding: 18px; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md);">
+                <h3 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">What is a CSV viewer?</h3>
+                <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">A CSV viewer parses comma-separated or tab-separated text files into a readable table so you can inspect, filter, and sort rows without opening desktop spreadsheet software.</p>
+              </div>
+              <div style="padding: 18px; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md);">
+                <h3 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">Can I view CSV files online without uploading them to a server?</h3>
+                <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">Yes. CSV Studio reads and processes your file locally in your browser; nothing is transmitted to a remote server.</p>
+              </div>
+              <div style="padding: 18px; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md);">
+                <h3 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">Can I filter and sort CSV data?</h3>
+                <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">Yes. You can use global search, per-column text filters, and column sorting.</p>
+              </div>
+              <div style="padding: 18px; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md);">
+                <h3 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">Does CSV Studio support TSV files?</h3>
+                <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">Yes. Tab-separated <code>.tsv</code> and <code>.tab</code> files are supported for both import and export.</p>
+              </div>
+              <div style="padding: 18px; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md);">
+                <h3 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">Can I convert CSV to JSON?</h3>
+                <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">Yes. You can export the current or filtered dataset as JSON directly from the export menu.</p>
+              </div>
+              <div style="padding: 18px; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md);">
+                <h3 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">Does CSV Studio support Excel XLS/XLSX files?</h3>
+                <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">No. Only plain-text delimited formats (<code>.csv</code>, <code>.tsv</code>, <code>.txt</code>, <code>.tab</code>) are supported.</p>
+              </div>
+              <div style="padding: 18px; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md);">
+                <h3 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">How does CSV Studio protect exported files from formula injection?</h3>
+                <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">During CSV/TSV export, cells beginning with <code>=</code>, <code>+</code>, <code>-</code>, or <code>@</code> are escaped to reduce spreadsheet formula injection risks.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Related Developer Tools -->
+          <div>
+            <h2 style="font-size: 1.45rem; font-weight: 700; margin-bottom: 14px; color: var(--text-primary);">Related Developer Tools</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px;">
+              <a href="https://moiryx.github.io/tools/json-doctor/" style="padding: 18px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); text-decoration: none; display: block;">
+                <h3 style="font-size: 0.98rem; margin-bottom: 4px; color: var(--accent-light);">JSON Doctor</h3>
+                <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5; margin: 0;">Format and inspect JSON exported from CSV Studio.</p>
+              </a>
+              <a href="https://moiryx.github.io/tools/textforge/" style="padding: 18px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); text-decoration: none; display: block;">
+                <h3 style="font-size: 0.98rem; margin-bottom: 4px; color: var(--accent-light);">TextForge</h3>
+                <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5; margin: 0;">Transform, clean, sort, and split delimited text lines.</p>
+              </a>
+              <a href="https://moiryx.github.io/tools/sql-formatter/" style="padding: 18px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); text-decoration: none; display: block;">
+                <h3 style="font-size: 0.98rem; margin-bottom: 4px; color: var(--accent-light);">SQL Formatter</h3>
+                <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5; margin: 0;">Format SQL queries alongside database exports.</p>
+              </a>
+            </div>
+          </div>
+        </section>
       </div>
     </main>
 
