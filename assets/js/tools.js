@@ -55,7 +55,7 @@
       category: 'graphics',
       categoryLabel: 'Images & Graphics',
       description: 'Generate crisp vector QR codes for Wi-Fi, URLs, vCards, Email, and SMS with custom styling entirely in your browser.',
-      keywords: ['qr', 'code', 'generator', 'scanner', 'barcode', 'wifi', 'vcard', 'svg'],
+      keywords: ['qr', 'code', 'generator', 'barcode', 'wifi', 'vcard', 'svg'],
       status: 'Available',
       statusClass: 'ready',
       featured: true,

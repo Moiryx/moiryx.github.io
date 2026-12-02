@@ -5,15 +5,37 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#090a0f">
   
-  <title>QuickQR — Privacy-First Vector QR Code Generator | Moiryx Labs</title>
-  <meta name="description" content="Generate crisp vector QR codes for Wi-Fi, URLs, vCards, Email, and SMS with custom styling and instant SVG/PNG export entirely in your browser.">
+  <title>Free QR Code Generator Online — SVG &amp; PNG, Wi-Fi, vCard | Moiryx Labs</title>
+  <meta name="description" content="Generate static QR codes online for URLs, Wi-Fi, vCards, Email, and SMS. Customize colors and error correction, and export lossless SVG or PNG—100% private in your browser.">
+  <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://moiryx.github.io/tools/quickqr/">
 
   <!-- Open Graph -->
+  <meta property="og:site_name" content="Moiryx Labs">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://moiryx.github.io/tools/quickqr/">
-  <meta property="og:title" content="QuickQR — Privacy-First Vector QR Code Generator | Moiryx Labs">
-  <meta property="og:description" content="Generate crisp vector QR codes for Wi-Fi, URLs, vCards, Email, and SMS with custom styling entirely in your browser. 100% private.">
+  <meta property="og:title" content="Free QR Code Generator Online — SVG &amp; PNG, Wi-Fi, vCard | Moiryx Labs">
+  <meta property="og:description" content="Generate static QR codes online for URLs, Wi-Fi, vCards, Email, and SMS. Customize colors and error correction, and export lossless SVG or PNG—100% private in your browser.">
+  <meta property="og:image" content="https://moiryx.github.io/assets/images/logo.png">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Free QR Code Generator Online — SVG &amp; PNG, Wi-Fi, vCard | Moiryx Labs">
+  <meta name="twitter:description" content="Generate static QR codes online for URLs, Wi-Fi, vCards, Email, and SMS. Customize colors and error correction, and export lossless SVG or PNG—100% private in your browser.">
+  <meta name="twitter:image" content="https://moiryx.github.io/assets/images/logo.png">
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "QuickQR",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Web browser",
+    "url": "https://moiryx.github.io/tools/quickqr/",
+    "description": "Generate static QR codes online for URLs, Wi-Fi, vCards, Email, Phone, SMS, and plain text with custom colors, error correction levels, and SVG/PNG export in your browser."
+  }
+  </script>
 
   <!-- Favicon / Branding -->
   <link rel="icon" type="image/x-icon" href="/assets/images/favicon.ico">
@@ -69,7 +91,7 @@
         <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: 24px; padding-bottom: 20px; border-bottom: 1px solid var(--border-subtle);">
           <div>
             <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 10px;">
-              <h1 style="font-size: clamp(1.8rem, 4vw, 2.4rem); font-weight: 800; letter-spacing: -0.03em;">QuickQR</h1>
+              <h1 style="font-size: clamp(1.8rem, 4vw, 2.4rem); font-weight: 800; letter-spacing: -0.03em;">Free Online QR Code Generator (SVG &amp; PNG)</h1>
               <span class="tool-badge ready">Available</span>
             </div>
             <p style="color: var(--text-secondary); max-width: 720px; font-size: 1.02rem; line-height: 1.6;">
@@ -370,21 +392,121 @@
         <!-- Toast Notifications -->
         <div class="qr-toast-container" id="qrToastContainer"></div>
 
-        <!-- Privacy & Specification Guarantee -->
-        <div style="margin-top: 48px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px;">
-          <div style="padding: 20px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);">
-            <h4 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">Zero Data Transmission</h4>
-            <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">Your Wi-Fi passwords, contact details, and custom links never leave your machine.</p>
+        <!-- SEO & Documentation Sections -->
+        <section style="margin-top: 56px; display: flex; flex-direction: column; gap: 40px;">
+          <!-- Key Features -->
+          <div>
+            <h2 style="font-size: 1.45rem; font-weight: 700; margin-bottom: 14px; color: var(--text-primary);">Key Features</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px;">
+              <div style="padding: 20px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);">
+                <h3 style="font-size: 0.98rem; margin-bottom: 6px; color: var(--text-primary);">7 Static QR Payload Types</h3>
+                <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.55;">Generate static QR codes for URLs, plain text, Wi-Fi networks, email messages, phone numbers, SMS, and vCard contacts with no dynamic tracking.</p>
+              </div>
+              <div style="padding: 20px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);">
+                <h3 style="font-size: 0.98rem; margin-bottom: 6px; color: var(--text-primary);">Colors, Size &amp; Error Correction</h3>
+                <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.55;">Customize foreground and background colors, adjust output dimensions, and select Reed-Solomon error correction levels L, M, Q, or H.</p>
+              </div>
+              <div style="padding: 20px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);">
+                <h3 style="font-size: 0.98rem; margin-bottom: 6px; color: var(--text-primary);">SVG &amp; PNG Export</h3>
+                <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.55;">Download crisp, scalable vector SVG files for print or high-resolution raster PNG images for digital sharing.</p>
+              </div>
+              <div style="padding: 20px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);">
+                <h3 style="font-size: 0.98rem; margin-bottom: 6px; color: var(--text-primary);">Client-Side Generation</h3>
+                <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.55;">Powered by a locally vendored QR library in <code>/assets/vendor/qrcode.min.js</code> with zero server uploads.</p>
+              </div>
+            </div>
           </div>
-          <div style="padding: 20px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);">
-            <h4 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">Lossless Vector SVG Export</h4>
-            <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">Export scalable vector graphics suitable for print, merchandise, billboards, and responsive web display.</p>
+
+          <!-- Supported QR Code Types -->
+          <div>
+            <h2 style="font-size: 1.45rem; font-weight: 700; margin-bottom: 14px; color: var(--text-primary);">Supported QR Code Types</h2>
+            <ul style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.7; padding-left: 20px; margin: 0;">
+              <li><strong>URL:</strong> Link directly to websites, landing pages, or web apps.</li>
+              <li><strong>Plain Text:</strong> Encode arbitrary text snippets, notes, or identifiers.</li>
+              <li><strong>Wi-Fi:</strong> Share network SSID, encryption type (WPA/WPA2, WEP, or none), and password.</li>
+              <li><strong>Email:</strong> Pre-fill recipient address, subject line, and message body.</li>
+              <li><strong>Phone &amp; SMS:</strong> Trigger a phone call or pre-populated SMS text message.</li>
+              <li><strong>vCard Contact:</strong> Share name, phone, email, organization, and website details.</li>
+            </ul>
           </div>
-          <div style="padding: 20px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);">
-            <h4 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">Configurable Error Correction</h4>
-            <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">Choose from Reed-Solomon L, M, Q, or H levels with up to 30% damage and occlusion tolerance.</p>
+
+          <!-- How to Generate a QR Code -->
+          <div>
+            <h2 style="font-size: 1.45rem; font-weight: 700; margin-bottom: 14px; color: var(--text-primary);">How to Generate a QR Code</h2>
+            <ol style="color: var(--text-secondary); font-size: 0.92rem; line-height: 1.7; padding-left: 20px; margin: 0;">
+              <li>Choose a payload mode (URL, Text, Wi-Fi, Email, Phone, SMS, or vCard).</li>
+              <li>Enter your data in the form fields (or click Sample Data to preview).</li>
+              <li>Optionally customize foreground/background colors, output size, and error correction level.</li>
+              <li>Preview the generated QR code and raw payload string in real time.</li>
+              <li>Click <strong>Download SVG</strong> or <strong>Download PNG</strong> to save your QR code.</li>
+            </ol>
           </div>
-        </div>
+
+          <!-- SVG vs. PNG Export & Error Correction -->
+          <div>
+            <h2 style="font-size: 1.45rem; font-weight: 700; margin-bottom: 14px; color: var(--text-primary);">SVG vs. PNG Export &amp; Error Correction</h2>
+            <p style="color: var(--text-secondary); font-size: 0.92rem; line-height: 1.65; margin: 0;">
+              <strong>SVG</strong> exports scalable vector paths that stay sharp at any print size, while <strong>PNG</strong> exports a fixed-resolution raster image ready for documents and web pages. Error correction levels <strong>L</strong> (~7%), <strong>M</strong> (~15%), <strong>Q</strong> (~25%), and <strong>H</strong> (~30%) control how much of the code can be obscured while remaining scannable.
+            </p>
+          </div>
+
+          <!-- Privacy and Local Processing -->
+          <div>
+            <h2 style="font-size: 1.45rem; font-weight: 700; margin-bottom: 14px; color: var(--text-primary);">Privacy and Local Processing</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px;">
+              <div style="padding: 20px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);">
+                <h3 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">Zero Data Transmission</h3>
+                <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">Your Wi-Fi passwords, vCard contact details, and URLs are processed locally in your browser and never sent to a server.</p>
+              </div>
+              <div style="padding: 20px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);">
+                <h3 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">Static Codes Only</h3>
+                <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">QuickQR generates direct static QR codes with no tracking redirects or external short-link dependencies.</p>
+              </div>
+              <div style="padding: 20px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);">
+                <h3 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">Locally Hosted Library</h3>
+                <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">QR encoding runs using the locally hosted <code>qrcode.min.js</code> library with no external CDN calls.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Frequently Asked Questions -->
+          <div>
+            <h2 style="font-size: 1.45rem; font-weight: 700; margin-bottom: 16px; color: var(--text-primary);">Frequently Asked Questions</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px;">
+              <div style="padding: 18px; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md);">
+                <h3 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">Are the QR codes static and free?</h3>
+                <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">Yes. QuickQR generates static QR codes for free with no expiration, sign-up, or dynamic tracking.</p>
+              </div>
+              <div style="padding: 18px; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md);">
+                <h3 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">Can I export QR codes as SVG and PNG?</h3>
+                <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">Yes. Both lossless vector SVG and raster PNG downloads are supported. PDF and EPS exports are not supported.</p>
+              </div>
+              <div style="padding: 18px; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md);">
+                <h3 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">Does QuickQR scan QR codes or embed logos?</h3>
+                <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">No. QuickQR is a QR code generator only; camera/image scanning and center-logo embedding are not supported.</p>
+              </div>
+              <div style="padding: 18px; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md);">
+                <h3 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">Is my Wi-Fi password or vCard sent to a server?</h3>
+                <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">No. All QR code encoding and rendering happen locally in your browser.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Related Developer Tools -->
+          <div>
+            <h2 style="font-size: 1.45rem; font-weight: 700; margin-bottom: 14px; color: var(--text-primary);">Related Developer Tools</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px;">
+              <a href="https://moiryx.github.io/tools/url-lab/" style="padding: 18px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); text-decoration: none; display: block;">
+                <h3 style="font-size: 0.98rem; margin-bottom: 4px; color: var(--accent-light);">URL Lab</h3>
+                <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5; margin: 0;">Parse, edit query parameters, and normalize URLs before encoding them into QR codes.</p>
+              </a>
+              <a href="https://moiryx.github.io/tools/svglab/" style="padding: 18px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); text-decoration: none; display: block;">
+                <h3 style="font-size: 0.98rem; margin-bottom: 4px; color: var(--accent-light);">SVG Lab</h3>
+                <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5; margin: 0;">Inspect, optimize, and minify exported vector SVG QR code files.</p>
+              </a>
+            </div>
+          </div>
+        </section>
       </div>
     </main>
 
