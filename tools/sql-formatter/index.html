@@ -5,15 +5,37 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#090a0f">
   
-  <title>SQL Formatter & Beautifier | Format SQL Online | Moiryx Labs</title>
-  <meta name="description" content="Format, beautify, organize and minify SQL queries online. Supports PostgreSQL, MySQL, SQLite, and ANSI SQL with custom indentation, case options, and instant preview. 100% private.">
+  <title>SQL Formatter Online — SQL Beautifier &amp; Minifier | Moiryx Labs</title>
+  <meta name="description" content="Format and beautify SQL online with support for multiple SQL dialects. Customize formatting, minify queries, and copy or download results privately in your browser.">
+  <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://moiryx.github.io/tools/sql-formatter/">
 
   <!-- Open Graph -->
+  <meta property="og:site_name" content="Moiryx Labs">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://moiryx.github.io/tools/sql-formatter/">
-  <meta property="og:title" content="SQL Formatter & Beautifier | Format SQL Online | Moiryx Labs">
-  <meta property="og:description" content="Format, beautify, organize and minify SQL queries online. Supports PostgreSQL, MySQL, SQLite, and ANSI SQL with custom indentation, case options, and instant preview. 100% private.">
+  <meta property="og:title" content="SQL Formatter Online — SQL Beautifier &amp; Minifier | Moiryx Labs">
+  <meta property="og:description" content="Format and beautify SQL online with support for multiple SQL dialects. Customize formatting, minify queries, and copy or download results privately in your browser.">
+  <meta property="og:image" content="https://moiryx.github.io/assets/images/logo.png">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="SQL Formatter Online — SQL Beautifier &amp; Minifier | Moiryx Labs">
+  <meta name="twitter:description" content="Format and beautify SQL online with support for multiple SQL dialects. Customize formatting, minify queries, and copy or download results privately in your browser.">
+  <meta name="twitter:image" content="https://moiryx.github.io/assets/images/logo.png">
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "SQL Formatter",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Web browser",
+    "url": "https://moiryx.github.io/tools/sql-formatter/",
+    "description": "Format, beautify, and minify SQL queries online with syntax highlighting, configurable indentation, keyword casing, and support for Standard SQL, PostgreSQL, MySQL, and SQLite."
+  }
+  </script>
 
   <!-- Favicon / Branding -->
   <link rel="icon" type="image/x-icon" href="/assets/images/favicon.ico">
@@ -69,7 +91,7 @@
         <div class="sql-tool-header">
           <div>
             <div class="sql-title-group">
-              <h1 class="sql-title">SQL Formatter</h1>
+              <h1 class="sql-title">Online SQL Formatter &amp; Beautifier</h1>
               <span class="tool-badge ready">Available</span>
             </div>
             <p class="sql-subtitle">
@@ -245,7 +267,7 @@
 
         <!-- Sample Query Library Section -->
         <div class="sql-samples-card">
-          <h3 class="sql-section-title">Sample Query Library</h3>
+          <h2 class="sql-section-title">Sample Query Library</h2>
           <p class="sql-section-desc">
             Explore and test formatted queries with real-world database architectures and syntax patterns. Click any scenario to populate the formatter.
           </p>
@@ -278,21 +300,116 @@
           </div>
         </div>
 
-        <!-- Privacy & Specification Guarantee Cards -->
-        <div class="sql-guarantee-grid">
-          <div class="sql-guarantee-card">
-            <h4 class="sql-guar-title">Zero Remote Telemetry</h4>
-            <p class="sql-guar-desc">All SQL parsing, beautification, and minification runs 100% inside your local browser. Proprietary database queries and schemas never touch any server.</p>
+        <!-- SEO & Documentation Sections -->
+        <section style="margin-top: 56px; display: flex; flex-direction: column; gap: 40px;">
+          <!-- SQL Formatter Features -->
+          <div>
+            <h2 style="font-size: 1.45rem; font-weight: 700; margin-bottom: 14px; color: var(--text-primary);">SQL Formatter Features</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px;">
+              <div style="padding: 20px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);">
+                <h3 style="font-size: 0.98rem; margin-bottom: 6px; color: var(--text-primary);">Beautify &amp; Customize SQL</h3>
+                <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.55;">Format SQL with 2 spaces, 4 spaces, or tabs; uppercase, lowercase, or preserved keywords; trailing or leading commas; and configurable clause line breaks.</p>
+              </div>
+              <div style="padding: 20px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);">
+                <h3 style="font-size: 0.98rem; margin-bottom: 6px; color: var(--text-primary);">Syntax Highlighting &amp; Minifier</h3>
+                <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.55;">Highlights SQL keywords, functions, strings, numbers, comments, and operators, or minifies queries into compact single-line SQL.</p>
+              </div>
+              <div style="padding: 20px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);">
+                <h3 style="font-size: 0.98rem; margin-bottom: 6px; color: var(--text-primary);">Upload, Copy, Download &amp; Undo</h3>
+                <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.55;">Upload <code>.sql</code> or <code>.txt</code> files, chain output back to input with <strong>Use Output</strong>, undo formatting steps, and copy or download <code>.sql</code> files.</p>
+              </div>
+            </div>
           </div>
-          <div class="sql-guarantee-card">
-            <h4 class="sql-guar-title">Multi-Dialect Compatibility</h4>
-            <p class="sql-guar-desc">Supports PostgreSQL, MySQL, SQLite, and ANSI SQL syntax, handling string literals, quotes, subqueries, and CTEs without corrupting content.</p>
+
+          <!-- How to Format SQL Online -->
+          <div>
+            <h2 style="font-size: 1.45rem; font-weight: 700; margin-bottom: 14px; color: var(--text-primary);">How to Format SQL Online</h2>
+            <ol style="color: var(--text-secondary); font-size: 0.92rem; line-height: 1.7; padding-left: 20px; margin: 0;">
+              <li>Paste your SQL query into the left editor, upload a <code>.sql</code>/<code>.txt</code> file, or pick a query from the Sample Query Library.</li>
+              <li>Select your target dialect (Standard SQL, PostgreSQL, MySQL, or SQLite).</li>
+              <li>Adjust indentation, keyword casing, comma placement, and line-break options.</li>
+              <li>Click <strong>Format SQL</strong> to beautify or <strong>Minify</strong> to compact the query.</li>
+              <li>Copy the formatted SQL or download it as a <code>.sql</code> file.</li>
+            </ol>
           </div>
-          <div class="sql-guarantee-card">
-            <h4 class="sql-guar-title">Offline & Dependency-Free</h4>
-            <p class="sql-guar-desc">Engineered with vanilla JavaScript and zero remote CDNs. SQL Formatter operates completely offline in any modern web browser.</p>
+
+          <!-- Supported SQL Dialects & Formatting vs Minification -->
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px;">
+            <div>
+              <h2 style="font-size: 1.45rem; font-weight: 700; margin-bottom: 14px; color: var(--text-primary);">Supported SQL Dialects</h2>
+              <p style="color: var(--text-secondary); font-size: 0.92rem; line-height: 1.65; margin: 0;">
+                SQL Formatter supports <strong>Standard SQL / ANSI</strong>, <strong>PostgreSQL</strong>, <strong>MySQL / MariaDB</strong>, and <strong>SQLite</strong> syntax, handling dialect-specific quoting (single quotes, double quotes, backticks) and comments (<code>--</code>, <code>/* */</code>, and MySQL <code>#</code>).
+              </p>
+            </div>
+            <div>
+              <h2 style="font-size: 1.45rem; font-weight: 700; margin-bottom: 14px; color: var(--text-primary);">SQL Formatting vs. SQL Minification</h2>
+              <p style="color: var(--text-secondary); font-size: 0.92rem; line-height: 1.65; margin: 0;">
+                <strong>Formatting</strong> adds consistent indentation and clause line breaks so complex JOINs, CTEs, and subqueries are easy to read. <strong>Minification</strong> strips comments and collapses unnecessary whitespace while preserving string literals and identifiers.
+              </p>
+            </div>
           </div>
-        </div>
+
+          <!-- Privacy and Browser-Based Processing -->
+          <div>
+            <h2 style="font-size: 1.45rem; font-weight: 700; margin-bottom: 14px; color: var(--text-primary);">Privacy and Browser-Based Processing</h2>
+            <div class="sql-guarantee-grid" style="margin-top: 0; margin-bottom: 0;">
+              <div class="sql-guarantee-card">
+                <h3 class="sql-guar-title">Zero Remote Telemetry</h3>
+                <p class="sql-guar-desc">All SQL parsing, beautification, and minification runs 100% inside your local browser. Proprietary database queries and schemas never touch any server.</p>
+              </div>
+              <div class="sql-guarantee-card">
+                <h3 class="sql-guar-title">Multi-Dialect Compatibility</h3>
+                <p class="sql-guar-desc">Supports PostgreSQL, MySQL, SQLite, and ANSI SQL syntax, handling string literals, quotes, subqueries, and CTEs without corrupting content.</p>
+              </div>
+              <div class="sql-guarantee-card">
+                <h3 class="sql-guar-title">Offline &amp; Dependency-Free</h3>
+                <p class="sql-guar-desc">Engineered with vanilla JavaScript and zero remote CDNs. SQL Formatter operates completely offline in any modern web browser.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Frequently Asked Questions -->
+          <div>
+            <h2 style="font-size: 1.45rem; font-weight: 700; margin-bottom: 16px; color: var(--text-primary);">Frequently Asked Questions</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px;">
+              <div style="padding: 18px; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md);">
+                <h3 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">What does an SQL formatter do?</h3>
+                <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">An SQL formatter reorganizes raw or single-line SQL queries with clean indentation, consistent keyword casing, and structured clause breaks.</p>
+              </div>
+              <div style="padding: 18px; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md);">
+                <h3 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">Are my SQL queries sent to a server?</h3>
+                <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">No. All formatting, minification, and syntax highlighting run locally in your browser.</p>
+              </div>
+              <div style="padding: 18px; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md);">
+                <h3 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">Which SQL dialects are supported?</h3>
+                <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">Standard SQL / ANSI, PostgreSQL, MySQL / MariaDB, and SQLite.</p>
+              </div>
+              <div style="padding: 18px; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md);">
+                <h3 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">Does SQL Formatter validate SQL against a database?</h3>
+                <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">No. It formats and minifies SQL syntax locally without connecting to a live database engine.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Related Developer Tools -->
+          <div>
+            <h2 style="font-size: 1.45rem; font-weight: 700; margin-bottom: 14px; color: var(--text-primary);">Related Developer Tools</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px;">
+              <a href="https://moiryx.github.io/tools/json-doctor/" style="padding: 18px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); text-decoration: none; display: block;">
+                <h3 style="font-size: 0.98rem; margin-bottom: 4px; color: var(--accent-light);">JSON Doctor</h3>
+                <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5; margin: 0;">Format and validate JSON payloads stored in database columns.</p>
+              </a>
+              <a href="https://moiryx.github.io/tools/csv-studio/" style="padding: 18px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); text-decoration: none; display: block;">
+                <h3 style="font-size: 0.98rem; margin-bottom: 4px; color: var(--accent-light);">CSV Studio</h3>
+                <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5; margin: 0;">View, filter, and sort CSV/TSV query exports.</p>
+              </a>
+              <a href="https://moiryx.github.io/tools/difflens/" style="padding: 18px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); text-decoration: none; display: block;">
+                <h3 style="font-size: 0.98rem; margin-bottom: 4px; color: var(--accent-light);">DiffLens</h3>
+                <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5; margin: 0;">Compare two SQL scripts or schema migrations side-by-side.</p>
+              </a>
+            </div>
+          </div>
+        </section>
       </div>
     </main>
 
