@@ -5,15 +5,37 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#090a0f">
   
-  <title>JSON Doctor — Parse, Validate & Repair JSON Payloads | Moiryx Labs</title>
-  <meta name="description" content="Parse, repair malformed syntax, format, validate schema, inspect interactive trees, and query JSON payloads instantly with zero cloud roundtrips.">
+  <title>JSON Formatter &amp; Validator Online | JSON Repair Tool — Moiryx Labs</title>
+  <meta name="description" content="Format, validate, minify, and repair malformed JSON online. Explore interactive JSON trees, check schemas, and convert JSON to CSV. Free and private, right in your browser.">
+  <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://moiryx.github.io/tools/json-doctor/">
 
   <!-- Open Graph -->
+  <meta property="og:site_name" content="Moiryx Labs">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://moiryx.github.io/tools/json-doctor/">
-  <meta property="og:title" content="JSON Doctor — Parse, Validate & Repair JSON Payloads | Moiryx Labs">
-  <meta property="og:description" content="Parse, repair malformed syntax, format, validate schema, inspect interactive trees, and query JSON payloads instantly with zero cloud roundtrips.">
+  <meta property="og:title" content="JSON Formatter &amp; Validator Online | JSON Repair Tool — Moiryx Labs">
+  <meta property="og:description" content="Format, validate, minify, and repair malformed JSON online. Explore interactive JSON trees, check schemas, and convert JSON to CSV. Free and private, right in your browser.">
+  <meta property="og:image" content="https://moiryx.github.io/assets/images/logo.png">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="JSON Formatter &amp; Validator Online | JSON Repair Tool — Moiryx Labs">
+  <meta name="twitter:description" content="Format, validate, minify, and repair malformed JSON online. Explore interactive JSON trees, check schemas, and convert JSON to CSV. Free and private, right in your browser.">
+  <meta name="twitter:image" content="https://moiryx.github.io/assets/images/logo.png">
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Moiryx Labs JSON Doctor",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Web Browser",
+    "url": "https://moiryx.github.io/tools/json-doctor/",
+    "description": "Format, validate, minify, and repair malformed JSON online. Explore interactive JSON trees, check schemas, and convert JSON to CSV in your browser."
+  }
+  </script>
 
   <!-- Favicon / Branding -->
   <link rel="icon" type="image/x-icon" href="/assets/images/favicon.ico">
@@ -69,11 +91,11 @@
         <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: 24px; padding-bottom: 20px; border-bottom: 1px solid var(--border-subtle);">
           <div>
             <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 10px;">
-              <h1 style="font-size: clamp(1.8rem, 4vw, 2.4rem); font-weight: 800; letter-spacing: -0.03em;">JSON Doctor</h1>
+              <h1 style="font-size: clamp(1.8rem, 4vw, 2.4rem); font-weight: 800; letter-spacing: -0.03em;">JSON Formatter, Validator &amp; Repair Tool</h1>
               <span class="tool-badge ready">Available</span>
             </div>
             <p style="color: var(--text-secondary); max-width: 720px; font-size: 1.02rem; line-height: 1.6;">
-              Inspect, format, minify, and validate JSON documents. Features an intelligent heuristic syntax repair engine, interactive object tree explorer, schema verification, and structural statistics.
+              Inspect, format, minify, and validate JSON documents in your browser. Features heuristic syntax repair, an interactive searchable JSON tree viewer, lightweight schema checks, structural statistics, and JSON-to-CSV conversion.
             </p>
           </div>
 
@@ -302,21 +324,128 @@
           </div>
         </div>
 
-        <!-- Privacy & Specification Guarantee Cards -->
-        <div style="margin-top: 48px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px;">
-          <div style="padding: 20px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);">
-            <h4 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">Zero Data Collection</h4>
-            <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">JSON Doctor processes all payloads completely client-side. Zero telemetry or server transmission.</p>
+        <!-- SEO & Documentation Sections -->
+        <section style="margin-top: 56px; display: flex; flex-direction: column; gap: 40px;">
+          <!-- Key Features -->
+          <div>
+            <h2 style="font-size: 1.45rem; font-weight: 700; margin-bottom: 14px; color: var(--text-primary);">Key Features</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px;">
+              <div style="padding: 20px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);">
+                <h3 style="font-size: 0.98rem; margin-bottom: 6px; color: var(--text-primary);">Format &amp; Minify JSON</h3>
+                <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.55;">Pretty-print JSON with configurable indentation (2 spaces, 4 spaces, or tabs) or minify payloads into compact single-line strings.</p>
+              </div>
+              <div style="padding: 20px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);">
+                <h3 style="font-size: 0.98rem; margin-bottom: 6px; color: var(--text-primary);">Syntax Validation &amp; Error Locating</h3>
+                <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.55;">Detects malformed JSON and reports line and column error positions so you can pinpoint syntax issues quickly.</p>
+              </div>
+              <div style="padding: 20px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);">
+                <h3 style="font-size: 0.98rem; margin-bottom: 6px; color: var(--text-primary);">Interactive Tree Viewer &amp; Search</h3>
+                <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.55;">Explore nested objects and arrays in an expandable, collapsible tree and filter nodes by keyword. (Note: tree search is a keyword filter, not a JSONPath, JMESPath, or jq query engine.)</p>
+              </div>
+              <div style="padding: 20px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);">
+                <h3 style="font-size: 0.98rem; margin-bottom: 6px; color: var(--text-primary);">Stats, JSON-to-CSV &amp; File Tools</h3>
+                <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.55;">Inspect structural counts (keys, objects, arrays, depth), convert arrays of objects to CSV, or upload, copy, download, and clear payloads.</p>
+              </div>
+            </div>
           </div>
-          <div style="padding: 20px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);">
-            <h4 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">Safe Heuristic Repair</h4>
-            <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">Fix trailing commas, single-quoted strings, and unquoted keys explicitly without mutating your original input.</p>
+
+          <!-- What JSON Syntax Errors Can JSON Doctor Repair? -->
+          <div>
+            <h2 style="font-size: 1.45rem; font-weight: 700; margin-bottom: 14px; color: var(--text-primary);">What JSON Syntax Errors Can JSON Doctor Repair?</h2>
+            <p style="color: var(--text-secondary); font-size: 0.92rem; line-height: 1.65; margin-bottom: 12px;">
+              JSON Doctor includes a heuristic repair engine that attempts to fix common formatting mistakes without mutating your original input:
+            </p>
+            <ul style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.7; padding-left: 20px; margin: 0 0 12px 0;">
+              <li><strong>Trailing commas</strong> before closing <code>}</code> or <code>]</code> brackets.</li>
+              <li><strong>Single-quoted strings</strong> converted to standard double-quoted JSON strings.</li>
+              <li><strong>Unquoted object keys</strong> wrapped in double quotes.</li>
+            </ul>
+            <p style="color: var(--text-muted); font-size: 0.85rem; line-height: 1.55;">
+              Because repair is heuristic, it cannot guarantee recovery for every severely malformed document.
+            </p>
           </div>
-          <div style="padding: 20px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);">
-            <h4 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">Offline Capability</h4>
-            <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">Engineered to work standalone with zero runtime CDN requirements or external API dependencies.</p>
+
+          <!-- How to Use JSON Doctor -->
+          <div>
+            <h2 style="font-size: 1.45rem; font-weight: 700; margin-bottom: 14px; color: var(--text-primary);">How to Use JSON Doctor</h2>
+            <ol style="color: var(--text-secondary); font-size: 0.92rem; line-height: 1.7; padding-left: 20px; margin: 0;">
+              <li>Paste raw JSON into the left editor, load a sample, or upload a <code>.json</code> / <code>.txt</code> file.</li>
+              <li>Check the status bar for instant validation or line/column error details.</li>
+              <li>Use <strong>Format</strong>, <strong>Minify</strong>, or <strong>Repair</strong> from the toolbar.</li>
+              <li>Switch tabs on the right to inspect the searchable <strong>Tree</strong>, <strong>Schema</strong>, or <strong>Stats</strong>, or export arrays of objects with <strong>JSON &rarr; CSV</strong>.</li>
+              <li>Copy or download the resulting output.</li>
+            </ol>
           </div>
-        </div>
+
+          <!-- JSON Schema Validation: Supported Rules and Limitations -->
+          <div>
+            <h2 style="font-size: 1.45rem; font-weight: 700; margin-bottom: 14px; color: var(--text-primary);">JSON Schema Validation: Supported Rules and Limitations</h2>
+            <p style="color: var(--text-secondary); font-size: 0.92rem; line-height: 1.65; margin: 0;">
+              The Schema tab provides lightweight client-side validation for common rules such as <code>type</code>, <code>required</code>, and <code>properties</code>. It is designed for quick structural checks and is not a full JSON Schema Draft 2020-12 validator. Similarly, JSON-to-CSV conversion supports arrays of objects rather than arbitrary nested JSON structures.
+            </p>
+          </div>
+
+          <!-- Privacy and Client-Side Processing -->
+          <div>
+            <h2 style="font-size: 1.45rem; font-weight: 700; margin-bottom: 14px; color: var(--text-primary);">Privacy and Client-Side Processing</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px;">
+              <div style="padding: 20px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);">
+                <h3 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">Zero Data Collection</h3>
+                <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">JSON Doctor processes all payloads locally in your browser. Data is never uploaded to a server.</p>
+              </div>
+              <div style="padding: 20px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);">
+                <h3 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">Safe Heuristic Repair</h3>
+                <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">Repairs trailing commas, single-quoted strings, and unquoted keys without mutating your original input.</p>
+              </div>
+              <div style="padding: 20px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);">
+                <h3 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">No External Dependencies</h3>
+                <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">Engineered in vanilla JavaScript with zero runtime CDN requirements or external API calls.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Frequently Asked Questions -->
+          <div>
+            <h2 style="font-size: 1.45rem; font-weight: 700; margin-bottom: 16px; color: var(--text-primary);">Frequently Asked Questions</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px;">
+              <div style="padding: 18px; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md);">
+                <h3 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">Is my JSON data sent to a server?</h3>
+                <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">No. All formatting, validation, repair, and tree rendering run locally in your browser.</p>
+              </div>
+              <div style="padding: 18px; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md);">
+                <h3 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">Can JSON Doctor fix any broken JSON?</h3>
+                <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">It repairs common issues like trailing commas, single quotes, and unquoted keys, but heuristic repair cannot fix every malformed document.</p>
+              </div>
+              <div style="padding: 18px; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md);">
+                <h3 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">Does tree search support JSONPath or jq?</h3>
+                <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">No. The tree search filters keys and values by keyword rather than executing JSONPath, JMESPath, or jq queries.</p>
+              </div>
+              <div style="padding: 18px; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md);">
+                <h3 style="font-size: 0.95rem; margin-bottom: 6px; color: var(--text-primary);">What JSON structures work with JSON-to-CSV?</h3>
+                <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">JSON-to-CSV conversion supports arrays of objects; arbitrary deeply nested or non-tabular JSON structures are not supported.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Related Developer Tools -->
+          <div>
+            <h2 style="font-size: 1.45rem; font-weight: 700; margin-bottom: 14px; color: var(--text-primary);">Related Developer Tools</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px;">
+              <a href="https://moiryx.github.io/tools/sql-formatter/" style="padding: 18px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); text-decoration: none; display: block;">
+                <h3 style="font-size: 0.98rem; margin-bottom: 4px; color: var(--accent-light);">SQL Formatter</h3>
+                <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5; margin: 0;">Format, beautify, and minify SQL queries.</p>
+              </a>
+              <a href="https://moiryx.github.io/tools/csv-studio/" style="padding: 18px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); text-decoration: none; display: block;">
+                <h3 style="font-size: 0.98rem; margin-bottom: 4px; color: var(--accent-light);">CSV Studio</h3>
+                <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5; margin: 0;">Inspect, filter, and convert CSV datasets.</p>
+              </a>
+              <a href="https://moiryx.github.io/tools/difflens/" style="padding: 18px; background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); text-decoration: none; display: block;">
+                <h3 style="font-size: 0.98rem; margin-bottom: 4px; color: var(--accent-light);">DiffLens</h3>
+                <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5; margin: 0;">Compare JSON, text, and code side-by-side.</p>
+              </a>
+            </div>
+          </div>
+        </section>
       </div>
     </main>
 

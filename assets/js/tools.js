@@ -15,7 +15,7 @@
       url: `${baseUrl}json-doctor/`,
       category: 'data',
       categoryLabel: 'Data & Formats',
-      description: 'Parse, repair malformed syntax, format, validate schema, inspect interactive trees, and query JSON payloads with zero cloud roundtrips.',
+      description: 'Format, validate, minify, and repair malformed JSON, search interactive trees, and convert JSON to CSV with zero cloud roundtrips.',
       keywords: ['json', 'formatter', 'validator', 'parser', 'repair', 'linter', 'beautifier', 'tree', 'schema'],
       status: 'Available',
       statusClass: 'ready',
